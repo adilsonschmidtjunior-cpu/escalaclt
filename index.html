@@ -83,7 +83,9 @@ tr.grp td{background:var(--zone);height:30px;text-align:left;font-weight:600;pad
 tr.grp td.nm{background:var(--zone)}
 tr.grp span{font-weight:500;color:var(--sub)}
 .sun{background:var(--sun)}
-.hol small{color:var(--red)!important}
+.hol small{color:var(--red)!important;font-weight:700}
+.hol{box-shadow:inset 0 -2px 0 var(--red)}
+td.same{color:var(--sub);font-weight:500}
 td.c{cursor:pointer;user-select:none}
 td.c:hover{outline:2px solid var(--co);outline-offset:-2px}
 td.F{background:var(--fo);color:var(--foink);font-weight:700;font-size:12px}
@@ -189,7 +191,7 @@ footer.site .sp2{margin-left:auto}
 <div class="hours card">
 <h3><span class="num">2</span>Funcionamento<button type="button" class="q" data-tip="Hora em que a loja abre e fecha em cada dia da semana. Marque fecha nos dias em que ela não abre: ninguém trabalha e o dia conta como descanso." aria-label="Ajuda">?</button></h3>
 <div id="hours"></div>
-<div class="chk"><label class="chk" style="margin:0"><input type="checkbox" id="fer"> Fecha nos feriados nacionais</label><button type="button" class="q" data-tip="Marque se a loja não abre nos feriados nacionais (eles aparecem como Fer no calendário). Feriados estaduais e municipais não estão incluídos: clique no dia para dar folga." aria-label="Ajuda">?</button></div>
+<div class="chk"><label class="chk" style="margin:0"><input type="checkbox" id="fer"> Fecha nos feriados nacionais</label><button type="button" class="q" data-tip="Marque se a loja não abre nos feriados nacionais (no calendário, o dia aparece sublinhado em vermelho). Feriados estaduais e municipais não estão incluídos: clique no dia para dar folga." aria-label="Ajuda">?</button></div>
 <div class="wkmap" id="wkmap"></div>
 </div>
 <div class="third">
@@ -314,19 +316,33 @@ const ref1=days.find(x=>x.dow>=1&&x.dow<=5&&x.sh.some(Boolean))||days.find(x=>x.
 const rotSet=S.map((s,k)=>k).sort((a,b)=>((ref1&&ref1.sh[a]?ref1.sh[a].s:0)-(ref1&&ref1.sh[b]?ref1.sh[b].s:0)));
 const grp=people.map(p=>people.map((q,j)=>q.t===p.t?j:-1).filter(j=>j>=0));
 const pos0=people.map((p,i)=>grp[i].indexOf(i));
-const sf=people.map((p,i)=>days.map(x=>p.t>=0?p.t:rotSet[(x.wk+pos0[i])%rotSet.length]));
+// Rodízio: cada semana, quem está em rodízio vai primeiro para o turno da sua vez,
+// mas só se esse turno ainda precisar de gente; o resto completa os turnos com falta.
+const wdays=st.tipo==="6x1"?6:(st.tipo==="12x36"?3.5:5);
+const rot=people.map((p,i)=>i).filter(i=>people[i].t<0);
+const wkMap={};
+[...new Set(days.map(x=>x.wk))].forEach(wk=>{
+const dem=S.map((s,k)=>Math.max(0,Math.ceil(s.min*7/wdays)-people.filter(p=>p.t===k).length));
+const asg={},pref=i=>rotSet[(wk+pos0[i])%rotSet.length];
+rot.forEach(i=>{const k=pref(i);if(dem[k]>0){asg[i]=k;dem[k]--}});
+rot.forEach(i=>{if(asg[i]!==undefined)return;let best=-1;dem.forEach((v,k)=>{if(v>0&&(best<0||v>dem[best]))best=k});if(best>=0){asg[i]=best;dem[best]--}else asg[i]=pref(i)});
+wkMap[wk]=asg});
+const sf=people.map((p,i)=>days.map(x=>p.t>=0?p.t:wkMap[x.wk][i]));
 const pos=people.map((p,i)=>grp[i].indexOf(i));
-const off=i=>days.map((x,d)=>people.reduce((a,q,j)=>a+(sf[j][d]===sf[i][d]&&g[j][d]!=="T"?1:0),0));
+const gk=(d,k)=>{const z=days[d].sh[k];return z?z.s+"-"+z.e:"k"+k};
+const gneed=(d,k)=>Math.max(0,...S.map((z,j)=>j).filter(j=>gk(d,j)===gk(d,k)).map(j=>S[j].min));
+// "off" = falta de gente no grupo do turno naquele dia (necessário - trabalhando). Menor = mais sobra = melhor dia para folga.
+const off=i=>days.map((x,d)=>{const k=sf[i][d],key=gk(d,k);const w=people.reduce((a,q,j)=>a+(gk(d,sf[j][d])===key&&g[j][d]==="T"?1:0),0);return gneed(d,k)-w});
 if(tipo==="12x36"){people.forEach((p,i)=>days.forEach((x,d)=>{if(!x.closed)g[i][d]=(x.ep+pos[i])%2===0?"T":"F"}))}
 else{
 if(domN)people.forEach((p,i)=>days.forEach((x,d)=>{if(x.dow===0&&!x.closed&&(x.wk+pos[i])%domN===0)g[i][d]="F"}));
-const okDay=(i,d)=>g[i][d]==="T"&&!(days[d].dow===0&&domN);
+const okDay=(i,d)=>g[i][d]==="T";
 people.forEach((p,i)=>{
 const an=[-1];for(let d=0;d<N;d++)if(g[i][d]!=="T")an.push(d);an.push(N);
 for(let a=0;a<an.length-1;a++){let A=an[a];const B=an[a+1];
 while(B-A-1>MAX){const r=Math.ceil((B-A-1-MAX)/(MAX+1)),o=off(i),hi=Math.min(A+MAX+1,B-1),ideal=A+(B-A)/(r+1);
 const pick=lo=>{let b=-1;for(let d=lo;d<=hi;d++){if(!okDay(i,d))continue;if(b<0||o[d]<o[b]||(o[d]===o[b]&&Math.abs(d-ideal)<Math.abs(b-ideal)))b=d}return b};
-let b=pick(Math.max(A+1,B-r*(MAX+1)));if(b<0)b=pick(A+1);if(b<0)break;g[i][b]="F";A=b}}});
+let b=pick(Math.max(A+1,B-r*(MAX+1)));if(b<0||o[b]>=0){const b2=pick(A+1);if(b2>=0&&(b<0||o[b2]<o[b]))b=b2}if(b<0)break;g[i][b]="F";A=b}}});
 const weeks={};days.forEach((x,d)=>{(weeks[x.wk]=weeks[x.wk]||[]).push(d)});
 Object.values(weeks).forEach(ds=>{const need=ds.length<7?0:R;people.forEach((p,i)=>{
 let have=ds.filter(d=>g[i][d]!=="T").length;
@@ -350,7 +366,7 @@ if(!is12&&mx>6){alerts.push(`${p.n}: ${mx} dias seguidos trabalhando (até dia $
 if(!is12&&domN){let run=0,worst=0;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if(g[i][d]==="T"){run++;worst=Math.max(worst,run)}else run=0});if(worst>=domN)alerts.push(`${p.n}: ${worst} domingos seguidos trabalhando. A regra pede folga a cada ${domN}.`)}
 if(!is12){let shown=0;for(let d=1;d<N;d++){const a=SH(i,d-1),b=SH(i,d);if(g[i][d-1]==="T"&&g[i][d]==="T"&&a&&b){const gap=b.s+1440-a.e;if(gap<660&&shown<2){shown++;alerts.push(`${p.n}: só ${fh(gap)} de descanso entre o dia ${days[d-1].n} e o dia ${days[d].n}. O mínimo é 11h.`);warn.add(i+"-"+d)}}}}
 if(!is12){const wk={};days.forEach((x,d)=>{if(g[i][d]==="T"&&SH(i,d))wk[x.wk]=(wk[x.wk]||0)+SH(i,d).w});const over=Object.entries(wk).map(([w,m])=>{const ds=days.filter(x=>x.wk==w),L=limH(ds[ds.length-1].ep);return m>L*60?{a:ds[0].n,b:ds[ds.length-1].n,m,L}:null}).filter(Boolean);
-if(over.length){const w=over.reduce((x,y)=>y.m>x.m?y:x);alerts.push(over.length===1?`${p.n}: ${fh(w.m)} na semana de ${w.a} a ${w.b}. O limite nessa semana é ${w.L}h.`:`${p.n}: passa do limite de horas em ${over.length} semanas (até ${fh(w.m)}, limite de ${w.L}h).`)}}
+if(over.length){const w=over.reduce((x,y)=>y.m>x.m?y:x);alerts.push((over.length===1?`${p.n}: ${fh(w.m)} na semana de ${w.a} a ${w.b}. O limite nessa semana é ${w.L}h.`:`${p.n}: passa do limite de horas em ${over.length} semanas (até ${fh(w.m)}, limite de ${w.L}h).`)+(tipo==="6x1"?" Na 6x1, a carga diária precisa ser menor (até 7:20 para 44h).":""))}}
 if(!is12){const nd=days.filter(x=>x.ep>=EC).length,req=Math.ceil(2*nd/7-1e-9),have=days.filter((x,d)=>x.ep>=EC&&g[i][d]!=="T").length;if(nd>=7&&have<req)alerts.push(`${p.n}: ${have} folgas no mês, abaixo das ${req} exigidas (média de 2 por semana a partir de 16/12/2026).`)}
 });
 const same=(d,k)=>{const x=days[d];return S.map((z,j)=>j).filter(j=>x.sh[j]&&x.sh[k]&&x.sh[j].s===x.sh[k].s&&x.sh[j].e===x.sh[k].e)};
@@ -369,7 +385,7 @@ $("figs").innerHTML=[[people.length,`pessoas em ${S.length} turno${S.length>1?"s
 .map(([v,l,b])=>`<div class="fig1${b?" bad":""}"><b>${v}</b><span>${l}</span></div>`).join("");
 
 const cls=x=>(x.dow===0?"sun wk ":"")+(x.hol?"hol":"");
-let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.hol)}">${x.n}<small>${x.hol?"Fer":DOW[x.dow]}</small></th>`).join("")+`<th>Folgas</th><th>Horas</th></tr></thead><tbody>`;
+let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.hol)}">${x.n}<small>${DOW[x.dow]}</small></th>`).join("")+`<th>Folgas</th><th>Horas</th></tr></thead><tbody>`;
 const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?"F":v==="V"?"Fé":v==="X"?"":(is12?"12h":(p.t<0?esc((S[k].n||"?").slice(0,2)):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%3} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""}" data-i="${i}" data-d="${d}" title="${esc(p.n)}, dia ${x.n}, ${esc(tt)}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
 const hdr=(t,sub)=>`<tr class="grp"><td class="nm">${esc(t)}</td><td colspan="${N+2}"><span>${sub}</span></td></tr>`;
 S.forEach((s,k)=>{const mem=people.map((p,i)=>[p,i]).filter(([p])=>p.t===k);if(!mem.length)return;
@@ -378,7 +394,7 @@ h+=hdr(s.n,`${t} nos dias úteis · carga ${fh(s.c)}`)+mem.map(([p,i])=>row(p,i)
 const rot=people.map((p,i)=>[p,i]).filter(([p])=>p.t<0);
 if(rot.length)h+=hdr("Rodízio",`troca toda semana, nesta ordem: ${rotSetNames.join(" → ")} · as letras mostram o turno do dia`)+rot.map(([p,i])=>row(p,i)).join("");
 h+=`<tr class="grp"><td class="nm">Cobertura${tip("Quantas pessoas trabalham em cada turno, dia a dia. Conta quem tem turno fixo e quem está em rodízio. Em dias curtos, quando os turnos têm o mesmo horário, todos contam juntos. Vermelho quer dizer que falta gente para o mínimo.")}</td><td colspan="${N+2}"><span>pessoas trabalhando em cada turno; vermelho = abaixo do mínimo</span></td></tr>`;
-S.forEach((s,k)=>{h+=`<tr class="cov"><td class="nm"><span class="sw" style="background:var(--s${k%3});width:11px;height:11px;margin-right:7px;vertical-align:-1px"></span>${esc(s.n)} (mín. ${s.min})</td>`+cov[k].map((w,d)=>`<td class="${w!==null&&w<need[k][d]?"low":""} ${days[d].dow===0?"wk":""}">${w===null?"–":w}</td>`).join("")+`<td></td><td></td></tr>`});
+S.forEach((s,k)=>{h+=`<tr class="cov"><td class="nm"><span class="sw" style="background:var(--s${k%3});width:11px;height:11px;margin-right:7px;vertical-align:-1px"></span>${esc(s.n)} (mín. ${s.min})</td>`+cov[k].map((w,d)=>`<td class="${w!==null&&w<need[k][d]?"low":""} ${days[d].dow===0?"wk":""} ${w!==null&&same(d,k)[0]!==k?"same":""}" ${w!==null&&same(d,k)[0]!==k?'title="Mesmo horário do turno acima neste dia: as pessoas são contadas juntas"':""}>${w===null?"–":(same(d,k)[0]!==k?"=":w)}</td>`).join("")+`<td></td><td></td></tr>`});
 $("grid").innerHTML=h+"</tbody>";
 {const op=[0,1,2,3,4,5,6].filter(d=>!st.hours[d][2]).map(d=>{const o=toM(st.hours[d][0]);let c=toM(st.hours[d][1]);if(c<=o)c+=1440;return[o,c]});
 const lo=op.length?Math.floor(Math.min(...op.map(a=>a[0]))/60)*60:480,hi=op.length?Math.ceil(Math.max(...op.map(a=>a[1]))/60)*60:1320,span=Math.max(60,hi-lo),pc=m=>((m-lo)/span*100).toFixed(2)+"%";
