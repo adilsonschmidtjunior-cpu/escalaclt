@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerador de escala de trabalho grátis: 5x2, 6x1 e 12x36 | EscalaCLT</title>
+<meta name="description" content="Monte a escala de folgas do mês em segundos: turnos, rodízio de domingos e cobertura mínima, já com a nova jornada de 42 horas e 2 folgas por semana. Grátis e sem cadastro.">
+<link rel="canonical" href="https://escalaclt.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EscalaCLT">
+<meta property="og:title" content="Gerador de escala de trabalho grátis: 5x2, 6x1 e 12x36 | EscalaCLT">
+<meta property="og:description" content="Monte a escala de folgas do mês em segundos: turnos, rodízio de domingos e cobertura mínima, já com a nova jornada de 42 horas e 2 folgas por semana. Grátis e sem cadastro.">
+<meta property="og:url" content="https://escalaclt.com.br/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#1b1c20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1c20'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23ffc21a'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ffffff' opacity='.35'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23ffffff' opacity='.35'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23ffc21a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a manager's tool, dense and exact
+   IDEA the printed monthly roster pinned in a staff room, grouped by shift, one column per day
+   PICTURE the roster grid itself, full width, folgas as solid cobalt cells, coverage per shift underneath
+   COLOUR white ground, ink #0b0d17, cobalt #1240e0 leads (title strip, folgas), amber for férias, red only for problems
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT laptop: cobalt strip, settings panel in three columns (equipe | funcionamento | turnos), figures, full-width roster; phone: stacked, roster scrolls with names pinned */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d17,#e9ecf8);--sub:light-dark(#4a5170,#a3abc9);--line:light-dark(#d9def0,#262c45);--zone:light-dark(#eef2ff,#131a33);--co:light-dark(#1240e0,#5b7cff);--coink:#ffffff;--am:light-dark(#f2b01e,#d99a12);--red:light-dark(#d92d20,#ff6b5e);--sun:light-dark(#f4f6fd,#10162b);--s0:light-dark(#d6e4ff,#1c2d5c);--s1:light-dark(#d3f1e3,#123d2e);--s2:light-dark(#ead9fb,#352452);--card:light-dark(#ffffff,#0f1427);--S0:light-dark(#3b6cf0,#7b9bff);--S1:light-dark(#1f9d6b,#3ccf94);--S2:light-dark(#8b5cf6,#b394ff)}
+:root{--hb:light-dark(#1240e0,#1d3cc0);--acc:var(--co);--accink:#fff;--acc2:#fff;--acc2ink:#1240e0;--fo:var(--co);--foink:#fff;--btn:var(--co);--btnink:#fff;--btnt:var(--co)}
+body[data-pal=b]{--zone:light-dark(#e8f3f2,#10292b);--sun:light-dark(#f2f8f7,#0e2224);--hb:light-dark(#0e4a4d,#0d3b3e);--co:light-dark(#0e6b6f,#4fb8b5);--acc:light-dark(#e8590c,#ff8a3d);--accink:#fff;--acc2:#ff8a3d;--acc2ink:#2b1200;--fo:light-dark(#22262e,#e9ecf8);--foink:light-dark(#fff,#0a0d18);--btn:light-dark(#e8590c,#ff8a3d);--btnink:light-dark(#fff,#2b1200);--btnt:light-dark(#c2480a,#ff8a3d)}
+body[data-pal=c]{--zone:light-dark(#efeff2,#1c1d22);--sun:light-dark(#f6f6f8,#17181c);--hb:light-dark(#1b1c20,#141519);--co:light-dark(#3a3d46,#c9ccd6);--acc:#ffc21a;--accink:#1b1c20;--acc2:#ffc21a;--acc2ink:#1b1c20;--fo:#ffc21a;--foink:#1b1c20;--btn:light-dark(#1b1c20,#ffc21a);--btnink:light-dark(#fff,#1b1c20);--btnt:light-dark(#1b1c20,#ffc21a);--am:light-dark(#f07a3a,#e0773d)}
+.pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;font-size:14px;color:#fff}
+.pal button{min-height:34px;padding:0 12px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px}
+.pal button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:light-dark(#f5f7fc,#0a0d18);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--hb) linear-gradient(90deg,var(--hb) 45%,transparent) ,repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 34px);background-color:var(--hb);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+h1{font:600 clamp(32px,4.4vw,46px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.strip p{margin:8px 0 0;max-width:62ch;color:#dfe6ff}
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.ctrl h3,.sec{display:flex;align-items:center;font:600 18px/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 14px}
+.num{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accink);font:600 14px/1 "Space Grotesk",Inter,sans-serif;margin-right:10px}
+.sec{font-size:22px;margin:30px 0 4px}
+label,.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;transition:border-color .15s}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--co) 45%,var(--line))}
+input[type=checkbox]{width:auto;margin:0}
+.row{display:grid;gap:6px;align-items:center;margin-bottom:6px}
+.staff .row{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 36px}
+.hours .row{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) auto;font-size:14px}
+.hours .row b{font-weight:600}
+.hours .row label{display:flex;gap:4px;align-items:center;margin:0;font-weight:500;font-size:13px}
+.shifts .row{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.6fr);font-size:13px}
+.shifts input:disabled{opacity:.35}
+.shifts select{padding-inline:6px}
+.shifts .hd{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+.x{min-height:36px;padding:0;border-radius:8px;background:var(--bg);color:var(--sub);border:1px solid var(--line);font-size:18px}
+.add{min-height:40px;font-size:14px;margin-top:4px}
+.gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:8px 0 0;font-size:14px}
+.hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:20px 0 14px}
+.fig1{border-top:3px solid var(--acc);padding-top:8px}
+.fig1 b{display:block;font:600 34px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.fig1 span{font-size:13px;color:var(--sub)}
+.fig1.bad{border-color:var(--red)}.fig1.bad b{color:var(--red)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%}
+th,td{border-bottom:1px solid var(--line);text-align:center;padding:0;height:32px;min-width:28px}
+thead th{font-weight:600;line-height:1.1;padding:8px 2px;background:var(--card)}
+thead th small{display:block;font-weight:500;color:var(--sub)}
+th.nm,td.nm{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:0 12px;min-width:130px;white-space:nowrap;font-weight:600;border-right:1px solid var(--line)}
+tr.grp td{background:var(--zone);height:30px;text-align:left;font-weight:600;padding:0 12px}
+tr.grp td.nm{background:var(--zone)}
+tr.grp span{font-weight:500;color:var(--sub)}
+.sun{background:var(--sun)}
+.hol small{color:var(--red)!important}
+td.c{cursor:pointer;user-select:none}
+td.c:hover{outline:2px solid var(--co);outline-offset:-2px}
+td.F{background:var(--fo);color:var(--foink);font-weight:700;font-size:12px}
+td.V{background:var(--am);color:#1b1300;font-weight:700}
+td.X{color:var(--sub);background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 5px)}
+td.T{color:var(--sub);font-size:11px;font-weight:600}
+td.T.s0{background:var(--s0)}td.T.s1{background:var(--s1)}td.T.s2{background:var(--s2)}
+td.wk,th.wk{border-left:2px solid var(--line)}
+tbody td{border-right:1px solid color-mix(in srgb,var(--card) 70%,transparent)}
+td.F{border-radius:0}
+td.edit{box-shadow:inset 0 -3px 0 var(--ink)}
+td.warn{box-shadow:inset 0 0 0 2px var(--red)}
+td.tot{font-weight:600;padding:0 8px;white-space:nowrap}
+tr.cov td{font-weight:700;border-bottom:1px solid var(--line)}
+tr.cov td.nm{font-weight:600;color:var(--sub)}
+tr.cov td.low{color:#fff;background:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:14px 0}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid var(--line);display:inline-block}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
+button.ghost{background:var(--card);color:var(--btnt)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.q{display:inline-grid;place-items:center;width:18px;height:18px;min-height:0;padding:0;margin-left:5px;border-radius:50%;border:1px solid var(--sub);background:var(--bg);color:var(--sub);font:700 11px/1 Inter,system-ui,sans-serif;vertical-align:1px;cursor:help}
+.q:hover,.q:focus-visible{background:var(--co);border-color:var(--co);color:#fff;filter:none}
+#tipbox{position:fixed;z-index:50;max-width:280px;padding:10px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font:500 14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;color:#fff;font-size:15px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc2);color:var(--acc2ink);font-size:13px;margin-right:6px}
+#toGrid{display:none}
+@media(max-width:700px){#toGrid{display:block;position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 18px rgba(18,64,224,.35);border-radius:999px;padding:0 22px}#toGrid[hidden]{display:none}}
+.wkmap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.wkmap .lab{font-size:13px;color:var(--sub);font-weight:600;display:flex;justify-content:space-between;margin:0 0 8px 40px}
+.wr{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px;font-size:13px;font-weight:600}
+.tr{position:relative;height:26px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--h)))}
+.op{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--zone);border:1px solid var(--line)}
+.sg{position:absolute;height:6px;border-radius:3px}
+.cl{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--sub);font-weight:500}
+.law{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:15px}
+.sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.alerts{margin:0;padding-left:20px}
+.alerts li{margin:4px 0}
+.alerts li.r::marker{color:var(--red)}
+.ok{color:var(--sub)}
+h2{font:600 22px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;margin:26px 0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.htab th,.htab td{text-align:left;padding:0 10px;height:30px;white-space:nowrap}
+.htab th{font-size:12px;color:var(--sub)}
+.notes{display:grid;gap:10px;font-size:15px;color:var(--sub)}
+.notes p{margin:0}
+.ctrl .third{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.ctrl .third{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ctrl{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.gen{grid-template-columns:minmax(0,1fr)}.sp{margin-left:0}}
+
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+a{color:inherit}
+nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 22px;font-size:15px}
+nav.top a{color:#fff;text-decoration:none;opacity:.85}
+nav.top a:hover{opacity:1;text-decoration:underline}
+nav.top .brand{font:600 20px/1 "Space Grotesk",Inter,sans-serif;opacity:1;margin-right:auto;display:inline-flex;align-items:center;gap:8px}
+nav.top .brand i{width:14px;height:14px;border-radius:3px;background:#ffc21a;display:inline-block}
+footer.site{border-top:1px solid var(--line);margin-top:30px;padding-block:28px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font-size:14px;color:var(--sub)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer.site a{color:var(--sub)}
+footer.site .sp2{margin-left:auto}
+.doc{max-width:760px}
+.doc h2{margin:34px 0 10px}
+.doc p,.doc li{font-size:17px;line-height:1.65}
+.doc table{font-size:15px;margin:10px 0}
+.doc th,.doc td{text-align:left;padding:8px 12px;height:auto;white-space:normal}
+.tl{display:grid;gap:0;margin:18px 0 8px;border-left:3px solid var(--line);padding-left:20px}
+.tl div{position:relative;padding:0 0 18px}
+.tl div::before{content:"";position:absolute;left:-29px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.tl div.on::before{background:#ffc21a;border-color:#1b1c20}
+.tl b{display:block;font:600 19px/1.2 "Space Grotesk",Inter,sans-serif}
+.tl span{color:var(--sub);font-size:16px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:#1b1c20;color:#fff;text-decoration:none;font-weight:700;margin:8px 0}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:600;cursor:pointer;font-size:17px}
+.faq p{margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EscalaCLT – Gerador de escala de trabalho", "url": "https://escalaclt.com.br/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "description": "Gerador gratuito de escala de trabalho 5x2, 6x1 e 12x36 com turnos, rodízio de domingos e conferência da nova jornada de 42 horas."}</script>
+</head>
+<body data-pal="c">
+<header class="band strip"><div class="wrap">
+<nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/sobre">Sobre</a></nav>
+<h1>Gerador de escala de trabalho</h1>
+<p>Monte a escala do mês com turnos, rodízio e horários diferentes por dia: folgas distribuídas, rodízio de domingos, cobertura por turno e horas semanais conferidas. A escala abaixo já vem com um exemplo: troque pelos seus dados.</p>
+<ol class="steps"><li><b>1</b>Equipe</li><li><b>2</b>Horário da loja</li><li><b>3</b>Turnos</li><li><b>4</b>Regras</li><li><b>5</b>Escala pronta</li></ol>
+</div></header>
+<div id="tipbox" hidden></div>
+
+<main class="band"><div class="wrap">
+<div class="law"><b>Lei nova:</b> a partir de 16/12/2026 o limite é de <b>42 horas por semana com 2 folgas</b> (fim da escala 6x1), e cai para <b>40 horas</b> em dezembro de 2027. A escala já confere as regras pela data de cada semana.<button type="button" class="q" data-tip="Emenda Constitucional 141, promulgada em 16/10/2026. As 2 folgas podem variar de semana para semana, desde que a média do mês seja de 2 por semana e ninguém fique mais de 6 dias sem folga. Uma delas deve cair, de preferência, no domingo. O limite de 8 horas por dia continua." aria-label="Ajuda">?</button></div>
+<section class="ctrl" aria-label="Configuração">
+<div class="staff card">
+<h3><span class="num">1</span>Equipe<button type="button" class="q" data-tip="Escreva o nome de cada pessoa e escolha o turno dela. Em Rodízio, a pessoa troca de turno toda semana. Use o × para tirar alguém da escala." aria-label="Ajuda">?</button></h3>
+<div id="staff"></div>
+<button class="ghost add" id="addp" type="button">+ Adicionar pessoa</button>
+<p class="hint">Nomes de exemplo. Troque pelos da sua equipe.</p>
+</div>
+<div class="hours card">
+<h3><span class="num">2</span>Funcionamento<button type="button" class="q" data-tip="Hora em que a loja abre e fecha em cada dia da semana. Marque fecha nos dias em que ela não abre: ninguém trabalha e o dia conta como descanso." aria-label="Ajuda">?</button></h3>
+<div id="hours"></div>
+<div class="chk"><label class="chk" style="margin:0"><input type="checkbox" id="fer"> Fecha nos feriados nacionais</label><button type="button" class="q" data-tip="Marque se a loja não abre nos feriados nacionais (eles aparecem como Fer no calendário). Feriados estaduais e municipais não estão incluídos: clique no dia para dar folga." aria-label="Ajuda">?</button></div>
+<div class="wkmap" id="wkmap"></div>
+</div>
+<div class="third">
+<div class="card">
+<h3><span class="num">3</span>Turnos<button type="button" class="q" data-tip="Cada turno é um horário de trabalho. Crie até 3, por exemplo abertura, intermediário e fechamento, e diga quantas pessoas cada um precisa por dia." aria-label="Ajuda">?</button></h3>
+<div class="shifts">
+<div class="row hd"><span>Nome</span><span>Horário<button type="button" class="q" data-tip="Abre a loja: começa quando a loja abre. Fecha a loja: termina quando ela fecha. Horário fixo: começa sempre na hora de entrada, como um turno intermediário." aria-label="Ajuda">?</button></span><span>Entrada<button type="button" class="q" data-tip="Hora de começar. Só vale para turnos de horário fixo; os outros calculam a entrada sozinhos pelo horário da loja." aria-label="Ajuda">?</button></span><span>Carga/dia<button type="button" class="q" data-tip="Horas de trabalho por dia, sem contar o intervalo. Escreva como 8:00 ou 7:20 (sete horas e vinte). O limite diário é 8 horas; 8:00 em 5 dias dá 40 horas na semana." aria-label="Ajuda">?</button></span><span>Mínimo<button type="button" class="q" data-tip="Menor número de pessoas que este turno precisa todos os dias. Se faltar gente, o número fica vermelho na linha de cobertura." aria-label="Ajuda">?</button></span></div>
+<div id="shifts"></div>
+</div>
+<button class="ghost add" id="adds" type="button">+ Adicionar turno</button>
+<p class="hint">Quem está em Rodízio passa por todos os turnos, um por semana.</p>
+</div>
+<div class="card">
+<h3><span class="num">4</span>Regras do mês</h3>
+<div class="gen">
+<div><label for="mes">Mês<button type="button" class="q" data-tip="Mês da escala. Os feriados nacionais e os domingos daquele mês entram sozinhos no calendário." aria-label="Ajuda">?</button></label><input id="mes" type="month"></div>
+<div><label for="tipo">Tipo de escala<button type="button" class="q" data-tip="5x2: trabalha 5 dias e folga 2 por semana, o padrão exigido pela lei a partir de 16/12/2026. 6x1: trabalha 6 e folga 1, permitido só até 15/12/2026. 12x36: trabalha 12 horas e descansa 36, ou seja, dia sim, dia não." aria-label="Ajuda">?</button></label><select id="tipo"><option value="5x2">5x2</option><option value="6x1">6x1 (regra antiga)</option><option value="12x36">12x36</option></select></div>
+<div><label for="dom">Folga no domingo<button type="button" class="q" data-tip="No comércio, a lei exige que cada pessoa folgue pelo menos um domingo a cada 3 semanas. Algumas convenções pedem a cada 2. Escolha Sem regra se o seu setor não tiver essa exigência." aria-label="Ajuda">?</button></label><select id="dom"><option value="3">1 a cada 3 semanas</option><option value="2">Quinzenal</option><option value="0">Sem regra</option></select></div>
+<div><label for="int">Intervalo (h:mm)<button type="button" class="q" data-tip="Pausa para refeição em turnos de mais de 6 horas: mínimo 1:00 e máximo 2:00. Em turnos de 4 a 6 horas, a pausa de 15 minutos já é calculada sozinha." aria-label="Ajuda">?</button></label><input id="int" inputmode="numeric"></div>
+</div>
+</div>
+</div>
+</section>
+
+<h2 class="sec"><span class="num">5</span>Escala pronta</h2>
+<p class="hint" style="margin:0 0 4px">Passe o mouse num dia para ver o horário. Clique para trocar entre trabalho, folga e férias.</p>
+<div class="figs" id="figs"></div>
+
+<div class="scroll" id="gridwrap"><table id="grid"></table></div>
+<button id="toGrid" type="button">Ver escala ↓</button>
+
+<div class="bar">
+<span id="shlg" style="display:contents"></span>
+<span class="lg"><span class="sw" style="background:var(--fo)"></span>Folga</span>
+<span class="lg"><span class="sw" style="background:var(--am)"></span>Férias / afastamento</span>
+<span class="lg"><span class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 5px)"></span>Fechado</span>
+<span class="lg"><span class="sw" style="box-shadow:inset 0 -3px 0 var(--ink)"></span>Ajustado à mão<button type="button" class="q" data-tip="Clique em qualquer dia de uma pessoa para trocar: trabalho, depois folga, depois férias, e volta para trabalho. Os dias que você mudou ficam sublinhados." aria-label="Ajuda">?</button></span>
+<div class="sp">
+<button class="ghost" id="reset" type="button" title="Volta para a escala sugerida, apagando as mudanças feitas à mão neste mês">Desfazer ajustes</button>
+<button id="copy" type="button" title="Copia a escala para colar no Excel ou no Google Sheets">Copiar para planilha</button>
+</div>
+</div>
+
+<div class="two">
+<div><h2>Alertas<button type="button" class="q" data-tip="Problemas que a escala tem agora: mais de 6 dias seguidos, menos de 2 folgas por semana em média, horas acima do limite da semana (44h, 42h ou 40h conforme a data), menos de 11 horas de descanso entre um dia e outro, domingos seguidos sem folga ou turno sem o mínimo de pessoas." aria-label="Ajuda">?</button></h2><ul class="alerts" id="alerts"></ul></div>
+<div><h2>Horário de cada turno por dia<button type="button" class="q" data-tip="Mostra a entrada, a saída e as horas trabalhadas de cada turno, dia a dia. A saída já inclui o intervalo." aria-label="Ajuda">?</button></h2><div class="scroll"><table class="htab" id="htab"></table></div>
+<p class="hint">Turnos de abertura começam quando a loja abre; os de fechamento terminam quando fecha. Em dias mais curtos, o turno vira o dia inteiro e a carga diminui.</p></div>
+</div>
+
+<h2>Como a escala é montada</h2>
+<div class="notes">
+<p>Primeiro entram os dias fechados e os domingos de folga, em rodízio dentro de cada turno, para que cada domingo tenha poucas pessoas de folga ao mesmo tempo. Depois as outras folgas vão para o dia com mais gente do mesmo turno, sem ninguém passar de 6 dias seguidos.</p>
+<p>Regras conferidas: descanso semanal após no máximo 6 dias de trabalho (CLT art. 67; OJ 410 do TST), domingo de folga pelo menos a cada 3 semanas no comércio (Lei 10.101/2000, art. 6º) e jornada semanal pela Emenda Constitucional 141/2026: até 44 horas até 15/12/2026, 42 horas com 2 folgas por semana a partir de 16/12/2026 e 40 horas a partir de dezembro de 2027, com limite de 8 horas por dia. Intervalo de 15 minutos em jornadas de 4 a 6 horas, e o intervalo escolhido acima delas (CLT art. 71).</p>
+<p>Quer entender a mudança da lei? Leia o <a href="/nova-lei-jornada-42-horas">guia da nova jornada de 42 horas</a>. A escala é uma sugestão. Convenções coletivas podem ter regras próprias para feriados, domingos e 12x36: confira a da sua categoria antes de publicar.</p>
+</div>
+
+<h2>Perguntas frequentes</h2>
+<div class="faq">
+<details><summary>A escala 6x1 ainda é permitida?</summary><p>Até 15/12/2026, sim. A partir de 16/12/2026, a Emenda Constitucional 141 exige 2 folgas remuneradas por semana, em média no mês, então a 6x1 deixa de ser permitida para quem trabalha com carteira assinada. O gerador avisa quando a escala escolhida não cumpre a regra da data.</p></details>
+<details><summary>Qual é o limite de horas por semana?</summary><p>44 horas até 15/12/2026, 42 horas a partir de 16/12/2026 e 40 horas a partir de dezembro de 2027. O limite de 8 horas por dia continua. A ferramenta confere cada semana pela regra que vale naquela data.</p></details>
+<details><summary>Como funciona o rodízio de domingos?</summary><p>No comércio, cada pessoa precisa folgar pelo menos um domingo a cada 3 semanas (Lei 10.101/2000). O gerador distribui os domingos em rodízio para que nunca fiquem muitas pessoas de folga no mesmo domingo, e o rodízio continua de um mês para o outro.</p></details>
+<details><summary>Preciso criar conta ou pagar?</summary><p>Não. O gerador é grátis e funciona direto no navegador. Os nomes e horários que você digita ficam só no seu aparelho e não são enviados para nenhum servidor.</p></details>
+<details><summary>Como passo a escala para o Excel ou Google Sheets?</summary><p>Clique em "Copiar para planilha" e cole na primeira célula da planilha. Cada pessoa vira uma linha e cada dia uma coluna, com o turno ou a folga escritos por extenso.</p></details>
+</div>
+</div></main>
+
+
+<footer class="site"><div class="wrap"><span>EscalaCLT · ferramenta gratuita, sem cadastro</span><a href="/nova-lei-jornada-42-horas">Nova lei da jornada</a><a href="/sobre">Sobre e contato</a><a href="/privacidade">Privacidade</a><span class="sp2">hello@escalaclt.com.br</span></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DOW=["D","S","T","Q","Q","S","S"],DOWN=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const KEY="escala-folgas-v4";
+const EC=Date.UTC(2026,11,16)/864e5,EC40=Date.UTC(2027,11,16)/864e5;
+const limH=ep=>ep<EC?44:(ep<EC40?42:40);
+const tip=t=>`<button type="button" class="q" data-tip="${t}" aria-label="Ajuda">?</button>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toM=s=>{const m=String(s||"").trim().match(/^(\d{1,2})(?:[:h.](\d{2}))?$/);return m?(+m[1])*60+(+(m[2]||0)):0};
+const fm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const fh=m=>Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):"");
+const next=new Date();next.setDate(1);next.setMonth(next.getMonth()+1);
+const defMes=next.getFullYear()+"-"+String(next.getMonth()+1).padStart(2,"0");
+let st={mes:defMes,tipo:"5x2",dom:"3",int:"1:00",fer:false,
+staff:[["Ana Souza",0],["Bruno Lima",0],["Carla Mendes",-1],["Diego Rocha",-1],["Elisa Prado",-1],["Fábio Nunes",-1],["Gabi Torres",1],["Hugo Alves",1],["Íris Costa",2]],
+hours:[["14:00","20:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:00",0]],
+shifts:[["Abertura","a","8:00","2",""],["Fechamento","f","8:00","2",""],["Intermediário","x","8:00","0","12:00"]]};
+let ov={};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){st={...st,...s.st};ov=s.ov||{}}}catch(e){}
+
+function drawForms(){
+const opts=st.shifts.map((s,k)=>`<option value="${k}">${esc(s[0]||"Turno "+(k+1))}</option>`).join("")+`<option value="-1">Rodízio</option>`;
+$("staff").innerHTML=st.staff.map((p,i)=>`<div class="row"><input data-s="${i}" data-f="0" value="${esc(p[0])}" aria-label="Nome"><select data-s="${i}" data-f="1" aria-label="Turno">${opts}</select><button class="x" data-del="${i}" type="button" aria-label="Remover">×</button></div>`).join("");
+st.staff.forEach((p,i)=>{$("staff").querySelector(`select[data-s="${i}"]`).value=p[1]<0?-1:Math.min(p[1],st.shifts.length-1)});
+$("hours").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=st.hours[d];return `<div class="row"><b>${DOWN[d]}</b><input type="time" data-h="${d}" data-f="0" value="${h[0]}" aria-label="Abre ${DOWN[d]}" ${h[2]?"disabled":""}><input type="time" data-h="${d}" data-f="1" value="${h[1]}" aria-label="Fecha ${DOWN[d]}" ${h[2]?"disabled":""}><label><input type="checkbox" data-h="${d}" data-f="2" ${h[2]?"checked":""}>fecha</label></div>`}).join("");
+$("shifts").innerHTML=st.shifts.map((s,k)=>`<div class="row"><input data-t="${k}" data-f="0" value="${esc(s[0])}" aria-label="Nome do turno"><select data-t="${k}" data-f="1" aria-label="Horário"><option value="a">Abre a loja</option><option value="f">Fecha a loja</option><option value="x">Horário fixo</option></select><input type="time" data-t="${k}" data-f="4" value="${esc(s[4]||"12:00")}" aria-label="Entrada" ${s[1]==="x"?"":"disabled"}><input data-t="${k}" data-f="2" value="${esc(s[2])}" inputmode="numeric" aria-label="Carga diária"><input data-t="${k}" data-f="3" value="${esc(s[3])}" type="number" min="0" inputmode="numeric" aria-label="Mínimo de pessoas"></div>`).join("");
+st.shifts.forEach((s,k)=>{$("shifts").querySelector(`select[data-t="${k}"]`).value=s[1]});
+$("adds").hidden=st.shifts.length>=3;
+}
+$("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("int").value=st.int;$("fer").checked=st.fer;
+drawForms();
+
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return Date.UTC(y,mo-1,da)}
+function holidays(y){const f={"01-01":"Confraternização","04-21":"Tiradentes","05-01":"Dia do Trabalho","09-07":"Independência","10-12":"N. Sra. Aparecida","11-02":"Finados","11-15":"Proclamação da República","11-20":"Consciência Negra","12-25":"Natal"};const gf=new Date(easter(y)-2*864e5);f[String(gf.getUTCMonth()+1).padStart(2,"0")+"-"+String(gf.getUTCDate()).padStart(2,"0")]="Sexta-feira Santa";return f}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({st,ov}))}catch(e){}}
+
+function build(){
+const IV=toM(st.int)||60;
+const brk=w=>w>360?IV:(w>240?15:0);
+const people=st.staff.map(p=>({n:p[0].trim(),t:p[1]<0?-1:Math.min(p[1],st.shifts.length-1)})).filter(p=>p.n);
+const S=st.shifts.map(s=>({n:s[0]||"Turno",a:s[1],c:toM(s[2])||480,min:+s[3]||0,in:toM(s[4]||"12:00")}));
+
+const [Y,M]=(st.mes||defMes).split("-").map(Number),N=new Date(Date.UTC(Y,M,0)).getUTCDate(),hol=holidays(Y);
+const days=[];
+for(let d=0;d<N;d++){const t=Date.UTC(Y,M-1,d+1),dow=new Date(t).getUTCDay(),ep=Math.floor(t/864e5),k=String(M).padStart(2,"0")+"-"+String(d+1).padStart(2,"0");
+const h=st.hours[dow],o=toM(h[0]);let c=toM(h[1]);if(c<=o)c+=1440;
+const closed=!!h[2]||(st.fer&&!!hol[k]);
+const sh=S.map(s=>{if(closed)return null;const len=c-o,span=s.c+brk(s.c);if(s.a==="x"){let a0=s.in;if(a0<o-360)a0+=1440;const s0=Math.max(a0,o),e0=Math.min(a0+span,c);if(e0-s0<60)return null;return{s:s0,e:e0,w:e0-s0===span?s.c:(e0-s0)-brk(e0-s0)}}if(span<=len){const s0=s.a==="a"?o:c-span;return{s:s0,e:s0+span,w:s.c}}return{s:o,e:c,w:len-brk(len)}});
+days.push({n:d+1,dow,ep,wk:Math.floor((ep+4)/7),hol:hol[k]||"",closed,sh})}
+const tipo=st.tipo,domN=+st.dom,R=tipo==="5x2"?2:1,MAX=tipo==="5x2"?5:6;
+const g=people.map(()=>days.map(x=>x.closed?"X":"T"));
+const ref1=days.find(x=>x.dow>=1&&x.dow<=5&&x.sh.some(Boolean))||days.find(x=>x.sh.some(Boolean));
+const rotSet=S.map((s,k)=>k).sort((a,b)=>((ref1&&ref1.sh[a]?ref1.sh[a].s:0)-(ref1&&ref1.sh[b]?ref1.sh[b].s:0)));
+const grp=people.map(p=>people.map((q,j)=>q.t===p.t?j:-1).filter(j=>j>=0));
+const pos0=people.map((p,i)=>grp[i].indexOf(i));
+const sf=people.map((p,i)=>days.map(x=>p.t>=0?p.t:rotSet[(x.wk+pos0[i])%rotSet.length]));
+const pos=people.map((p,i)=>grp[i].indexOf(i));
+const off=i=>days.map((x,d)=>people.reduce((a,q,j)=>a+(sf[j][d]===sf[i][d]&&g[j][d]!=="T"?1:0),0));
+if(tipo==="12x36"){people.forEach((p,i)=>days.forEach((x,d)=>{if(!x.closed)g[i][d]=(x.ep+pos[i])%2===0?"T":"F"}))}
+else{
+if(domN)people.forEach((p,i)=>days.forEach((x,d)=>{if(x.dow===0&&!x.closed&&(x.wk+pos[i])%domN===0)g[i][d]="F"}));
+const okDay=(i,d)=>g[i][d]==="T"&&!(days[d].dow===0&&domN);
+people.forEach((p,i)=>{
+const an=[-1];for(let d=0;d<N;d++)if(g[i][d]!=="T")an.push(d);an.push(N);
+for(let a=0;a<an.length-1;a++){let A=an[a];const B=an[a+1];
+while(B-A-1>MAX){const r=Math.ceil((B-A-1-MAX)/(MAX+1)),o=off(i),hi=Math.min(A+MAX+1,B-1),ideal=A+(B-A)/(r+1);
+const pick=lo=>{let b=-1;for(let d=lo;d<=hi;d++){if(!okDay(i,d))continue;if(b<0||o[d]<o[b]||(o[d]===o[b]&&Math.abs(d-ideal)<Math.abs(b-ideal)))b=d}return b};
+let b=pick(Math.max(A+1,B-r*(MAX+1)));if(b<0)b=pick(A+1);if(b<0)break;g[i][b]="F";A=b}}});
+const weeks={};days.forEach((x,d)=>{(weeks[x.wk]=weeks[x.wk]||[]).push(d)});
+Object.values(weeks).forEach(ds=>{const need=ds.length<7?0:R;people.forEach((p,i)=>{
+let have=ds.filter(d=>g[i][d]!=="T").length;
+while(have<need){const o=off(i),pool=ds.filter(d=>okDay(i,d));if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}})});
+if(tipo==="5x2"){const nd=days.filter(x=>x.ep>=EC).length||N,req=Math.ceil(2*nd/7-1e-9),fromD=days.some(x=>x.ep>=EC)?EC:0;if(nd)people.forEach((p,i)=>{let have=days.filter((x,d)=>x.ep>=fromD&&g[i][d]!=="T").length;while(have<req){const o=off(i),pool=days.map((x,d)=>d).filter(d=>days[d].ep>=fromD&&okDay(i,d));if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}})}
+}
+people.forEach((p,i)=>days.forEach((x,d)=>{const v=ov[p.n+"|"+st.mes+"|"+x.n];if(v&&!x.closed)g[i][d]=v}));
+return{people,S,days,g,N,tipo,domN,sf,rotSet}
+}
+
+function render(){
+const {people,S,days,g,N,tipo,domN,sf,rotSet}=build();
+const SH=(i,d)=>days[d].sh[sf[i][d]];
+const rotSetNames=rotSet.map(k=>S[k].n);
+const is12=tipo==="12x36";
+const alerts=[],warn=new Set();
+const mins=people.map((p,i)=>days.reduce((a,x,d)=>a+(g[i][d]==="T"&&SH(i,d)?SH(i,d).w:0),0));
+people.forEach((p,i)=>{
+let s=0,mx=0,end=-1;for(let d=0;d<N;d++){if(g[i][d]==="T"){s++;if(s>mx){mx=s;end=d}}else s=0}
+if(!is12&&mx>6){alerts.push(`${p.n}: ${mx} dias seguidos trabalhando (até dia ${days[end].n}). O limite é 6.`);for(let d=end-mx+1;d<=end;d++)warn.add(i+"-"+d)}
+if(!is12&&domN){let run=0,worst=0;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if(g[i][d]==="T"){run++;worst=Math.max(worst,run)}else run=0});if(worst>=domN)alerts.push(`${p.n}: ${worst} domingos seguidos trabalhando. A regra pede folga a cada ${domN}.`)}
+if(!is12){let shown=0;for(let d=1;d<N;d++){const a=SH(i,d-1),b=SH(i,d);if(g[i][d-1]==="T"&&g[i][d]==="T"&&a&&b){const gap=b.s+1440-a.e;if(gap<660&&shown<2){shown++;alerts.push(`${p.n}: só ${fh(gap)} de descanso entre o dia ${days[d-1].n} e o dia ${days[d].n}. O mínimo é 11h.`);warn.add(i+"-"+d)}}}}
+if(!is12){const wk={};days.forEach((x,d)=>{if(g[i][d]==="T"&&SH(i,d))wk[x.wk]=(wk[x.wk]||0)+SH(i,d).w});const over=Object.entries(wk).map(([w,m])=>{const ds=days.filter(x=>x.wk==w),L=limH(ds[ds.length-1].ep);return m>L*60?{a:ds[0].n,b:ds[ds.length-1].n,m,L}:null}).filter(Boolean);
+if(over.length){const w=over.reduce((x,y)=>y.m>x.m?y:x);alerts.push(over.length===1?`${p.n}: ${fh(w.m)} na semana de ${w.a} a ${w.b}. O limite nessa semana é ${w.L}h.`:`${p.n}: passa do limite de horas em ${over.length} semanas (até ${fh(w.m)}, limite de ${w.L}h).`)}}
+if(!is12){const nd=days.filter(x=>x.ep>=EC).length,req=Math.ceil(2*nd/7-1e-9),have=days.filter((x,d)=>x.ep>=EC&&g[i][d]!=="T").length;if(nd>=7&&have<req)alerts.push(`${p.n}: ${have} folgas no mês, abaixo das ${req} exigidas (média de 2 por semana a partir de 16/12/2026).`)}
+});
+const same=(d,k)=>{const x=days[d];return S.map((z,j)=>j).filter(j=>x.sh[j]&&x.sh[k]&&x.sh[j].s===x.sh[k].s&&x.sh[j].e===x.sh[k].e)};
+if(tipo==="6x1"&&days.some(x=>x.ep>=EC))alerts.unshift("A escala 6x1 não é mais permitida a partir de 16/12/2026: a Emenda Constitucional 141 exige 2 folgas por semana. Troque para 5x2.");
+S.forEach(s=>{if(!is12&&s.c>480)alerts.push(`${s.n}: carga de ${fh(s.c)} por dia, acima do limite de 8h. Só vale com acordo ou convenção coletiva.`)});
+const cov=S.map((s,k)=>days.map((x,d)=>(x.closed||!x.sh[k])?null:people.reduce((a,p,i)=>a+(same(d,k).includes(sf[i][d])&&g[i][d]==="T"?1:0),0)));
+const need=S.map((s,k)=>days.map((x,d)=>(x.closed||!x.sh[k])?0:Math.max(...same(d,k).map(j=>S[j].min))));
+S.forEach((s,k)=>{const low=days.filter((x,d)=>cov[k][d]!==null&&cov[k][d]<need[k][d]);if(low.length)alerts.push(`${s.n} abaixo do mínimo de ${s.min}: dia${low.length>1?"s":""} ${low.map(x=>x.n).join(", ")}.`);
+});
+
+const folgas=people.map((p,i)=>g[i].filter(v=>v==="F"||v==="X").length);
+const domF=people.map((p,i)=>days.filter((x,d)=>x.dow===0&&(g[i][d]==="F"||g[i][d]==="X")).length);
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const f1=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:1});
+$("figs").innerHTML=[[people.length,`pessoas em ${S.length} turno${S.length>1?"s":""}`],[f1(avg(folgas)),"folgas por pessoa no mês"+tip("Média de dias sem trabalho no mês, contando os dias em que a loja fecha.")],[is12?"–":f1(avg(domF)),"domingos de folga por pessoa"+tip("Média de domingos livres por pessoa no mês. A regra do domingo garante que ninguém passe muitos domingos seguidos trabalhando.")],[fh(Math.round(avg(mins)/60)*60),"horas por pessoa no mês"+tip("Média de horas trabalhadas no mês, sem contar intervalos. A coluna Horas da tabela mostra o total de cada pessoa.")],[alerts.length,"alertas",alerts.length>0]]
+.map(([v,l,b])=>`<div class="fig1${b?" bad":""}"><b>${v}</b><span>${l}</span></div>`).join("");
+
+const cls=x=>(x.dow===0?"sun wk ":"")+(x.hol?"hol":"");
+let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.hol)}">${x.n}<small>${x.hol?"Fer":DOW[x.dow]}</small></th>`).join("")+`<th>Folgas</th><th>Horas</th></tr></thead><tbody>`;
+const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?"F":v==="V"?"Fé":v==="X"?"":(is12?"12h":(p.t<0?esc((S[k].n||"?").slice(0,2)):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%3} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""}" data-i="${i}" data-d="${d}" title="${esc(p.n)}, dia ${x.n}, ${esc(tt)}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
+const hdr=(t,sub)=>`<tr class="grp"><td class="nm">${esc(t)}</td><td colspan="${N+2}"><span>${sub}</span></td></tr>`;
+S.forEach((s,k)=>{const mem=people.map((p,i)=>[p,i]).filter(([p])=>p.t===k);if(!mem.length)return;
+const wd=days.find(x=>x.dow===1&&x.sh[k])||days.find(x=>x.sh[k]);const t=wd?`${fm(wd.sh[k].s%1440)}–${fm(wd.sh[k].e%1440)}`:"";
+h+=hdr(s.n,`${t} nos dias úteis · carga ${fh(s.c)}`)+mem.map(([p,i])=>row(p,i)).join("")});
+const rot=people.map((p,i)=>[p,i]).filter(([p])=>p.t<0);
+if(rot.length)h+=hdr("Rodízio",`troca toda semana, nesta ordem: ${rotSetNames.join(" → ")} · as letras mostram o turno do dia`)+rot.map(([p,i])=>row(p,i)).join("");
+h+=`<tr class="grp"><td class="nm">Cobertura${tip("Quantas pessoas trabalham em cada turno, dia a dia. Conta quem tem turno fixo e quem está em rodízio. Em dias curtos, quando os turnos têm o mesmo horário, todos contam juntos. Vermelho quer dizer que falta gente para o mínimo.")}</td><td colspan="${N+2}"><span>pessoas trabalhando em cada turno; vermelho = abaixo do mínimo</span></td></tr>`;
+S.forEach((s,k)=>{h+=`<tr class="cov"><td class="nm"><span class="sw" style="background:var(--s${k%3});width:11px;height:11px;margin-right:7px;vertical-align:-1px"></span>${esc(s.n)} (mín. ${s.min})</td>`+cov[k].map((w,d)=>`<td class="${w!==null&&w<need[k][d]?"low":""} ${days[d].dow===0?"wk":""}">${w===null?"–":w}</td>`).join("")+`<td></td><td></td></tr>`});
+$("grid").innerHTML=h+"</tbody>";
+{const op=[0,1,2,3,4,5,6].filter(d=>!st.hours[d][2]).map(d=>{const o=toM(st.hours[d][0]);let c=toM(st.hours[d][1]);if(c<=o)c+=1440;return[o,c]});
+const lo=op.length?Math.floor(Math.min(...op.map(a=>a[0]))/60)*60:480,hi=op.length?Math.ceil(Math.max(...op.map(a=>a[1]))/60)*60:1320,span=Math.max(60,hi-lo),pc=m=>((m-lo)/span*100).toFixed(2)+"%";
+const ref={};days.forEach(x=>{if(!ref[x.dow])ref[x.dow]=x});
+$("wkmap").innerHTML=`<div class="lab"><span>${fm(lo%1440)}</span><span>Turnos ao longo do dia</span><span>${fm(hi%1440)}</span></div>`+[1,2,3,4,5,6,0].map(d=>{const h=st.hours[d],x=ref[d];if(h[2])return `<div class="wr"><span>${DOWN[d]}</span><div class="tr" style="--h:${span/60}"><span class="cl">fechada</span></div></div>`;const o=toM(h[0]);let c=toM(h[1]);if(c<=o)c+=1440;
+return `<div class="wr"><span>${DOWN[d]}</span><div class="tr" style="--h:${span/60}" title="${DOWN[d]}: loja ${esc(h[0])}–${esc(h[1])}"><span class="op" style="left:${pc(o)};width:calc(${pc(c)} - ${pc(o)})"></span>${S.map((sv,k)=>{const sh=x&&x.sh[k];if(!sh)return"";const top=4+k*7;return `<span class="sg" style="left:${pc(sh.s)};width:calc(${pc(sh.e)} - ${pc(sh.s)});top:${top}px;background:var(--S${k%3})"></span>`}).join("")}</div></div>`}).join("");}
+$("shlg").innerHTML=S.map((s,k)=>`<span class="lg"><span class="sw" style="background:var(--s${k%3})"></span>${esc(s.n)}</span>`).join("");
+$("alerts").innerHTML=alerts.length?alerts.map(a=>`<li class="r">${esc(a)}</li>`).join(""):`<li class="ok">Nenhum problema: ninguém passa de 6 dias seguidos nem do limite de horas da semana, as folgas e os domingos estão em dia e todos os turnos têm o mínimo de pessoas.</li>`;
+
+const ref={};days.forEach(x=>{if(!ref[x.dow])ref[x.dow]=x});
+$("htab").innerHTML=`<thead><tr><th>Dia</th><th>Loja</th>${S.map(s=>`<th>${esc(s.n)}</th>`).join("")}</tr></thead><tbody>`+[1,2,3,4,5,6,0].map(d=>{const hr=st.hours[d],x=ref[d];return `<tr><td>${DOWN[d]}</td><td>${hr[2]?"Fechada":`${esc(hr[0])}–${esc(hr[1])}`}</td>${S.map((s,k)=>{const sh=x&&x.sh[k];return `<td>${sh?`${fm(sh.s%1440)}–${fm(sh.e%1440)} <span class="ok">(${fh(sh.w)})</span>`:"–"}</td>`}).join("")}</tr>`}).join("")+`</tbody>`;
+window._last={people,days,g,sf};
+save();
+}
+
+document.addEventListener("input",e=>{
+const t=e.target,d=t.dataset;
+if(d.s!==undefined){st.staff[+d.s][+d.f]=d.f==="1"?+t.value:t.value}
+else if(d.h!==undefined){const h=st.hours[+d.h];if(d.f==="2"){h[2]=t.checked?1:0;drawForms()}else h[+d.f]=t.value}
+else if(d.t!==undefined){st.shifts[+d.t][+d.f]=t.value;if(d.f==="1")drawForms();if(d.f==="0"){const v=t.value;drawForms();const el=$("shifts").querySelector(`input[data-t="${d.t}"][data-f="0"]`);el.focus();el.setSelectionRange(v.length,v.length)}}
+else if(["mes","tipo","dom","int"].includes(t.id))st[t.id]=t.value;
+else if(t.id==="fer")st.fer=t.checked;
+else return;
+render();
+});
+document.addEventListener("click",e=>{
+const del=e.target.closest("[data-del]");if(del){st.staff.splice(+del.dataset.del,1);drawForms();render();return}
+const td=e.target.closest("#grid td.c");if(!td)return;
+const {people,days,g}=window._last,i=+td.dataset.i,d=+td.dataset.d,cur=g[i][d];
+ov[people[i].n+"|"+st.mes+"|"+days[d].n]=cur==="T"?"F":cur==="F"?"V":"T";render();
+});
+$("addp").addEventListener("click",()=>{st.staff.push(["",0]);drawForms();const ins=$("staff").querySelectorAll('input[data-f="0"]');ins[ins.length-1].focus();render()});
+$("adds").addEventListener("click",()=>{if(st.shifts.length<3){st.shifts.push(["Intermediário","x","6:00","1","12:00"]);drawForms();render()}});
+$("reset").addEventListener("click",()=>{Object.keys(ov).forEach(k=>{if(k.split("|")[1]===st.mes)delete ov[k]});render()});
+$("copy").addEventListener("click",async()=>{
+const {people,days,g,sf}=window._last;
+const rows=[["Nome","Turno",...days.map(x=>`${x.n} ${DOWN[x.dow]}`)].join("\t"),...people.map((p,i)=>[p.n,p.t<0?"Rodízio":st.shifts[p.t][0],...g[i].map((v,d)=>v==="F"?"Folga":v==="V"?"Férias":v==="X"?"Fechado":(st.shifts[sf[i][d]]||["Trabalho"])[0])].join("\t"))].join("\n");
+const b=$("copy");try{await navigator.clipboard.writeText(rows);b.textContent="Copiado. Cole no Excel ou Sheets"}catch(err){b.textContent="Não foi possível copiar"}
+setTimeout(()=>{b.textContent="Copiar para planilha"},2500);
+});
+const box=$("tipbox");let tipEl=null;
+function showTip(el){tipEl=el;box.textContent=el.dataset.tip;box.hidden=false;const r=el.getBoundingClientRect(),bw=box.offsetWidth,bh=box.offsetHeight;let x=Math.min(Math.max(8,r.left+r.width/2-bw/2),innerWidth-bw-8),y=r.bottom+8;if(y+bh>innerHeight-8)y=r.top-bh-8;box.style.left=x+"px";box.style.top=y+"px"}
+function hideTip(){box.hidden=true;tipEl=null}
+document.addEventListener("mouseover",e=>{const q=e.target.closest(".q");if(q)showTip(q)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".q"))hideTip()});
+document.addEventListener("focusin",e=>{const q=e.target.closest(".q");if(q&&q.matches(":focus-visible"))showTip(q)});
+document.addEventListener("focusout",e=>{if(e.target.closest(".q"))hideTip()});
+document.addEventListener("click",e=>{const q=e.target.closest(".q");if(q){e.preventDefault();e.stopPropagation();showTip(q)}else if(!box.hidden)hideTip()},true);
+addEventListener("scroll",()=>{if(tipEl&&!box.hidden)showTip(tipEl)},{passive:true});
+const tg=$("toGrid");tg.addEventListener("click",()=>$("figs").scrollIntoView({behavior:"smooth",block:"start"}));
+try{const io=new IntersectionObserver(es=>{const r=$("gridwrap").getBoundingClientRect();tg.hidden=r.top<innerHeight*0.9});io.observe($("gridwrap"));addEventListener("scroll",()=>{tg.hidden=$("gridwrap").getBoundingClientRect().top<innerHeight*0.9},{passive:true})}catch(e){}
+document.body.dataset.pal="c";
+render();
+}
+</script>
+</body>
+</html>

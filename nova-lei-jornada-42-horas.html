@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova jornada de 42 horas e 2 folgas por semana: o que muda na escala | EscalaCLT</title>
+<meta name="description" content="A partir de 16/12/2026 o limite é de 42 horas por semana com 2 folgas, e cai para 40 horas em dezembro de 2027. Veja o que muda na escala 6x1, 5x2 e 12x36.">
+<link rel="canonical" href="https://escalaclt.com.br/nova-lei-jornada-42-horas">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EscalaCLT">
+<meta property="og:title" content="Nova jornada de 42 horas e 2 folgas por semana: o que muda na escala | EscalaCLT">
+<meta property="og:description" content="A partir de 16/12/2026 o limite é de 42 horas por semana com 2 folgas, e cai para 40 horas em dezembro de 2027. Veja o que muda na escala 6x1, 5x2 e 12x36.">
+<meta property="og:url" content="https://escalaclt.com.br/nova-lei-jornada-42-horas">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#1b1c20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1c20'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23ffc21a'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ffffff' opacity='.35'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23ffffff' opacity='.35'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23ffc21a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a manager's tool, dense and exact
+   IDEA the printed monthly roster pinned in a staff room, grouped by shift, one column per day
+   PICTURE the roster grid itself, full width, folgas as solid cobalt cells, coverage per shift underneath
+   COLOUR white ground, ink #0b0d17, cobalt #1240e0 leads (title strip, folgas), amber for férias, red only for problems
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT laptop: cobalt strip, settings panel in three columns (equipe | funcionamento | turnos), figures, full-width roster; phone: stacked, roster scrolls with names pinned */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d17,#e9ecf8);--sub:light-dark(#4a5170,#a3abc9);--line:light-dark(#d9def0,#262c45);--zone:light-dark(#eef2ff,#131a33);--co:light-dark(#1240e0,#5b7cff);--coink:#ffffff;--am:light-dark(#f2b01e,#d99a12);--red:light-dark(#d92d20,#ff6b5e);--sun:light-dark(#f4f6fd,#10162b);--s0:light-dark(#d6e4ff,#1c2d5c);--s1:light-dark(#d3f1e3,#123d2e);--s2:light-dark(#ead9fb,#352452);--card:light-dark(#ffffff,#0f1427);--S0:light-dark(#3b6cf0,#7b9bff);--S1:light-dark(#1f9d6b,#3ccf94);--S2:light-dark(#8b5cf6,#b394ff)}
+:root{--hb:light-dark(#1240e0,#1d3cc0);--acc:var(--co);--accink:#fff;--acc2:#fff;--acc2ink:#1240e0;--fo:var(--co);--foink:#fff;--btn:var(--co);--btnink:#fff;--btnt:var(--co)}
+body[data-pal=b]{--zone:light-dark(#e8f3f2,#10292b);--sun:light-dark(#f2f8f7,#0e2224);--hb:light-dark(#0e4a4d,#0d3b3e);--co:light-dark(#0e6b6f,#4fb8b5);--acc:light-dark(#e8590c,#ff8a3d);--accink:#fff;--acc2:#ff8a3d;--acc2ink:#2b1200;--fo:light-dark(#22262e,#e9ecf8);--foink:light-dark(#fff,#0a0d18);--btn:light-dark(#e8590c,#ff8a3d);--btnink:light-dark(#fff,#2b1200);--btnt:light-dark(#c2480a,#ff8a3d)}
+body[data-pal=c]{--zone:light-dark(#efeff2,#1c1d22);--sun:light-dark(#f6f6f8,#17181c);--hb:light-dark(#1b1c20,#141519);--co:light-dark(#3a3d46,#c9ccd6);--acc:#ffc21a;--accink:#1b1c20;--acc2:#ffc21a;--acc2ink:#1b1c20;--fo:#ffc21a;--foink:#1b1c20;--btn:light-dark(#1b1c20,#ffc21a);--btnink:light-dark(#fff,#1b1c20);--btnt:light-dark(#1b1c20,#ffc21a);--am:light-dark(#f07a3a,#e0773d)}
+.pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;font-size:14px;color:#fff}
+.pal button{min-height:34px;padding:0 12px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px}
+.pal button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:light-dark(#f5f7fc,#0a0d18);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--hb) linear-gradient(90deg,var(--hb) 45%,transparent) ,repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 34px);background-color:var(--hb);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+h1{font:600 clamp(32px,4.4vw,46px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.strip p{margin:8px 0 0;max-width:62ch;color:#dfe6ff}
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.ctrl h3,.sec{display:flex;align-items:center;font:600 18px/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 14px}
+.num{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accink);font:600 14px/1 "Space Grotesk",Inter,sans-serif;margin-right:10px}
+.sec{font-size:22px;margin:30px 0 4px}
+label,.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;transition:border-color .15s}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--co) 45%,var(--line))}
+input[type=checkbox]{width:auto;margin:0}
+.row{display:grid;gap:6px;align-items:center;margin-bottom:6px}
+.staff .row{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 36px}
+.hours .row{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) auto;font-size:14px}
+.hours .row b{font-weight:600}
+.hours .row label{display:flex;gap:4px;align-items:center;margin:0;font-weight:500;font-size:13px}
+.shifts .row{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.6fr);font-size:13px}
+.shifts input:disabled{opacity:.35}
+.shifts select{padding-inline:6px}
+.shifts .hd{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+.x{min-height:36px;padding:0;border-radius:8px;background:var(--bg);color:var(--sub);border:1px solid var(--line);font-size:18px}
+.add{min-height:40px;font-size:14px;margin-top:4px}
+.gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:8px 0 0;font-size:14px}
+.hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:20px 0 14px}
+.fig1{border-top:3px solid var(--acc);padding-top:8px}
+.fig1 b{display:block;font:600 34px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.fig1 span{font-size:13px;color:var(--sub)}
+.fig1.bad{border-color:var(--red)}.fig1.bad b{color:var(--red)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%}
+th,td{border-bottom:1px solid var(--line);text-align:center;padding:0;height:32px;min-width:28px}
+thead th{font-weight:600;line-height:1.1;padding:8px 2px;background:var(--card)}
+thead th small{display:block;font-weight:500;color:var(--sub)}
+th.nm,td.nm{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:0 12px;min-width:130px;white-space:nowrap;font-weight:600;border-right:1px solid var(--line)}
+tr.grp td{background:var(--zone);height:30px;text-align:left;font-weight:600;padding:0 12px}
+tr.grp td.nm{background:var(--zone)}
+tr.grp span{font-weight:500;color:var(--sub)}
+.sun{background:var(--sun)}
+.hol small{color:var(--red)!important}
+td.c{cursor:pointer;user-select:none}
+td.c:hover{outline:2px solid var(--co);outline-offset:-2px}
+td.F{background:var(--fo);color:var(--foink);font-weight:700;font-size:12px}
+td.V{background:var(--am);color:#1b1300;font-weight:700}
+td.X{color:var(--sub);background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 5px)}
+td.T{color:var(--sub);font-size:11px;font-weight:600}
+td.T.s0{background:var(--s0)}td.T.s1{background:var(--s1)}td.T.s2{background:var(--s2)}
+td.wk,th.wk{border-left:2px solid var(--line)}
+tbody td{border-right:1px solid color-mix(in srgb,var(--card) 70%,transparent)}
+td.F{border-radius:0}
+td.edit{box-shadow:inset 0 -3px 0 var(--ink)}
+td.warn{box-shadow:inset 0 0 0 2px var(--red)}
+td.tot{font-weight:600;padding:0 8px;white-space:nowrap}
+tr.cov td{font-weight:700;border-bottom:1px solid var(--line)}
+tr.cov td.nm{font-weight:600;color:var(--sub)}
+tr.cov td.low{color:#fff;background:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:14px 0}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid var(--line);display:inline-block}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
+button.ghost{background:var(--card);color:var(--btnt)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.q{display:inline-grid;place-items:center;width:18px;height:18px;min-height:0;padding:0;margin-left:5px;border-radius:50%;border:1px solid var(--sub);background:var(--bg);color:var(--sub);font:700 11px/1 Inter,system-ui,sans-serif;vertical-align:1px;cursor:help}
+.q:hover,.q:focus-visible{background:var(--co);border-color:var(--co);color:#fff;filter:none}
+#tipbox{position:fixed;z-index:50;max-width:280px;padding:10px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font:500 14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;color:#fff;font-size:15px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc2);color:var(--acc2ink);font-size:13px;margin-right:6px}
+#toGrid{display:none}
+@media(max-width:700px){#toGrid{display:block;position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 18px rgba(18,64,224,.35);border-radius:999px;padding:0 22px}#toGrid[hidden]{display:none}}
+.wkmap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.wkmap .lab{font-size:13px;color:var(--sub);font-weight:600;display:flex;justify-content:space-between;margin:0 0 8px 40px}
+.wr{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px;font-size:13px;font-weight:600}
+.tr{position:relative;height:26px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--h)))}
+.op{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--zone);border:1px solid var(--line)}
+.sg{position:absolute;height:6px;border-radius:3px}
+.cl{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--sub);font-weight:500}
+.law{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:15px}
+.sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.alerts{margin:0;padding-left:20px}
+.alerts li{margin:4px 0}
+.alerts li.r::marker{color:var(--red)}
+.ok{color:var(--sub)}
+h2{font:600 22px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;margin:26px 0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.htab th,.htab td{text-align:left;padding:0 10px;height:30px;white-space:nowrap}
+.htab th{font-size:12px;color:var(--sub)}
+.notes{display:grid;gap:10px;font-size:15px;color:var(--sub)}
+.notes p{margin:0}
+.ctrl .third{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.ctrl .third{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ctrl{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.gen{grid-template-columns:minmax(0,1fr)}.sp{margin-left:0}}
+
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+a{color:inherit}
+nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 22px;font-size:15px}
+nav.top a{color:#fff;text-decoration:none;opacity:.85}
+nav.top a:hover{opacity:1;text-decoration:underline}
+nav.top .brand{font:600 20px/1 "Space Grotesk",Inter,sans-serif;opacity:1;margin-right:auto;display:inline-flex;align-items:center;gap:8px}
+nav.top .brand i{width:14px;height:14px;border-radius:3px;background:#ffc21a;display:inline-block}
+footer.site{border-top:1px solid var(--line);margin-top:30px;padding-block:28px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font-size:14px;color:var(--sub)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer.site a{color:var(--sub)}
+footer.site .sp2{margin-left:auto}
+.doc{max-width:760px}
+.doc h2{margin:34px 0 10px}
+.doc p,.doc li{font-size:17px;line-height:1.65}
+.doc table{font-size:15px;margin:10px 0}
+.doc th,.doc td{text-align:left;padding:8px 12px;height:auto;white-space:normal}
+.tl{display:grid;gap:0;margin:18px 0 8px;border-left:3px solid var(--line);padding-left:20px}
+.tl div{position:relative;padding:0 0 18px}
+.tl div::before{content:"";position:absolute;left:-29px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.tl div.on::before{background:#ffc21a;border-color:#1b1c20}
+.tl b{display:block;font:600 19px/1.2 "Space Grotesk",Inter,sans-serif}
+.tl span{color:var(--sub);font-size:16px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:#1b1c20;color:#fff;text-decoration:none;font-weight:700;margin:8px 0}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:600;cursor:pointer;font-size:17px}
+.faq p{margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Nova jornada de trabalho: 42 horas e 2 folgas por semana", "inLanguage": "pt-BR", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://escalaclt.com.br/nova-lei-jornada-42-horas", "publisher": {"@type": "Organization", "name": "EscalaCLT"}}</script>
+</head>
+<body data-pal="c">
+<header class="band strip"><div class="wrap"><nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/sobre">Sobre</a></nav><h1>Nova jornada de trabalho: 42 horas e 2 folgas por semana</h1><p>O que muda com a Emenda Constitucional 141, quando cada regra começa a valer e como refazer a escala da sua equipe.</p></div></header>
+<main class="band"><div class="wrap doc">
+<p><b>Resumo:</b> a partir de <b>16 de dezembro de 2026</b>, o limite passa a ser de <b>42 horas por semana</b>, com <b>2 folgas remuneradas por semana</b>. Na prática, é o fim da escala 6x1 para quem trabalha com carteira assinada. Em <b>dezembro de 2027</b>, o limite cai para <b>40 horas</b>. O limite de 8 horas por dia não muda.</p>
+<a class="cta" href="/">Montar a escala com as novas regras →</a>
+
+<h2>Quando cada regra começa a valer</h2>
+<div class="tl">
+<div><b>Até 15/12/2026</b><span>Regra antiga: até 44 horas por semana e 1 folga semanal. A escala 6x1 ainda é permitida.</span></div>
+<div class="on"><b>A partir de 16/12/2026</b><span>Até 42 horas por semana e 2 folgas remuneradas por semana, uma de preferência no domingo.</span></div>
+<div><b>Dezembro de 2027</b><span>Até 40 horas por semana. A data exata depende da contagem a partir da publicação da emenda (14 meses).</span></div>
+</div>
+
+<h2>O que muda na escala da sua equipe</h2>
+<ul>
+<li><b>2 folgas por semana, em média no mês.</b> As folgas podem variar de semana para semana, desde que a média do mês seja de 2 por semana.</li>
+<li><b>Ninguém pode passar de 6 dias seguidos sem folga.</b> Essa regra continua valendo.</li>
+<li><b>Uma das folgas de preferência no domingo.</b> No comércio, continua valendo a regra de pelo menos um domingo de folga a cada 3 semanas.</li>
+<li><b>8 horas por dia continua sendo o limite.</b> Durante a transição, acordos e convenções coletivas podem estender a jornada diária para encaixar as 42 horas, desde que as 2 folgas sejam respeitadas.</li>
+<li><b>O salário não pode ser reduzido</b> por causa da mudança.</li>
+</ul>
+
+<h2>Como fica cada tipo de escala</h2>
+<div class="scroll"><table>
+<thead><tr><th>Escala</th><th>Antes de 16/12/2026</th><th>A partir de 16/12/2026</th></tr></thead>
+<tbody>
+<tr><td><b>6x1</b></td><td>Permitida, com até 7h20 por dia (44h na semana)</td><td>Não cumpre as 2 folgas semanais. Precisa virar 5x2 ou outra escala com 2 folgas.</td></tr>
+<tr><td><b>5x2</b></td><td>Permitida, com até 8h48 por dia em alguns acordos</td><td>Vira o padrão: 5 dias de 8h dão 40h, dentro do limite de 42h.</td></tr>
+<tr><td><b>12x36</b></td><td>Permitida por acordo individual escrito ou convenção coletiva</td><td>Confira a convenção da sua categoria: setores com regimes próprios precisam se ajustar.</td></tr>
+</tbody></table></div>
+
+<h2>Exemplo: loja de shopping com 9 pessoas</h2>
+<p>Uma loja aberta de segunda a sábado das 10h às 22h e no domingo das 14h às 20h, com turnos de abertura (10h às 19h), intermediário (12h às 21h) e fechamento (13h às 22h), cada um com 8 horas de trabalho e 1 hora de intervalo. Em 5x2, cada pessoa trabalha 40 horas por semana e tem cerca de 9 folgas no mês. Com 9 pessoas, dá para manter 2 pessoas na abertura e 2 no fechamento todos os dias.</p>
+<p>Esse é exatamente o exemplo que aparece pronto no <a href="/">gerador de escala</a>: abra, troque pelos nomes e horários da sua loja e confira os alertas.</p>
+
+<h2>Perguntas frequentes</h2>
+<div class="faq">
+<details><summary>As 2 folgas precisam ser seguidas?</summary><p>As informações oficiais divulgadas até agora não exigem que as 2 folgas sejam em dias seguidos. Exige uma média de 2 folgas por semana no mês e no máximo 6 dias seguidos de trabalho. Confira se a convenção coletiva da sua categoria tem alguma regra própria.</p></details>
+<details><summary>Quem já trabalha 40 horas ou menos é afetado?</summary><p>Jornadas que já são de 40 horas ou menos não precisam ser reduzidas de novo.</p></details>
+<details><summary>Pequenas empresas e MEIs têm regra diferente?</summary><p>A emenda prevê que uma lei complementar pode adaptar as regras para MEIs, microempresas e empresas de pequeno porte. Até essa lei sair, vale a regra geral.</p></details>
+<details><summary>E o banco de horas e as horas extras?</summary><p>Continuam existindo nas condições da CLT e dos acordos coletivos. O que muda é o limite normal da semana a partir do qual as horas passam a contar como extras.</p></details>
+</div>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/outubro/congresso-nacional-promulga-pec-que-reduz-jornada-de-trabalho-e-estabelece-dois-dias-de-descanso-remunerado">Ministério do Trabalho e Emprego: Congresso promulga PEC que reduz a jornada</a></li>
+<li><a href="https://www12.senado.leg.br/noticias/materias/2026/11/13/senado-aprova-fim-da-6x1-e-garante-dois-dias-de-descanso-semanal">Senado Notícias: fim da 6x1 e dois dias de descanso semanal</a></li>
+<li><a href="https://www.camara.leg.br/noticias/1277141-CAMARA-APROVA-EM-DOIS-TURNOS-FIM-DA-ESCALA-6X1-COM-JORNADA-MAXIMA-DE-40-HORAS-SEMANAIS">Câmara dos Deputados: aprovação em dois turnos</a></li>
+</ul>
+<p class="hint">Este guia explica a regra geral e não substitui orientação jurídica. Última atualização: dezembro de 2026.</p>
+<a class="cta" href="/">Abrir o gerador de escala →</a>
+</div></main>
+<footer class="site"><div class="wrap"><span>EscalaCLT · ferramenta gratuita, sem cadastro</span><a href="/nova-lei-jornada-42-horas">Nova lei da jornada</a><a href="/sobre">Sobre e contato</a><a href="/privacidade">Privacidade</a><span class="sp2">hello@escalaclt.com.br</span></div></footer>
+
+</body>
+</html>
