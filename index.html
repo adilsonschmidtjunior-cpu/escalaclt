@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.__ga=function(){if(window.__gaOn)return;window.__gaOn=1;window['ga-disable-G-95XQCCYNY0']=false;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-95XQCCYNY0';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-95XQCCYNY0')};try{if(localStorage.getItem('ck')==='1')window.__ga()}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gerador de escala de trabalho grátis: 5x2, 6x1 e 12x36 | EscalaCLT</title>
 <meta name="description" content="Monte a escala de folgas do mês em segundos: turnos, rodízio de domingos e cobertura mínima, já com a nova jornada de 42 horas e 2 folgas por semana. Grátis e sem cadastro.">
@@ -216,6 +217,32 @@ button.ghost{border:1px solid var(--line);background:var(--card)}
 h2{font:800 clamp(22px,2.4vw,28px)/1.15 var(--fd);letter-spacing:-.025em}
 .sec{font:800 clamp(24px,2.6vw,30px)/1.1 var(--fd)!important;letter-spacing:-.03em}
 #toGrid{box-shadow:0 10px 24px rgba(0,0,0,.3)!important}
+.cal{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.cal h4{margin:0 0 4px;font:700 15px/1.3 var(--ft);display:flex;align-items:center;gap:6px}
+.cal p.hint{margin:0 0 8px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:340px}
+.calg i{display:block}
+.calg span{font-size:11px;color:var(--sub);text-align:center;font-weight:700}
+.calg button{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 14px var(--ft);cursor:pointer;padding:0;position:relative}
+.calg button:hover{border-color:var(--ink)}
+.calg button.nat::after{content:"";position:absolute;left:25%;right:25%;bottom:4px;height:2px;background:var(--red);border-radius:2px}
+.calg button.cx{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.calg button.ca{background:var(--red);color:#fff;border-color:var(--red)}
+.calg button.wc{opacity:.45;cursor:default}
+.callg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:13px;color:var(--sub)}
+.callg span{display:inline-flex;align-items:center}
+.callg i{display:inline-block;flex:none;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.callg i.cx{background:var(--ink);border-color:var(--ink)}
+.callg i.ca{background:var(--red);border-color:var(--red)}
+.callist{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--sub)}
+.callist b{color:var(--ink)}
+.comp{display:grid;gap:4px;margin:10px 0 0;max-width:340px}
+.comp label{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+#grid th.esp,#grid th.fo{cursor:pointer}
+#grid th.fo small{color:var(--red)!important}
+#grid th.esp{color:var(--sub)}
+td.ft{box-shadow:inset 0 -3px 0 var(--red)}
+.alerts li.i{border-left:4px solid var(--line);color:var(--ink)}
 
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -254,6 +281,14 @@ footer.site .sp2{margin-left:auto}
 .fb .msg{font-weight:600;font-size:15px}
 .fb .hp{position:absolute;left:-9999px}
 @media (max-width:720px){.fb{grid-template-columns:1fr}}
+.ck{position:fixed;z-index:50;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;background:#1b1c20;color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.ck[hidden]{display:none!important}
+.ck p{margin:0;flex:1 1 300px;font-size:15px;line-height:1.45}
+.ck a{color:#ffc21a}
+.ck div{display:flex;gap:8px}
+.ck button{min-height:44px;padding:0 20px;border-radius:10px;font:700 15px var(--ft);cursor:pointer;border:0}
+.ck #ck-yes{background:#ffc21a;color:#1b1c20}
+.ck #ck-no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
 nav.top a:not(.brand){padding:7px 12px;border-radius:999px;opacity:.8}
 nav.top a:not(.brand):hover{background:rgba(255,255,255,.08);opacity:1;text-decoration:none}
 nav.top a[href="/#sugestoes"]{background:#ffc21a;color:#1b1c20;opacity:1;font-weight:700}
@@ -263,6 +298,13 @@ footer.site a{color:#d6d8de}
 .faq{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:6px 22px}
 .faq details:last-child{border-bottom:0}
 .fb{border-radius:24px;box-shadow:0 20px 40px -20px rgba(120,80,0,.45)}
+.rel{padding-left:0;list-style:none;display:grid;gap:8px}
+.rel li a{display:block;padding:12px 16px;background:var(--card);border-radius:14px;box-shadow:var(--sh);text-decoration:none;font-weight:600}
+.rel li a:hover{box-shadow:0 0 0 2px #ffc21a}
+.rel.big li a{font:700 19px/1.3 var(--fd);padding:18px 20px}
+.doc .scroll table td.wk-f{background:#ffc21a;color:#1b1c20;font-weight:700}
+.doc .scroll{margin:12px 0}
+.guias-home{margin:30px 0 0}
 .faq details{border-bottom:1px solid var(--line);padding:12px 0}
 .faq summary{font-weight:600;cursor:pointer;font-size:17px}
 .faq p{margin:8px 0 0}
@@ -271,7 +313,7 @@ footer.site a{color:#d6d8de}
 </head>
 <body data-pal="c">
 <header class="band strip"><div class="wrap">
-<nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/sobre">Sobre</a><a href="/#sugestoes">Enviar sugestão</a></nav>
+<nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/guias">Guias</a><a href="/sobre">Sobre</a><a href="/#sugestoes">Enviar sugestão</a></nav>
 <h1>Gerador de escala de trabalho</h1>
 <p>Monte a escala do mês com turnos, rodízio e horários diferentes por dia: folgas distribuídas, rodízio de domingos, cobertura por turno e horas semanais conferidas. A escala abaixo já vem com um exemplo: troque pelos seus dados.</p>
 <ol class="steps"><li><b>1</b>Equipe</li><li><b>2</b>Horário da loja</li><li><b>3</b>Turnos</li><li><b>4</b>Regras</li><li><b>5</b>Escala pronta</li></ol>
@@ -279,7 +321,8 @@ footer.site a{color:#d6d8de}
 <div id="tipbox" hidden></div>
 
 <main class="band"><div class="wrap">
-<div class="law"><b>Lei nova:</b> a partir de 16/12/2026 o limite é de <b>42 horas por semana com 2 folgas</b> (fim da escala 6x1), e cai para <b>40 horas</b> em dezembro de 2027. A escala já confere as regras pela data de cada semana.<button type="button" class="q" data-tip="Emenda Constitucional 141, promulgada em 16/10/2026. As 2 folgas podem variar de semana para semana, desde que a média do mês seja de 2 por semana e ninguém fique mais de 6 dias sem folga. Uma delas deve cair, de preferência, no domingo. O limite de 8 horas por dia continua." aria-label="Ajuda">?</button></div>
+<div class="law" id="modelo-aviso" hidden><b>Você abriu um exemplo pronto.</b> Troque os nomes, horários e turnos pelos da sua equipe. <button type="button" class="ghost" id="voltar-minha" hidden style="min-height:34px;margin-left:8px">Voltar para a minha escala</button></div>
+<div class="law"><b>Lei nova:</b> a partir de 16/12/2026 o limite é de <b>42 horas por semana com 2 folgas</b> (fim da escala 6x1), e cai para <b>40 horas</b> em dezembro de 2027. A escala já confere as regras pela data de cada semana.<button type="button" class="q" data-tip="Emenda Constitucional 141, promulgada em 16/10/2026. As 2 folgas podem variar de semana para semana, desde que a média do mês seja de 2 por semana e ninguém fique mais de 6 dias sem folga. Uma delas deve cair, de preferência, no domingo. O limite de 8 horas por dia continua; até 15/12/2027, uma decisão do STF permite dividir as 42 horas em 5 dias de até 8h24 quando não houver acordo coletivo." aria-label="Ajuda">?</button></div>
 <section class="ctrl" aria-label="Configuração">
 <div class="staff card">
 <h3><span class="num">1</span>Equipe<button type="button" class="q" data-tip="Escreva o nome de cada pessoa e escolha o turno dela. Em Rodízio, a pessoa cobre o turno que estiver precisando de gente em cada dia. O botão Jornada serve para quem tem contrato de meio período: clique e informe as horas por semana. Use o × para tirar alguém da escala." aria-label="Ajuda">?</button></h3>
@@ -291,7 +334,14 @@ footer.site a{color:#d6d8de}
 <h3><span class="num">2</span>Funcionamento<button type="button" class="q" data-tip="Hora em que a loja abre e fecha em cada dia da semana, e quantas pessoas podem folgar no dia. Marque fecha nos dias em que ela não abre: ninguém trabalha e o dia conta como descanso." aria-label="Ajuda">?</button></h3>
 <div class="row hd"><span>Dia</span><span>Abre</span><span>Fecha</span><span>Folgas<button type="button" class="q" data-tip="Quantas pessoas podem folgar nesse dia, no máximo. Deixe em branco para não limitar. Use 0 nos dias em que precisa da equipe inteira, como um sábado de movimento." aria-label="Ajuda">?</button></span><span></span></div>
 <div id="hours"></div>
-<div class="chk"><label class="chk" style="margin:0"><input type="checkbox" id="fer"> Fecha nos feriados nacionais</label><button type="button" class="q" data-tip="Marque se a loja não abre nos feriados nacionais (no calendário, o dia aparece sublinhado em vermelho). Feriados estaduais e municipais não estão incluídos: clique no dia para dar folga." aria-label="Ajuda">?</button></div>
+<div class="chk"><label class="chk" style="margin:0"><input type="checkbox" id="fer"> Fecha nos feriados nacionais</label><button type="button" class="q" data-tip="Marque se a loja não abre nos feriados nacionais (no calendário, o dia aparece sublinhado em vermelho). Feriados estaduais e municipais, e dias em que a loja fecha por outro motivo (inventário, balanço), você marca no calendário logo abaixo." aria-label="Ajuda">?</button></div>
+<div class="cal"><h4>Feriados e dias fechados do mês<button type="button" class="q" data-tip="Clique num dia para mudar: primeiro fica Fechado (ninguém trabalha), depois Feriado com a loja aberta, depois volta ao normal. Use para feriados estaduais e municipais, aniversário da cidade, inventário ou balanço. Os feriados nacionais já vêm marcados. Feriados e fechamentos não gastam as folgas da semana: são descanso a mais." aria-label="Ajuda">?</button></h4>
+<p class="hint">Clique no dia: normal → fechado → feriado aberto.</p>
+<div class="calg" id="cal"></div>
+<div class="callg"><span><i></i>Normal</span><span><i class="cx"></i>Fechado</span><span><i class="ca"></i>Feriado com loja aberta</span></div>
+<ul class="callist" id="callist"></ul>
+<div class="comp"><label for="comp">Quem trabalha no feriado<button type="button" class="q" data-tip="Pela lei, quem trabalha num feriado recebe em dobro ou ganha outra folga (Súmula 146 do TST). Com folga, quem trabalhar no feriado ganha um dia a mais de folga no mês, na mesma semana sempre que der. No comércio, abrir em feriado depende da convenção coletiva (Lei 10.101/2000, art. 6º-A), que pode definir qual das duas vale." aria-label="Ajuda">?</button></label><select id="comp"><option value="1">ganha uma folga a mais</option><option value="0">recebe em dobro (sem folga extra)</option></select></div>
+</div>
 <div class="wkmap" id="wkmap"></div>
 </div>
 <div class="third">
@@ -318,7 +368,7 @@ footer.site a{color:#d6d8de}
 </section>
 
 <h2 class="sec"><span class="num">5</span>Escala pronta</h2>
-<p class="hint" style="margin:0 0 4px">Passe o mouse num dia para ver o horário. Clique para trocar entre trabalho, folga e férias.</p>
+<p class="hint" style="margin:0 0 4px">Passe o mouse num dia para ver o horário. Clique para trocar entre trabalho, folga e férias. <span id="prevnote"></span></p>
 <div class="figs" id="figs"></div>
 
 <div class="scroll" id="gridwrap"><table id="grid"></table></div>
@@ -329,6 +379,7 @@ footer.site a{color:#d6d8de}
 <span class="lg"><span class="sw" style="background:var(--fo)"></span>Folga</span>
 <span class="lg"><span class="sw" style="background:var(--am)"></span>Férias / afastamento</span>
 <span class="lg"><span class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 5px)"></span>Fechado</span>
+<span class="lg"><span class="sw" style="box-shadow:inset 0 -3px 0 var(--red)"></span>Trabalha no feriado · Fr = descansa no feriado</span>
 <span class="lg"><span class="sw" style="box-shadow:inset 0 -3px 0 var(--ink)"></span>Ajustado à mão<button type="button" class="q" data-tip="Clique em qualquer dia de uma pessoa para trocar: trabalho, depois folga, depois férias, e volta para trabalho. Os dias que você mudou ficam sublinhados." aria-label="Ajuda">?</button></span>
 <div class="sp">
 <button class="ghost" id="reset" type="button" title="Volta para a escala sugerida, apagando as mudanças feitas à mão neste mês">Desfazer ajustes</button>
@@ -345,7 +396,8 @@ footer.site a{color:#d6d8de}
 <h2>Como a escala é montada</h2>
 <div class="notes">
 <p>Primeiro entram os dias fechados e os domingos de folga, em rodízio dentro de cada turno, para que cada domingo tenha poucas pessoas de folga ao mesmo tempo. Depois as outras folgas vão para o dia com mais gente do mesmo turno, sem ninguém passar de 6 dias seguidos.</p>
-<p>Regras conferidas: descanso semanal após no máximo 6 dias de trabalho (CLT art. 67; OJ 410 do TST), domingo de folga pelo menos a cada 3 semanas no comércio (Lei 10.101/2000, art. 6º) e jornada semanal pela Emenda Constitucional 141/2026: até 44 horas até 15/12/2026, 42 horas com 2 folgas por semana a partir de 16/12/2026 e 40 horas a partir de dezembro de 2027, com limite de 8 horas por dia. Intervalo de 15 minutos em jornadas de 4 a 6 horas, e o intervalo escolhido acima delas (CLT art. 71).</p>
+<p>Regras conferidas: descanso semanal após no máximo 6 dias de trabalho (CLT art. 67; OJ 410 do TST), domingo de folga pelo menos a cada 3 semanas no comércio (Lei 10.101/2000, art. 6º) e jornada semanal pela Emenda Constitucional 141/2026: até 44 horas até 15/12/2026, 42 horas com 2 folgas por semana a partir de 16/12/2026 e 40 horas a partir de dezembro de 2027, com limite de 8 horas por dia (8h24 na transição, até 15/12/2027, por decisão do STF). Intervalo de 15 minutos em jornadas de 4 a 6 horas, e o intervalo escolhido acima delas (CLT art. 71).</p>
+<p>Feriados e dias em que a loja fecha numa data específica não contam como folga: são descanso a mais, porque feriado e descanso semanal são coisas diferentes (Lei 605/1949). Quem trabalha num feriado recebe em dobro ou ganha outra folga (Súmula 146 do TST); no comércio, abrir em feriado depende da convenção coletiva (Lei 10.101/2000, art. 6º-A).</p>
 <p>Quer entender a mudança da lei? Leia o <a href="/nova-lei-jornada-42-horas">guia da nova jornada de 42 horas</a>. A escala é uma sugestão. Convenções coletivas podem ter regras próprias para feriados, domingos e 12x36: confira a da sua categoria antes de publicar.</p>
 </div>
 
@@ -360,14 +412,14 @@ footer.site a{color:#d6d8de}
 <div class="msg" id="fbs" role="status"></div>
 </form>
 </section>
-
+<section class="guias-home"><h2>Guias para montar a escala</h2><ul class="rel"><li><a href="/como-fazer-escala-de-trabalho">Como fazer escala de trabalho: passo a passo</a></li><li><a href="/escala-5x2">Escala 5x2: como montar, com exemplo de semana</a></li><li><a href="/escala-12x36">Escala 12x36: regras e como montar</a></li><li><a href="/folga-domingo-comercio">Folga no domingo no comércio: a regra e o rodízio</a></li><li><a href="/escala-meio-periodo">Escala de meio período: regras e exemplo</a></li></ul></section>
 <h2>Perguntas frequentes</h2>
 <div class="faq">
 <details><summary>O intervalo de almoço conta como hora trabalhada?</summary><p>Não. Pela CLT (art. 71, §2º), o intervalo não entra na jornada. Quem trabalha 8 horas com 1 hora de almoço fica 9 horas na loja: entra às 10h e sai às 19h. Na escala 6x1 de 44 horas, eram 7h20 de trabalho mais 1 hora de intervalo, ou 8h20 dentro da loja. Para jornadas de 4 a 6 horas, o intervalo é de 15 minutos; até 4 horas, não há intervalo obrigatório.</p></details>
 <details><summary>Como fazer a escala de quem trabalha meio período?</summary><p>Clique em Jornada ao lado do nome e informe as horas por semana e, se quiser, quantos dias a pessoa trabalha. O gerador calcula a carga de cada dia, aplica o intervalo certo, dá as folgas a mais e avisa se alguma semana passar do contrato. O regime de tempo parcial vai até 30 horas por semana (CLT art. 58-A).</p></details>
 <details><summary>Dá para deixar as duas folgas da semana juntas?</summary><p>Sim. Em Regras do mês, escolha Folgas juntas: Quando possível junta as folgas sem deixar nenhum turno abaixo do mínimo; Sempre junta todas e avisa onde faltou gente. As duas folgas ficam na mesma semana, para ninguém passar do limite de horas semanais, e por causa do domingo de folga em rodízio elas tendem a cair entre domingo e quarta.</p></details>
 <details><summary>A escala 6x1 ainda é permitida?</summary><p>Até 15/12/2026, sim. A partir de 16/12/2026, a Emenda Constitucional 141 exige 2 folgas remuneradas por semana, em média no mês, então a 6x1 deixa de ser permitida para quem trabalha com carteira assinada. O gerador avisa quando a escala escolhida não cumpre a regra da data.</p></details>
-<details><summary>Qual é o limite de horas por semana?</summary><p>44 horas até 15/12/2026, 42 horas a partir de 16/12/2026 e 40 horas a partir de dezembro de 2027. O limite de 8 horas por dia continua. A ferramenta confere cada semana pela regra que vale naquela data.</p></details>
+<details><summary>Qual é o limite de horas por semana?</summary><p>44 horas até 15/12/2026, 42 horas a partir de 16/12/2026 e 40 horas a partir de dezembro de 2027. O limite de 8 horas por dia continua, mas até 15/12/2027 uma decisão do STF permite dividir as 42 horas em 5 dias de até 8h24 quando não houver acordo coletivo. A ferramenta confere cada semana pela regra que vale naquela data.</p></details>
 <details><summary>Como funciona o rodízio de domingos?</summary><p>No comércio, cada pessoa precisa folgar pelo menos um domingo a cada 3 semanas (Lei 10.101/2000). O gerador distribui os domingos em rodízio para que nunca fiquem muitas pessoas de folga no mesmo domingo, e o rodízio continua de um mês para o outro.</p></details>
 <details><summary>Preciso criar conta ou pagar?</summary><p>Não. O gerador é grátis e funciona direto no navegador. Os nomes e horários que você digita ficam só no seu aparelho e não são enviados para nenhum servidor.</p></details>
 <details><summary>Como passo a escala para o Excel ou Google Sheets?</summary><p>Clique em "Copiar para planilha" e cole na primeira célula da planilha. Cada pessoa vira uma linha e cada dia uma coluna, com o turno ou a folga escritos por extenso.</p></details>
@@ -375,7 +427,17 @@ footer.site a{color:#d6d8de}
 </div></main>
 
 
-<footer class="site"><div class="wrap"><span>EscalaCLT · ferramenta gratuita, sem cadastro</span><a href="/nova-lei-jornada-42-horas">Nova lei da jornada</a><a href="/sobre">Sobre e contato</a><a href="/privacidade">Privacidade</a><span class="sp2">hello@escalaclt.com.br</span></div></footer>
+<footer class="site"><div class="wrap"><span>EscalaCLT · ferramenta gratuita, sem cadastro</span><a href="/guias">Guias</a><a href="/nova-lei-jornada-42-horas">Nova lei da jornada</a><a href="/sobre">Sobre e contato</a><a href="/privacidade">Privacidade</a><a href="#" data-ck>Cookies</a><span class="sp2">hello@escalaclt.com.br</span></div></footer>
+<div class="ck" id="ck" role="dialog" aria-label="Cookies" hidden>
+<p><b>Cookies de estatística.</b> Usamos o Google Analytics para saber quais páginas são mais vistas. Ele só é ativado se você aceitar. A sua escala nunca sai do seu navegador. <a href="/privacidade">Saiba mais</a></p>
+<div><button type="button" class="ghost" id="ck-no">Recusar</button><button type="button" id="ck-yes">Aceitar</button></div>
+</div>
+<script>(function(){var b=document.getElementById('ck');function g(){try{return localStorage.getItem('ck')}catch(e){return null}}function set(v){try{localStorage.setItem('ck',v)}catch(e){}}
+if(g()===null)b.hidden=false;
+document.getElementById('ck-yes').onclick=function(){set('1');b.hidden=true;window.__ga&&window.__ga()};
+document.getElementById('ck-no').onclick=function(){set('0');b.hidden=true;window['ga-disable-G-95XQCCYNY0']=true;
+document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){['','.escalaclt.com.br','escalaclt.com.br'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')})}})};
+document.addEventListener('click',function(e){if(e.target.closest('[data-ck]')){e.preventDefault();b.hidden=false;document.getElementById('ck-yes').focus()}});})();</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -390,12 +452,23 @@ const fm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2
 const fh=m=>Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):"");
 const next=new Date();next.setDate(1);next.setMonth(next.getMonth()+1);
 const defMes=next.getFullYear()+"-"+String(next.getMonth()+1).padStart(2,"0");
-let st={mes:defMes,tipo:"5x2",dom:"3",jnt:"0",int:"1:00",fer:false,
+let st={mes:defMes,tipo:"5x2",dom:"3",jnt:"0",int:"1:00",fer:false,esp:{},comp:"1",
 staff:[["Ana Souza",0],["Bruno Lima",0],["Carla Mendes",-1],["Diego Rocha",-1],["Elisa Prado",-1],["Fábio Nunes",-1],["Gabi Torres",1],["Hugo Alves",1],["Íris Costa",2]],
 hours:[["14:00","20:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:00",0]],
 shifts:[["Abertura","a","8:00","2",""],["Fechamento","f","8:00","2",""],["Intermediário","x","8:00","0","12:00"]]};
 let ov={};const openJ=new Set();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){st={...st,...s.st};ov=s.ov||{}}}catch(e){}
+// Modelos prontos usados pelos guias (?modelo=...). A escala que a pessoa já tinha fica guardada para voltar.
+const NM=["Ana","Bruno","Carla","Diego","Elisa","Fábio","Gabi","Hugo","Íris","João","Kátia","Léo"];
+const H=(a,b,da,db)=>[[da||a,db||b,0,""],[a,b,0,""],[a,b,0,""],[a,b,0,""],[a,b,0,""],[a,b,0,""],[a,b,0,""]];
+const MODELOS={
+"5x2":{tipo:"5x2",dom:"3",jnt:"1",staff:NM.slice(0,6).map(n=>[n,-1]),hours:H("09:00","21:00","10:00","16:00"),shifts:[["Abertura","a","8:00","2",""],["Fechamento","f","8:00","2",""]]},
+"12x36":{tipo:"12x36",dom:"0",jnt:"0",staff:NM.slice(0,4).map(n=>[n,-1]),hours:H("07:00","19:00"),shifts:[["Plantão","a","11:00","2",""]]},
+"domingo":{tipo:"5x2",dom:"3",jnt:"0",staff:NM.slice(0,8).map((n,i)=>[n,i<2?0:(i<4?1:-1)]),hours:H("10:00","22:00","14:00","20:00"),shifts:[["Abertura","a","8:00","2",""],["Fechamento","f","8:00","2",""]]},
+"meio-periodo":{tipo:"5x2",dom:"3",jnt:"0",staff:[...NM.slice(0,6).map(n=>[n,-1]),["Kátia",2,"20",""],["Léo",2,"20",""]],hours:H("09:00","21:00","10:00","16:00"),shifts:[["Abertura","a","8:00","2",""],["Fechamento","f","8:00","2",""],["Pico (meio período)","x","4:00","1","11:00"]]},
+"loja-pequena":{tipo:"5x2",dom:"3",jnt:"1",staff:NM.slice(0,4).map(n=>[n,-1]),hours:H("09:00","19:00","10:00","14:00"),shifts:[["Abertura","a","8:00","1",""],["Fechamento","f","8:00","1",""]]}};
+let modeloAtivo=null;
+try{const m=new URLSearchParams(location.search).get("modelo");if(m&&MODELOS[m]){const cur=localStorage.getItem(KEY);if(cur&&!sessionStorage.getItem(KEY+"-modelo"))localStorage.setItem(KEY+"-antes",cur);sessionStorage.setItem(KEY+"-modelo",m);st={...st,...JSON.parse(JSON.stringify(MODELOS[m])),mes:defMes,int:"1:00",fer:false,esp:{},comp:"1"};ov={};modeloAtivo=m;history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}
 
 function drawForms(){
 const opts=st.shifts.map((s,k)=>`<option value="${k}">${esc(s[0]||"Turno "+(k+1))}</option>`).join("")+`<option value="-1">Rodízio</option>`;
@@ -408,31 +481,41 @@ $("shifts").innerHTML=st.shifts.map((s,k)=>`<div class="row"><input data-t="${k}
 st.shifts.forEach((s,k)=>{$("shifts").querySelector(`select[data-t="${k}"]`).value=s[1]});
 $("adds").hidden=st.shifts.length>=6;
 }
-$("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("jnt").value=st.jnt||"0";$("int").value=st.int;$("fer").checked=st.fer;
+$("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("jnt").value=st.jnt||"0";$("int").value=st.int;$("fer").checked=st.fer;$("comp").value=st.comp||"1";
 drawForms();
 
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return Date.UTC(y,mo-1,da)}
 function holidays(y){const f={"01-01":"Confraternização","04-21":"Tiradentes","05-01":"Dia do Trabalho","09-07":"Independência","10-12":"N. Sra. Aparecida","11-02":"Finados","11-15":"Proclamação da República","11-20":"Consciência Negra","12-25":"Natal"};const gf=new Date(easter(y)-2*864e5);f[String(gf.getUTCMonth()+1).padStart(2,"0")+"-"+String(gf.getUTCDate()).padStart(2,"0")]="Sexta-feira Santa";return f}
+// Estado de cada data: "n" normal, "x" fechado (só aquela data), "a" feriado com a loja aberta.
+// Feriado nacional vem como fechado (se marcou "fecha nos feriados") ou como feriado aberto; o resto vem normal.
+function dayState(full,nat){const e=(st.esp||{})[full];if(e)return e;return nat?(st.fer?"x":"a"):"n"}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({st,ov}))}catch(e){}}
 
-function build(){
+function build(MES,CTX){
+const MS=MES||st.mes||defMes;
 const IV=toM(st.int)||60;
 const brk=w=>w>360?IV:(w>240?15:0);
 const fullD=st.tipo==="6x1"?6:5;
 const people=st.staff.map(p=>{const h=+p[2]>0?Math.min(+p[2],60):0,dd=h?Math.min(6,Math.max(1,+p[3]||fullD)):fullD;return{n:p[0].trim(),t:p[1]<0?-1:Math.min(p[1],st.shifts.length-1),h,dd,c:h&&st.tipo!=="12x36"?Math.floor(h*60/dd/5)*5:0}}).filter(p=>p.n);
+// Como cada pessoa terminou o mês anterior: dias seguidos trabalhando e domingos seguidos trabalhados.
+const pre=people.map(p=>CTX&&st.tipo!=="12x36"?Math.min(6,CTX.run[p.n]||0):0),preSun=people.map(p=>CTX&&st.tipo!=="12x36"?(CTX.sun[p.n]||0):0);
 const S=st.shifts.map(s=>({n:s[0]||"Turno",a:s[1],c:toM(s[2])||480,min:+s[3]||0,in:toM(s[4]||"12:00")}));
 
-const [Y,M]=(st.mes||defMes).split("-").map(Number),N=new Date(Date.UTC(Y,M,0)).getUTCDate(),hol=holidays(Y);
+const [Y,M]=MS.split("-").map(Number),N=new Date(Date.UTC(Y,M,0)).getUTCDate(),hol=holidays(Y);
 const days=[];
 for(let d=0;d<N;d++){const t=Date.UTC(Y,M-1,d+1),dow=new Date(t).getUTCDay(),ep=Math.floor(t/864e5),k=String(M).padStart(2,"0")+"-"+String(d+1).padStart(2,"0");
 const h=st.hours[dow],o=toM(h[0]);let c=toM(h[1]);if(c<=o)c+=1440;
-const closed=!!h[2]||(st.fer&&!!hol[k]);
+const full=MS+"-"+String(d+1).padStart(2,"0"),dst=dayState(full,hol[k]),wclosed=!!h[2];const closed=wclosed||dst==="x";
 const mk=(s,cw)=>{if(closed)return null;const len=c-o,span=cw+brk(cw);if(s.a==="x"){let a0=s.in;if(a0<o-360)a0+=1440;const s0=Math.max(a0,o),e0=Math.min(a0+span,c);if(e0-s0<60)return null;return{s:s0,e:e0,w:e0-s0===span?cw:(e0-s0)-brk(e0-s0)}}if(span<=len){const s0=s.a==="a"?o:c-span;return{s:s0,e:s0+span,w:cw}}return{s:o,e:c,w:len-brk(len)}};
 const sh=S.map(s=>mk(s,s.c));
-days.push({n:d+1,dow,ep,wk:Math.floor((ep+4)/7),hol:hol[k]||"",closed,sh,mk})}
-const tipo=st.tipo,domN=+st.dom,R=tipo==="5x2"?2:1,MAX=tipo==="5x2"?5:6;
+days.push({n:d+1,dow,ep,wk:Math.floor((ep+4)/7),hol:hol[k]||(dst==="x"?"Fechado":(dst==="a"?"Feriado":"")),closed,esp:!wclosed&&dst==="x",fo:!wclosed&&dst==="a",full,sh,mk})}
+const tipo=st.tipo,domN=+st.dom,R=tipo==="5x2"?2:1,MAX=tipo==="5x2"?5:6;const CMP=st.comp!=="0";
 const g=people.map(()=>days.map(x=>x.closed?"X":"T"));
 const MXi=i=>Math.min(MAX,people[i].dd),Ri=i=>Math.max(R,7-people[i].dd);
+// Dias sem trabalho que a semana precisa: as folgas normais, mais os fechamentos de data (que não gastam folga),
+// mais o feriado de loja aberta: quem não trabalha nele descansa o feriado (não é a folga da semana);
+// quem trabalha ganha outro dia, se a folga compensatória estiver ligada.
+const needW=(i,ds)=>{const hc=ds.filter(d=>days[d].esp).length,fo=ds.filter(d=>days[d].fo),b=ds.length<7?Math.max(0,ds.length-hc-fo.length-(7-Ri(i))):Ri(i);return Math.min(ds.length,b+hc+(CMP?fo.length:fo.filter(d=>g[i][d]!=="T").length))};
 const ref1=days.find(x=>x.dow>=1&&x.dow<=5&&x.sh.some(Boolean))||days.find(x=>x.sh.some(Boolean));
 const rotSet=S.map((s,k)=>k).sort((a,b)=>((ref1&&ref1.sh[a]?ref1.sh[a].s:0)-(ref1&&ref1.sh[b]?ref1.sh[b].s:0)));
 const grp=people.map(p=>people.map((q,j)=>q.t===p.t?j:-1).filter(j=>j>=0));
@@ -467,35 +550,39 @@ else{
 // Ordem do rodízio de domingos: intercala os turnos (1ª pessoa de cada turno, depois a 2ª...), para não folgarem juntas.
 const sunPos=(()=>{const ord=people.map((p,i)=>i).sort((a,b)=>pos[a]-pos[b]||people[a].t-people[b].t);const r=[];ord.forEach((i,k)=>{r[i]=k});return r})();
 // Domingo de folga em rodízio. Se no domingo da vez já faltaria gente para os mínimos, passa para o domingo seguinte.
-if(domN)people.forEach((p,i)=>{let due=false;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if((x.wk+sunPos[i])%domN===0)due=true;if(!due)return;if(offCnt(d)<mxOff(d)&&people.length-offCnt(d)-1>=tneed(d)){g[i][d]="F";due=false}})});
+if(domN)people.forEach((p,i)=>{let due=preSun[i]>=domN-1;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if((x.wk+sunPos[i])%domN===0)due=true;if(!due)return;if(offCnt(d)<mxOff(d)&&people.length-offCnt(d)-1>=tneed(d)){g[i][d]="F";due=false}})});
 const okDay=(i,d)=>g[i][d]==="T"&&offCnt(d)<mxOff(d);
 people.forEach((p,i)=>{
-const an=[-1];for(let d=0;d<N;d++)if(g[i][d]!=="T")an.push(d);an.push(N);
+const an=[-1-pre[i]];for(let d=0;d<N;d++)if(g[i][d]!=="T")an.push(d);an.push(N);
 for(let a=0;a<an.length-1;a++){let A=an[a];const B=an[a+1];
-const MAX=MXi(i);while(B-A-1>MAX){const r=Math.ceil((B-A-1-MAX)/(MAX+1)),o=off(i),hi=Math.min(A+MAX+1,B-1),ideal=A+(B-A)/(r+1);
-const pick=lo=>{let b=-1;for(let d=lo;d<=hi;d++){if(!okDay(i,d))continue;if(b<0||o[d]<o[b]||(o[d]===o[b]&&Math.abs(d-ideal)<Math.abs(b-ideal)))b=d}return b};
+const MAX=MXi(i);while(B-A-1>MAX){const r=Math.ceil((B-A-1-MAX)/(MAX+1)),o=off(i),hi=Math.min(Math.max(A+MAX+1,0),B-1),ideal=A+(B-A)/(r+1);
+const pick=lo=>{let b=-1;for(let d=Math.max(0,lo);d<=hi;d++){if(!okDay(i,d))continue;if(b<0||o[d]<o[b]||(o[d]===o[b]&&Math.abs(d-ideal)<Math.abs(b-ideal)))b=d}return b};
 let b=pick(Math.max(A+1,B-r*(MAX+1)));if(b<0||o[b]>=0){const b2=pick(A+1);if(b2>=0&&(b<0||o[b2]<o[b]))b=b2}if(b<0)break;g[i][b]="F";A=b}}});
 const weeks={};days.forEach((x,d)=>{(weeks[x.wk]=weeks[x.wk]||[]).push(d)});
-Object.values(weeks).forEach(ds=>{people.forEach((p,i)=>{const need=ds.length<7?Math.max(0,ds.length-(7-Ri(i))):Ri(i);
+Object.values(weeks).forEach(ds=>{people.forEach((p,i)=>{
 let have=ds.filter(d=>g[i][d]!=="T").length;
-while(have<need){const o=off(i),pool=ds.filter(d=>okDay(i,d));if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}})});
-people.forEach((p,i)=>{if(p.dd>=fullD)return;const req=Math.ceil((7-p.dd)*N/7-1e-9);let have=g[i].filter(v=>v!=="T").length;while(have<req){const o=off(i),pool=days.map((x,d)=>d).filter(d=>okDay(i,d));if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}});
-if(tipo==="5x2"){const nd=days.filter(x=>x.ep>=EC).length||N,req=Math.ceil(2*nd/7-1e-9),fromD=days.some(x=>x.ep>=EC)?EC:0;if(nd)people.forEach((p,i)=>{let have=days.filter((x,d)=>x.ep>=fromD&&g[i][d]!=="T").length;while(have<req){const o=off(i),pool=days.map((x,d)=>d).filter(d=>days[d].ep>=fromD&&okDay(i,d));if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}})}
+while(have<needW(i,ds)){const o=off(i),pool=ds.filter(d=>okDay(i,d));if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}})});
+// Folga "de verdade": dia sem trabalho que não é fechamento de data nem feriado.
+const realF=(i,d)=>g[i][d]!=="T"&&!days[d].esp&&!days[d].fo;
+// Com folga compensatória, cada feriado trabalhado soma uma folga ao total do mês.
+const wFo=(i,lo)=>CMP?days.filter((x,d)=>x.fo&&x.ep>=lo&&g[i][d]==="T").length:0;
+const hcM=days.filter(x=>x.esp).length;people.forEach((p,i)=>{if(p.dd>=fullD)return;const req=Math.ceil((7-p.dd)*(N-hcM)/7-1e-9);let have=days.filter((x,d)=>realF(i,d)).length;while(have<req+wFo(i,-1e9)){const o=off(i),pool=days.map((x,d)=>d).filter(d=>okDay(i,d)&&!days[d].fo);if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}});
+if(tipo==="5x2"){const nd=days.filter(x=>x.ep>=EC).length||N,fromD=days.some(x=>x.ep>=EC)?EC:0,hcE=days.filter(x=>x.ep>=fromD&&x.esp).length,req=Math.ceil(2*(nd-hcE)/7-1e-9);if(nd)people.forEach((p,i)=>{let have=days.filter((x,d)=>x.ep>=fromD&&realF(i,d)).length;while(have<req+wFo(i,fromD)){const o=off(i),pool=days.map((x,d)=>d).filter(d=>days[d].ep>=fromD&&okDay(i,d)&&!days[d].fo);if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}})}
 // Folgas juntas: semana a semana, em ordem, troca as 2 folgas soltas por 2 dias seguidos da mesma semana.
 // Indo em ordem, cada semana vê como terminou a anterior e escolhe um par que não deixe ninguém com mais de 6 dias seguidos.
-if(J){const hasOv=(i,d)=>!!ov[people[i].n+"|"+st.mes+"|"+days[d].n];
-const runTo=(i,end)=>{let s=0,m=0;for(let d=0;d<=end;d++){if(g[i][d]==="T"){s++;m=Math.max(m,s)}else s=0}return m};
+if(J){const hasOv=(i,d)=>!!ov[people[i].n+"|"+MS+"|"+days[d].n];
+const runTo=(i,end)=>{let s=pre[i],m=s;for(let d=0;d<=end;d++){if(g[i][d]==="T"){s++;m=Math.max(m,s)}else s=0}return m};
 let FORCE=false;const fits=(i,d)=>{if(offCnt(d)>=mxOff(d))return false;if(FORCE)return true;const wAll=people.reduce((a,q,j)=>a+(g[j][d]==="T"?1:0),0);if(wAll-1<tneed(d))return false;const p=people[i];if(p.t<0)return true;const k=p.t,key=gk(d,k);const wG=people.reduce((a,q,j)=>a+(g[j][d]==="T"&&(q.t<0||gk(d,sf[j][d])===key)?1:0),0);return wG-1>=gneed(d,k)};
 const wks={};days.forEach((x,d)=>{(wks[x.wk]=wks[x.wk]||[]).push(d)});const WL=Object.values(wks);
 const fwd=()=>people.forEach((p,i)=>{const orig=g[i].slice();
 WL.forEach(ws=>{const nw=ws.filter(d=>g[i][d]!=="T"),end0=ws[ws.length-1];const paired=nw.find(d=>nw.includes(d+1));if(paired!==undefined&&runTo(i,end0)<=6)return;
-const F=ws.filter(d=>g[i][d]==="F"&&!hasOv(i,d));if(F.length<2)return;
+const F=ws.filter(d=>g[i][d]==="F"&&!hasOv(i,d)&&!(CMP&&days[d].fo));if(F.length<2)return;
 const sun=domN?F.find(d=>days[d].dow===0):undefined;
 const pick=paired!==undefined&&F.includes(paired)&&F.includes(paired+1)?[paired,paired+1]:(sun!==undefined?[sun,F.find(d=>d!==sun)]:[F[0],F[1]]);
 const sunK=pick.find(d=>domN&&days[d].dow===0);
 const o=off(i),end=ws[ws.length-1];let best=null;
 for(let k=0;k<ws.length-1;k++){const pr=[ws[k],ws[k+1]];if(sunK!==undefined&&!pr.includes(sunK))continue;
-if(pr.some(d=>days[d].closed||hasOv(i,d)||(g[i][d]!=="T"&&!pick.includes(d))))continue;
+if(pr.some(d=>days[d].closed||days[d].fo||hasOv(i,d)||(g[i][d]!=="T"&&!pick.includes(d))))continue;
 const add=pr.filter(d=>!pick.includes(d));if(pr.filter(d=>days[d].ep>=EC).length<pick.filter(d=>days[d].ep>=EC).length)continue;
 pick.forEach(d=>{g[i][d]="T"});let ok=add.every(d=>fits(i,d));
 if(ok){pr.forEach(d=>{g[i][d]="F"});ok=runTo(i,end)<=6;pr.forEach(d=>{g[i][d]="T"})}
@@ -508,13 +595,13 @@ if(runTo(i,N-1)>6)g[i]=orig});
 // para mais tarde (dentro daquela semana), abrindo espaço para juntar as desta semana sem passar de 6 dias seguidos.
 const pairedW=(i,ws)=>{const nw=ws.filter(d=>g[i][d]!=="T");return nw.some(d=>nw.includes(d+1))};
 const back=()=>people.forEach((p,i)=>WL.forEach((ws,wi)=>{if(wi===0||pairedW(i,ws))return;
-const F=ws.filter(d=>g[i][d]==="F"&&!hasOv(i,d));if(F.length<2)return;
+const F=ws.filter(d=>g[i][d]==="F"&&!hasOv(i,d)&&!(CMP&&days[d].fo));if(F.length<2)return;
 const sunK=domN?F.find(d=>days[d].dow===0):undefined;const pick=sunK!==undefined?[sunK,F.find(d=>d!==sunK)]:[F[0],F[1]];
 const prev=WL[wi-1],prevP=pairedW(i,prev),o=off(i);let best=null;
-const moves=[[null,null]];prev.forEach(y=>{if(g[i][y]!=="F"||hasOv(i,y))return;prev.forEach(z=>{if(z>y&&g[i][z]==="T"&&!days[z].closed&&!hasOv(i,z)&&!(domN&&days[y].dow===0))moves.push([y,z])})});
+const moves=[[null,null]];prev.forEach(y=>{if(g[i][y]!=="F"||hasOv(i,y)||(CMP&&days[y].fo))return;prev.forEach(z=>{if(z>y&&g[i][z]==="T"&&!days[z].closed&&!days[z].fo&&!hasOv(i,z)&&!(domN&&days[y].dow===0))moves.push([y,z])})});
 for(const [y,z] of moves){if(y!==null){if(!fits(i,z))continue;g[i][y]="T";g[i][z]="F";if(prevP&&!pairedW(i,prev)){g[i][y]="F";g[i][z]="T";continue}}
 for(let k=0;k<ws.length-1;k++){const pr=[ws[k],ws[k+1]];if(sunK!==undefined&&!pr.includes(sunK))continue;
-if(pr.some(d=>days[d].closed||hasOv(i,d)||(g[i][d]!=="T"&&!pick.includes(d))))continue;
+if(pr.some(d=>days[d].closed||days[d].fo||hasOv(i,d)||(g[i][d]!=="T"&&!pick.includes(d))))continue;
 const add=pr.filter(d=>!pick.includes(d));if(pr.filter(d=>days[d].ep>=EC).length<pick.filter(d=>days[d].ep>=EC).length)continue;pick.forEach(d=>{g[i][d]="T"});let ok=add.every(d=>fits(i,d));
 if(ok){pr.forEach(d=>{g[i][d]="F"});ok=runTo(i,N-1)<=6;pr.forEach(d=>{g[i][d]="T"})}pick.forEach(d=>{g[i][d]="F"});
 if(ok){const c=(y===null?0:50)+add.length*100+add.reduce((t,d)=>t+o[d],0)+(y===null?0:o[z]);if(!best||c<best.c)best={c,pr,y,z}}}
@@ -526,23 +613,27 @@ fwd();back();if(J===2){FORCE=true;fwd();back()}
 // Ajuste fino: troca a folga de alguém por um dia de trabalho da mesma semana sempre que isso
 // diminui a falta de gente nos turnos, evita domingos demais seguidos e equilibra os dias.
 // A semana continua com o mesmo número de folgas, então as horas semanais não mudam.
-{const ovk=(i,d)=>!!ov[people[i].n+"|"+st.mes+"|"+days[d].n];
+{const ovk=(i,d)=>!!ov[people[i].n+"|"+MS+"|"+days[d].n];
 const grpOf=d=>{const G=[];S.forEach((z,k)=>{if(!days[d].sh[k])return;const key=gk(d,k);let q=G.find(x=>x.key===key);if(!q){q={key,ks:[],need:0};G.push(q)}q.ks.push(k);q.need=Math.max(q.need,S[k].min)});return G};
 const GR=days.map((x,d)=>x.closed?[]:grpOf(d));
 const short=d=>{if(days[d].closed)return 0;let rot=0;const fx={};people.forEach((q,j)=>{if(g[j][d]!=="T")return;if(q.t<0)rot++;else{const key=gk(d,q.t);fx[key]=(fx[key]||0)+1}});let lack=0;GR[d].forEach(G=>{lack+=Math.max(0,G.need-(fx[G.key]||0))});return Math.max(0,lack-rot)};
 const wcount=d=>people.reduce((a,q,j)=>a+(g[j][d]==="T"?1:0),0);
-const sunPen=i=>{if(!domN)return 0;let run=0,pen=0;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if(g[i][d]==="T"){run++;if(run>=domN)pen++}else run=0});return pen};
-const maxRun=i=>{let s=0,m=0;for(let d=0;d<N;d++){if(g[i][d]==="T"){s++;m=Math.max(m,s)}else s=0}return m};
+const sunPen=i=>{if(!domN)return 0;let run=preSun[i],pen=0;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if(g[i][d]==="T"){run++;if(run>=domN)pen++}else run=0});return pen};
+const maxRun=i=>{let s=pre[i],m=s;for(let d=0;d<N;d++){if(g[i][d]==="T"){s++;m=Math.max(m,s)}else s=0}return m};
 const loose=i=>{if(!J)return 0;let c=0;const W={};days.forEach((x,d)=>{(W[x.wk]=W[x.wk]||[]).push(d)});Object.values(W).forEach(ws=>{const o=ws.filter(d=>g[i][d]!=="T");if(o.length>=2&&!o.some(d=>o.includes(d+1)))c++});return c};
 const avgW=d=>{const open=days.filter(x=>!x.closed).length;return open?people.reduce((a,q,j)=>a+g[j].filter((v,dd)=>v==="T").length,0)/open:0};
 const AV=avgW();const wJ=J===2?5000:(J?60:0);
-const offIn=(i,lo)=>g[i].reduce((t,v,d)=>t+(v!=="T"&&days[d].ep>=lo?1:0),0);
+const offIn=(i,lo)=>g[i].reduce((t,v,d)=>t+(v!=="T"&&days[d].ep>=lo&&!days[d].esp&&!days[d].fo?1:0),0);
 const base=people.map((q,i)=>offIn(i,-1e9)),baseE=people.map((q,i)=>offIn(i,EC));
 // Quem está em rodízio pode cair em qualquer turno no ajuste diário, então conta o turno mais longo do dia.
 const realMin=(i,d)=>{const q=people[i],ks=q.t<0?S.map((z,k)=>k):[sf[i][d]];let m=0;ks.forEach(k=>{const z=days[d].sh[k];if(!z)return;const w=q.c?(days[d].mk(S[k],q.c)||{w:0}).w:z.w;if(w>m)m=w});return m};
 const WKS=[...new Set(days.map(x=>x.wk))].map(w=>({w,ds:days.map((x,d)=>d).filter(d=>days[d].wk===w)}));WKS.forEach(o=>{o.L=limH(days[o.ds[o.ds.length-1]].ep)*60});
 const hrsPen=()=>{let c=0;people.forEach((q,i)=>WKS.forEach(o=>{let m=0;o.ds.forEach(d=>{if(g[i][d]==="T")m+=realMin(i,d)});if(m>o.L)c++;if(q.h&&m>q.h*60+5)c++}));return c};
-const cost=()=>{let c=1e5*hrsPen();people.forEach((q,i)=>{const n=offIn(i,-1e9),e=offIn(i,EC);if(n<base[i])c+=1e5*(base[i]-n);if(e<baseE[i])c+=1e5*(baseE[i]-e)});for(let d=0;d<N;d++){if(days[d].closed)continue;c+=1000*short(d);const w=wcount(d);c+=(w-AV)*(w-AV)}people.forEach((q,i)=>{c+=2e4*sunPen(i)+wJ*loose(i)});return c};
+// Cada feriado trabalhado a mais precisa vir com uma folga a mais no mês.
+const wfIn=(i,lo)=>days.reduce((t,x,d)=>t+(x.fo&&x.ep>=lo&&g[i][d]==="T"?1:0),0);
+const wf0=people.map((q,i)=>wfIn(i,-1e9)),wfE0=people.map((q,i)=>wfIn(i,EC));
+const compPen=()=>{if(!CMP)return 0;let c=0;people.forEach((q,i)=>{c+=Math.max(0,(wfIn(i,-1e9)-wf0[i])-(offIn(i,-1e9)-base[i]))+Math.max(0,(wfIn(i,EC)-wfE0[i])-(offIn(i,EC)-baseE[i]))});people.forEach((q,i)=>WKS.forEach(o=>{if(!o.ds.some(d=>days[d].fo))return;const n=o.ds.filter(d=>g[i][d]!=="T").length;c+=Math.max(0,needW(i,o.ds)-n)}));return c};
+const cost=()=>{let c=1e5*(hrsPen()+compPen());people.forEach((q,i)=>{const n=offIn(i,-1e9),e=offIn(i,EC);if(n<base[i])c+=1e5*(base[i]-n);if(e<baseE[i])c+=1e5*(baseE[i]-e)});for(let d=0;d<N;d++){if(days[d].closed)continue;c+=1000*short(d);const w=wcount(d);c+=(w-AV)*(w-AV)}people.forEach((q,i)=>{c+=2e4*sunPen(i)+wJ*loose(i)});return c};
 // Mover uma folga para outra semana só se as duas semanas continuarem dentro do limite de horas.
 const dayMin=(i,d)=>people[i].c||(people[i].t<0?Math.max(...S.map(z=>z.c)):(S[sf[i][d]]?S[sf[i][d]].c:480));
 const wkMin=(i,wk)=>days.reduce((t,x,d)=>t+(x.wk===wk&&g[i][d]==="T"?dayMin(i,d):0),0);
@@ -573,7 +664,7 @@ const ok=maxRun(i)<=6&&maxRun(j)<=6;
 const c=ok?cost():Infinity;if(c<cur-1e-9){cur=c;improved=true}else sw()}}}
 if(!improved)break}}
 }
-people.forEach((p,i)=>days.forEach((x,d)=>{const v=ov[p.n+"|"+st.mes+"|"+x.n];if(v&&!x.closed)g[i][d]=v}));
+people.forEach((p,i)=>days.forEach((x,d)=>{const v=ov[p.n+"|"+MS+"|"+x.n];if(v&&!x.closed)g[i][d]=v}));
 // Turno do dia de quem está em rodízio: primeiro completa o mínimo de cada turno,
 // depois divide o resto por igual entre os turnos que têm mínimo (ex.: 2 abrem e 2 fecham).
 if(tipo!=="12x36"&&rot.length)days.forEach((x,d)=>{if(x.closed)return;
@@ -601,11 +692,31 @@ for(const dd of [d,d-1]){let done=false;for(const j of rot){if(j===i||g[j][dd]!=
 const cnt=k=>people.reduce((t,q,j)=>t+(g[j][dd]==="T"&&days[dd].sh[k]&&days[dd].sh[sf[j][dd]]&&days[dd].sh[sf[j][dd]].s===days[dd].sh[k].s&&days[dd].sh[sf[j][dd]].e===days[dd].sh[k].e?1:0),0);
 const old=sf[i][dd];if(cnt(old)-1>=S[old].min){for(let k=0;k<S.length;k++){if(k===old||!days[dd].sh[k])continue;sf[i][dd]=k;if(okAround(i,dd)&&gap(i,d)>=660){done=true;break}sf[i][dd]=old}}if(done)break}})}
 const ps=(i,d)=>{const x=days[d],k=sf[i][d],p=people[i];if(!p.c||tipo==="12x36"||!x.sh[k])return x.sh[k];return x.mk(S[k],p.c)};
-return{people,S,days,g,N,tipo,domN,sf,rotSet,ps}
+return{people,S,days,g,N,tipo,domN,sf,rotSet,ps,pre,preSun,needW}
 }
 
+function drawCal(days){
+const off=(days[0].dow+6)%7;// semana começando na segunda
+let h=["S","T","Q","Q","S","S","D"].map(x=>`<span>${x}</span>`).join("")+"<i></i>".repeat(off);
+h+=days.map(x=>{const wc=!!st.hours[x.dow][2];const stt=wc?"wc":(x.esp?"cx":(x.fo?"ca":""));const nat=x.hol&&x.hol!=="Fechado"&&x.hol!=="Feriado";
+const lab=wc?"loja fecha toda "+DOWN[x.dow].toLowerCase():(x.esp?"fechado":(x.fo?"feriado com loja aberta":"normal"));
+return `<button type="button" class="${stt} ${nat?"nat":""}" ${wc?"disabled":`data-dt="${x.full}"`} title="Dia ${x.n}${nat?" · "+esc(x.hol):""}: ${lab}" aria-label="Dia ${x.n}${nat?", "+esc(x.hol):""}: ${lab}">${x.n}</button>`}).join("");
+$("cal").innerHTML=h;
+const li=days.filter(x=>x.esp||x.fo).map(x=>`<li><b>${x.n} ${DOWN[x.dow].toLowerCase()}</b> · ${x.hol==="Fechado"||x.hol==="Feriado"?"":esc(x.hol)+" · "}${x.esp?"loja fechada":"feriado com loja aberta"}</li>`);
+$("callist").innerHTML=li.join("");$("comp").closest(".comp").hidden=!days.some(x=>x.fo);
+}
 function render(){
-const {people,S,days,g,N,tipo,domN,sf,rotSet,ps}=build();
+// Monta antes o mês anterior (com os ajustes feitos à mão nele) para saber como cada pessoa chega no dia 1.
+const MS0=st.mes||defMes,pm=+MS0.split("-")[1];
+const prevM=m=>{const [y,mo]=m.split("-").map(Number);return mo===1?`${y-1}-12`:`${y}-${String(mo-1).padStart(2,"0")}`};
+const tailOf=P=>{const C={run:{},sun:{}};P.people.forEach((q,i)=>{let r=P.pre&&false?0:0;for(let d=P.N-1;d>=0&&P.g[i][d]==="T";d--)r++;if(r===P.N)r+=P.pre[i];let su=0;for(let d=P.N-1;d>=0;d--){if(P.days[d].dow!==0)continue;if(P.days[d].closed||P.g[i][d]!=="T")break;su++}C.run[q.n]=r;C.sun[q.n]=su});return C};
+// Encadeia dois meses para trás: o mês anterior também respeita como terminou o mês antes dele.
+const ctxFor=(m,depth)=>{if(depth<=0)return null;const pm2=prevM(m);return tailOf(build(pm2,ctxFor(pm2,depth-1)))};
+// Se o mês anterior já foi aberto aqui com as mesmas configurações, usa exatamente como ele ficou;
+// senão, monta os meses anteriores para estimar.
+const sig=JSON.stringify({...st,mes:""})+JSON.stringify(ov);let TL={};try{TL=JSON.parse(localStorage.getItem(KEY+"-fim")||"{}")}catch(e){}
+let CTX=null;if(st.tipo!=="12x36"){const pv=TL[prevM(MS0)];if(pv&&pv.sig===sig)CTX=pv.ctx;else{try{CTX=ctxFor(MS0,1)}catch(e){CTX=null}}}
+const {people,S,days,g,N,tipo,domN,sf,rotSet,ps,pre,preSun,needW}=build(null,CTX);
 const SH=ps;
 const rotSetNames=rotSet.map(k=>S[k].n);
 // Sigla de cada turno na escala; se duas começam igual (ex.: "Turno 5" e "Turno 6"), usa a inicial e o número.
@@ -614,18 +725,19 @@ const is12=tipo==="12x36";
 const alerts=[],warn=new Set();
 const mins=people.map((p,i)=>days.reduce((a,x,d)=>a+(g[i][d]==="T"&&SH(i,d)?SH(i,d).w:0),0));
 people.forEach((p,i)=>{
-let s=0,mx=0,end=-1;for(let d=0;d<N;d++){if(g[i][d]==="T"){s++;if(s>mx){mx=s;end=d}}else s=0}
+let s=pre[i],mx=0,end=-1;for(let d=0;d<N;d++){if(g[i][d]==="T"){s++;if(s>mx){mx=s;end=d}}else s=0}
 if(!is12&&mx>6){alerts.push(`${p.n}: ${mx} dias seguidos trabalhando (até dia ${days[end].n}). O limite é 6.`);for(let d=end-mx+1;d<=end;d++)warn.add(i+"-"+d)}
-if(!is12&&domN){let run=0,worst=0;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if(g[i][d]==="T"){run++;worst=Math.max(worst,run)}else run=0});if(worst>=domN)alerts.push(`${p.n}: ${worst} domingos seguidos trabalhando. A regra pede folga a cada ${domN}.`)}
+if(!is12&&domN){let run=preSun[i],worst=0;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if(g[i][d]==="T"){run++;worst=Math.max(worst,run)}else run=0});if(worst>=domN)alerts.push(`${p.n}: ${worst} domingos seguidos trabalhando. A regra pede folga a cada ${domN}.`)}
 if(!is12){let shown=0;for(let d=1;d<N;d++){const a=SH(i,d-1),b=SH(i,d);if(g[i][d-1]==="T"&&g[i][d]==="T"&&a&&b){const gap=b.s+1440-a.e;if(gap<660&&shown<2){shown++;alerts.push(`${p.n}: só ${fh(gap)} de descanso entre o dia ${days[d-1].n} e o dia ${days[d].n}. O mínimo é 11h.`);warn.add(i+"-"+d)}}}}
 if(!is12){const wk={};days.forEach((x,d)=>{if(g[i][d]==="T"&&SH(i,d))wk[x.wk]=(wk[x.wk]||0)+SH(i,d).w});const over=Object.entries(wk).map(([w,m])=>{const ds=days.filter(x=>x.wk==w),L=limH(ds[ds.length-1].ep);return m>L*60?{a:ds[0].n,b:ds[ds.length-1].n,m,L}:null}).filter(Boolean);
 if(over.length){const w=over.reduce((x,y)=>y.m>x.m?y:x);alerts.push((over.length===1?`${p.n}: ${fh(w.m)} na semana de ${w.a} a ${w.b}. O limite nessa semana é ${w.L}h.`:`${p.n}: passa do limite de horas em ${over.length} semanas (até ${fh(w.m)}, limite de ${w.L}h).`)+(tipo==="6x1"?" Na 6x1, a carga diária precisa ser menor (até 7:20 para 44h).":""))}}
 if(!is12&&p.h){const wk={},len={};days.forEach((x,d)=>{len[x.wk]=(len[x.wk]||0)+1;if(g[i][d]==="T"&&SH(i,d))wk[x.wk]=(wk[x.wk]||0)+SH(i,d).w});const ov2=Object.entries(wk).filter(([w,m])=>m>p.h*60+5);if(ov2.length)alerts.push(`${p.n}: passa das ${p.h}h do contrato em ${ov2.length} semana${ov2.length>1?"s":""} (até ${fh(Math.max(...ov2.map(a=>a[1])))}). Confira as trocas feitas à mão.`);if(p.c>480)alerts.push(`${p.n}: ${p.h}h em ${p.dd} dias dá ${fh(p.c)} por dia, acima do limite de 8h. Aumente os dias.`)}
-if(!is12){const nd=days.filter(x=>x.ep>=EC).length,req=Math.ceil(2*nd/7-1e-9),have=days.filter((x,d)=>x.ep>=EC&&g[i][d]!=="T").length;if(nd>=7&&have<req)alerts.push(`${p.n}: ${have} folgas no mês, abaixo das ${req} exigidas (média de 2 por semana a partir de 16/12/2026).`)}
+if(!is12){const nd=days.filter(x=>x.ep>=EC).length,hcE=days.filter(x=>x.ep>=EC&&x.esp).length,req=Math.ceil(2*(nd-hcE)/7-1e-9)+(st.comp!=="0"?days.filter((x,d)=>x.ep>=EC&&x.fo&&g[i][d]==="T").length:0),have=days.filter((x,d)=>x.ep>=EC&&g[i][d]!=="T"&&!x.esp&&!x.fo).length;if(nd>=7&&have<req)alerts.push(`${p.n}: ${have} folgas no mês, abaixo das ${req} exigidas (média de 2 por semana a partir de 16/12/2026).`)}
 });
 const same=(d,k)=>{const x=days[d];return S.map((z,j)=>j).filter(j=>x.sh[j]&&x.sh[k]&&x.sh[j].s===x.sh[k].s&&x.sh[j].e===x.sh[k].e)};
 if(tipo==="6x1"&&days.some(x=>x.ep>=EC))alerts.unshift("A escala 6x1 não é mais permitida a partir de 16/12/2026: a Emenda Constitucional 141 exige 2 folgas por semana. Troque para 5x2.");
-S.forEach(s=>{if(!is12&&s.c>480)alerts.push(`${s.n}: carga de ${fh(s.c)} por dia, acima do limite de 8h. Só vale com acordo ou convenção coletiva.`)});
+// Transição (decisão do STF de 12/11/2026): de 16/12/2026 a 15/12/2027, sem acordo coletivo, as 42h podem ser divididas em 5 dias de até 8h24.
+{const trans=days.length&&days.every(x=>x.ep>=EC&&x.ep<EC40)&&tipo==="5x2";const lim=trans?504:480;S.forEach(s=>{if(!is12&&s.c>lim)alerts.push(trans?`${s.n}: carga de ${fh(s.c)} por dia. Na transição para as 42 horas, o máximo sem acordo coletivo é 8h24 por dia (5 dias).`:`${s.n}: carga de ${fh(s.c)} por dia, acima do limite de 8h. Só vale com acordo ou convenção coletiva.`)})}
 days.forEach((x,d)=>{if(x.closed)return;const v=st.hours[x.dow][3];if(v===undefined||String(v).trim()==="")return;const n=people.reduce((a,q,j)=>a+(g[j][d]==="F"||g[j][d]==="V"?1:0),0);if(n>+v)alerts.push(`Dia ${x.n}: ${n} pessoas de folga ou férias, acima do máximo de ${+v} para ${DOWN[x.dow].toLowerCase()}.`)});
 const cov=S.map((s,k)=>days.map((x,d)=>(x.closed||!x.sh[k])?null:people.reduce((a,p,i)=>a+(same(d,k).includes(sf[i][d])&&g[i][d]==="T"?1:0),0)));
 const need=S.map((s,k)=>days.map((x,d)=>(x.closed||!x.sh[k])?0:Math.max(...same(d,k).map(j=>S[j].min))));
@@ -636,16 +748,20 @@ S.forEach((s,k)=>{const low=days.filter((x,d)=>cov[k][d]!==null&&same(d,k).lengt
 const fullDays=tipo==="6x1"?6:5;const rf=is12?0:(tipo==="6x1"?Math.ceil(open.length/7):Math.ceil(2*open.length/7-1e-9));const cap=people.reduce((a,p,i)=>a+Math.max(0,open.filter((x)=>g[i][days.indexOf(x)]!=="V").length-(p.dd<fullDays?Math.max(rf,Math.ceil((7-p.dd)*open.length/7)):rf)),0);
 if(dem>cap+0.5){const per=(cap/open.length).toFixed(1).replace(".",","),want=(dem/open.length).toFixed(1).replace(".",",");alerts.unshift(`A conta não fecha: com ${people.length} pessoas e as folgas obrigatórias, dá para ter em média ${per} pessoas trabalhando por dia, mas os mínimos dos turnos pedem ${want}. Diminua algum mínimo ou acrescente gente.`)}}
 
-const folgas=people.map((p,i)=>g[i].filter(v=>v==="F"||v==="X").length);
+// Feriados com a loja aberta: quem trabalha, e se ganhou a folga compensatória na semana.
+const infos=[];{const fos=days.filter(x=>x.fo);if(fos.length&&!is12){const wkOf={};days.forEach((x,d)=>{(wkOf[x.wk]=wkOf[x.wk]||[]).push(d)});
+fos.forEach(x=>{const d=days.indexOf(x),ws=people.filter((q,i)=>g[i][d]==="T").map(q=>q.n);
+infos.push(`Dia ${x.n} (${x.hol}), loja aberta: ${ws.length?ws.length+" pessoa"+(ws.length>1?"s":"")+" trabalha"+(ws.length>1?"m":"")+(st.comp!=="0"?", cada uma com uma folga a mais (na mesma semana, quando dá)":", com pagamento em dobro"):"ninguém trabalha"}.`)})}}
+const folgas=people.map((p,i)=>g[i].filter((v,d)=>(v==="F"&&!days[d].fo)||(v==="X"&&!days[d].esp)).length);
 const domF=people.map((p,i)=>days.filter((x,d)=>x.dow===0&&(g[i][d]==="F"||g[i][d]==="X")).length);
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const f1=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:1});
-$("figs").innerHTML=[[people.length,`pessoas em ${S.length} turno${S.length>1?"s":""}`],[f1(avg(folgas)),"folgas por pessoa no mês"+tip("Média de dias sem trabalho no mês, contando os dias em que a loja fecha.")],[is12?"–":f1(avg(domF)),"domingos de folga por pessoa"+tip("Média de domingos livres por pessoa no mês. A regra do domingo garante que ninguém passe muitos domingos seguidos trabalhando.")],[fh(Math.round(avg(mins)/60)*60),"horas por pessoa no mês"+tip("Média de horas trabalhadas no mês, sem contar intervalos. A coluna Horas da tabela mostra o total de cada pessoa.")],[alerts.length,"alertas",alerts.length>0]]
+$("figs").innerHTML=[[people.length,`pessoas em ${S.length} turno${S.length>1?"s":""}`],[f1(avg(folgas)),"folgas por pessoa no mês"+tip("Média de dias de folga no mês, contando os dias da semana em que a loja não abre. Feriados e dias fechados de datas específicas não contam: são descanso a mais.")],[is12?"–":f1(avg(domF)),"domingos de folga por pessoa"+tip("Média de domingos livres por pessoa no mês. A regra do domingo garante que ninguém passe muitos domingos seguidos trabalhando.")],[fh(Math.round(avg(mins)/60)*60),"horas por pessoa no mês"+tip("Média de horas trabalhadas no mês, sem contar intervalos. A coluna Horas da tabela mostra o total de cada pessoa.")],[alerts.length,"alertas",alerts.length>0]]
 .map(([v,l,b])=>`<div class="fig1${b?" bad":""}"><b>${v}</b><span>${l}</span></div>`).join("");
 
-const cls=x=>(x.dow===0?"sun wk ":"")+(x.hol?"hol":"");
-let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.hol)}">${x.n}<small>${DOW[x.dow]}</small></th>`).join("")+`<th>Folgas</th><th>Horas</th></tr></thead><tbody>`;
-const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}${p.h&&!is12?`<small class="pt" title="Jornada de ${p.h}h por semana em ${p.dd} dias">${p.h}h</small>`:""}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?"F":v==="V"?"Fé":v==="X"?"":(is12?"12h":(p.t<0?esc(AB[k]||"?"):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%6} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""}" data-i="${i}" data-d="${d}" title="${esc(p.n)}, dia ${x.n}, ${esc(tt)}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
+const cls=x=>(x.dow===0?"sun wk ":"")+(x.hol?"hol ":"")+(x.esp?"esp":"")+(x.fo?"fo":"");
+let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.esp?x.hol+": loja fechada (clique para mudar)":x.fo?x.hol+": loja aberta (clique para mudar)":x.hol)}"${x.esp||x.fo?` data-dt="${x.full}"`:""}>${x.n}<small>${DOW[x.dow]}</small></th>`).join("")+`<th>Folgas</th><th>Horas</th></tr></thead><tbody>`;
+const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}${p.h&&!is12?`<small class="pt" title="Jornada de ${p.h}h por semana em ${p.dd} dias">${p.h}h</small>`:""}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?(x.fo?"Fr":"F"):v==="V"?"Fé":v==="X"?"":(is12?"12h":(p.t<0?esc(AB[k]||"?"):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%6} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""} ${x.fo&&v==="T"?"ft":""}" data-i="${i}" data-d="${d}" title="${esc(p.n)}, dia ${x.n}, ${esc(x.esp?x.hol+", loja fechada":tt)}${x.fo&&v==="T"?" · trabalha no feriado":(x.fo&&v==="F"?" · descansa no feriado":"")}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
 const hdr=(t,sub)=>`<tr class="grp"><td class="nm">${esc(t)}</td><td colspan="${N+2}"><span>${sub}</span></td></tr>`;
 S.forEach((s,k)=>{const mem=people.map((p,i)=>[p,i]).filter(([p])=>p.t===k);if(!mem.length)return;
 const wd=days.find(x=>x.dow===1&&x.sh[k])||days.find(x=>x.sh[k]);const t=wd?`${fm(wd.sh[k].s%1440)}–${fm(wd.sh[k].e%1440)}`:"";
@@ -661,11 +777,14 @@ const ref={};days.forEach(x=>{if(!ref[x.dow])ref[x.dow]=x});
 $("wkmap").innerHTML=`<div class="lab"><span>${fm(lo%1440)}</span><span>Turnos ao longo do dia</span><span>${fm(hi%1440)}</span></div>`+[1,2,3,4,5,6,0].map(d=>{const h=st.hours[d],x=ref[d];if(h[2])return `<div class="wr"><span>${DOWN[d]}</span><div class="tr" style="--h:${span/60}"><span class="cl">fechada</span></div></div>`;const o=toM(h[0]);let c=toM(h[1]);if(c<=o)c+=1440;
 return `<div class="wr"><span>${DOWN[d]}</span><div class="tr" style="--h:${span/60};height:${Math.max(26,8+S.length*7)}px" title="${DOWN[d]}: loja ${esc(h[0])}–${esc(h[1])}"><span class="op" style="left:${pc(o)};width:calc(${pc(c)} - ${pc(o)})"></span>${S.map((sv,k)=>{const sh=x&&x.sh[k];if(!sh)return"";const top=4+k*7;return `<span class="sg" style="left:${pc(sh.s)};width:calc(${pc(sh.e)} - ${pc(sh.s)});top:${top}px;background:var(--S${k%6})"></span>`}).join("")}</div></div>`}).join("");}
 $("shlg").innerHTML=S.map((s,k)=>`<span class="lg"><span class="sw" style="background:var(--s${k%6})"></span>${esc(s.n)}</span>`).join("");
-$("alerts").innerHTML=alerts.length?alerts.map(a=>`<li class="r">${esc(a)}</li>`).join(""):`<li class="ok">Nenhum problema: ninguém passa de 6 dias seguidos nem do limite de horas da semana, as folgas e os domingos estão em dia e todos os turnos têm o mínimo de pessoas.</li>`;
+$("alerts").innerHTML=(alerts.length?alerts.map(a=>`<li class="r">${esc(a)}</li>`).join(""):`<li class="ok">Nenhum problema: ninguém passa de 6 dias seguidos nem do limite de horas da semana, as folgas e os domingos estão em dia e todos os turnos têm o mínimo de pessoas.</li>`)+infos.map(a=>`<li class="i">${esc(a)}</li>`).join("");
 
 const ref={};days.forEach(x=>{if(!ref[x.dow])ref[x.dow]=x});
 $("htab").innerHTML=`<thead><tr><th>Dia</th><th>Loja</th>${S.map(s=>`<th>${esc(s.n)}</th>`).join("")}</tr></thead><tbody>`+[1,2,3,4,5,6,0].map(d=>{const hr=st.hours[d],x=ref[d];return `<tr><td>${DOWN[d]}</td><td>${hr[2]?"Fechada":`${esc(hr[0])}–${esc(hr[1])}`}</td>${S.map((s,k)=>{const sh=x&&x.sh[k];return `<td>${sh?`${fm(sh.s%1440)}–${fm(sh.e%1440)} <span class="ok">(${fh(sh.w)} + ${fh((sh.e-sh.s)-sh.w)} int.)</span>`:"–"}</td>`}).join("")}</tr>`}).join("")+`</tbody>`;
-window._last={people,days,g,sf};
+{const MN=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];const el=$("prevnote");if(el)el.textContent=CTX?`A virada do mês já conta como cada pessoa terminou ${MN[(pm+10)%12]} (a escala de ${MN[(pm+10)%12]} gerada aqui, com os seus ajustes): ninguém passa de 6 dias seguidos nem de domingos seguidos na virada.`:""}
+if(tipo!=="12x36"){try{TL[MS0]={sig,ctx:tailOf({people,days,g,N,pre})};const ks=Object.keys(TL).sort();while(ks.length>6)delete TL[ks.shift()];localStorage.setItem(KEY+"-fim",JSON.stringify(TL))}catch(e){}}
+window._last={people,days,g,sf,pre,preSun};
+drawCal(days);
 save();
 }
 
@@ -676,6 +795,7 @@ else if(d.h!==undefined){const h=st.hours[+d.h];if(d.f==="2"){h[2]=t.checked?1:0
 else if(d.t!==undefined){st.shifts[+d.t][+d.f]=t.value;if(d.f==="1")drawForms();if(d.f==="0"){const v=t.value;drawForms();const el=$("shifts").querySelector(`input[data-t="${d.t}"][data-f="0"]`);el.focus();el.setSelectionRange(v.length,v.length)}}
 else if(["mes","tipo","dom","jnt","int"].includes(t.id))st[t.id]=t.value;
 else if(t.id==="fer")st.fer=t.checked;
+else if(t.id==="comp")st.comp=t.value;
 else return;
 clearTimeout(window._rt);window._rt=setTimeout(render,t.type==="text"||t.tagName==="TEXTAREA"||t.type==="number"?250:0);
 });
@@ -683,6 +803,7 @@ document.addEventListener("click",e=>{
 const ds=e.target.closest("[data-dels]");if(ds){const k=+ds.dataset.dels;if(st.shifts.length<2)return;st.shifts.splice(k,1);st.staff.forEach(p=>{if(p[1]===k)p[1]=-1;else if(p[1]>k)p[1]--});drawForms();render();return}
 const jb=e.target.closest("[data-jor]");if(jb){const i=+jb.dataset.jor;openJ.has(i)?openJ.delete(i):openJ.add(i);drawForms();return}
 const del=e.target.closest("[data-del]");if(del){openJ.clear();st.staff.splice(+del.dataset.del,1);drawForms();render();return}
+const dt=e.target.closest("[data-dt]");if(dt){const full=dt.dataset.dt,[y,m,dd]=full.split("-").map(Number);const nat=holidays(y)[String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0")];const cur=dayState(full,nat),nx={n:"x",x:"a",a:"n"}[cur],def=nat?(st.fer?"x":"a"):"n";st.esp=st.esp||{};if(nx===def)delete st.esp[full];else st.esp[full]=nx;render();return}
 const td=e.target.closest("#grid td.c");if(!td)return;
 const {people,days,g}=window._last,i=+td.dataset.i,d=+td.dataset.d,cur=g[i][d];
 ov[people[i].n+"|"+st.mes+"|"+days[d].n]=cur==="T"?"F":cur==="F"?"V":"T";render();
@@ -692,7 +813,7 @@ $("adds").addEventListener("click",()=>{if(st.shifts.length<6){const n=st.shifts
 $("reset").addEventListener("click",()=>{Object.keys(ov).forEach(k=>{if(k.split("|")[1]===st.mes)delete ov[k]});render()});
 $("copy").addEventListener("click",async()=>{
 const {people,days,g,sf}=window._last;
-const rows=[["Nome","Turno",...days.map(x=>`${x.n} ${DOWN[x.dow]}`)].join("\t"),...people.map((p,i)=>[p.n,p.t<0?"Rodízio":st.shifts[p.t][0],...g[i].map((v,d)=>v==="F"?"Folga":v==="V"?"Férias":v==="X"?"Fechado":(st.shifts[sf[i][d]]||["Trabalho"])[0])].join("\t"))].join("\n");
+const rows=[["Nome","Turno",...days.map(x=>`${x.n} ${DOWN[x.dow]}`)].join("\t"),...people.map((p,i)=>[p.n,p.t<0?"Rodízio":st.shifts[p.t][0],...g[i].map((v,d)=>v==="F"?"Folga":v==="V"?"Férias":v==="X"?(days[d].esp?"Fechado ("+days[d].hol+")":"Fechado"):(st.shifts[sf[i][d]]||["Trabalho"])[0]+(days[d].fo?" (feriado)":""))].join("\t"))].join("\n");
 const b=$("copy");try{await navigator.clipboard.writeText(rows);b.textContent="Copiado. Cole no Excel ou Sheets"}catch(err){b.textContent="Não foi possível copiar"}
 setTimeout(()=>{b.textContent="Copiar para planilha"},2500);
 });
@@ -708,6 +829,7 @@ addEventListener("scroll",()=>{if(tipEl&&!box.hidden)showTip(tipEl)},{passive:tr
 const tg=$("toGrid");tg.addEventListener("click",()=>$("figs").scrollIntoView({behavior:"smooth",block:"start"}));
 try{const io=new IntersectionObserver(es=>{const r=$("gridwrap").getBoundingClientRect();tg.hidden=r.top<innerHeight*0.9});io.observe($("gridwrap"));addEventListener("scroll",()=>{tg.hidden=$("gridwrap").getBoundingClientRect().top<innerHeight*0.9},{passive:true})}catch(e){}
 document.body.dataset.pal="c";
+if(modeloAtivo){$("modelo-aviso").hidden=false;let ant=null;try{ant=localStorage.getItem(KEY+"-antes")}catch(e){}if(ant){const b=$("voltar-minha");b.hidden=false;b.addEventListener("click",()=>{try{const s=JSON.parse(ant);st={...st,...s.st};ov=s.ov||{};localStorage.removeItem(KEY+"-antes");sessionStorage.removeItem(KEY+"-modelo")}catch(e){}$("modelo-aviso").hidden=true;$("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("jnt").value=st.jnt||"0";$("int").value=st.int;$("fer").checked=st.fer;$("comp").value=st.comp||"1";drawForms();render()})}}
 render();
 }
 </script><script>
@@ -716,7 +838,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();const m=document.getEle
 if(f._honey.value)return;b.disabled=true;s.textContent="Enviando...";
 let cfg="";if(document.getElementById("fbc").checked){try{const st=JSON.parse(localStorage.getItem("escala-folgas-v4")||"{}").st||{};const c=JSON.parse(JSON.stringify(st));(c.staff||[]).forEach((p,i)=>{p[0]="Pessoa "+(i+1)});cfg=JSON.stringify(c)}catch(err){}
 const al=[...document.querySelectorAll("#alerts li")].map(l=>l.innerText).join(" | ");cfg=cfg+(al?" || Alertas: "+al:"")}
-try{const r=await fetch("https://formsubmit.co/ajax/adilsonschmidtjunior@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({mensagem:m,email:document.getElementById("fbe").value.trim()||"(não informado)",configuracao:cfg||"(não enviada)",pagina:location.href,_subject:"EscalaCLT: nova sugestão",_template:"table",_captcha:"false"})});
+try{const r=await fetch("https://formsubmit.co/ajax/hello@escalaclt.com.br",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({mensagem:m,email:document.getElementById("fbe").value.trim()||"(não informado)",configuracao:cfg||"(não enviada)",pagina:location.href,_subject:"EscalaCLT: nova sugestão",_template:"table",_captcha:"false"})});
 const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)==="true"){f.reset();document.getElementById("fbc").checked=true;s.textContent="Obrigado! Sua mensagem foi enviada."}else throw 0}
 catch(err){s.textContent="Não foi possível enviar agora. Tente de novo em instantes ou escreva para hello@escalaclt.com.br."}
 b.disabled=false});})();

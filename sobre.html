@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.__ga=function(){if(window.__gaOn)return;window.__gaOn=1;window['ga-disable-G-95XQCCYNY0']=false;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-95XQCCYNY0';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-95XQCCYNY0')};try{if(localStorage.getItem('ck')==='1')window.__ga()}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sobre e contato | EscalaCLT</title>
 <meta name="description" content="Quem faz o EscalaCLT, o gerador gratuito de escala de trabalho, e como entrar em contato.">
@@ -103,7 +104,7 @@ td.F{background:var(--fo);color:var(--foink);font-weight:700;font-size:12px}
 td.V{background:var(--am);color:#1b1300;font-weight:700}
 td.X{color:var(--sub);background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 5px)}
 td.T{color:var(--sub);font-size:11px;font-weight:600}
-td.T.s0{background:var(--s0)}td.T.s1{background:var(--s1)}td.T.s2{background:var(--s2)}
+td.T.s0{background:var(--s0)}td.T.s1{background:var(--s1)}td.T.s2{background:var(--s2)}td.T.s3{background:var(--s3)}td.T.s4{background:var(--s4)}td.T.s5{background:var(--s5)}
 td.wk,th.wk{border-left:2px solid var(--line)}
 tbody td{border-right:1px solid color-mix(in srgb,var(--card) 70%,transparent)}
 td.F{border-radius:0}
@@ -153,7 +154,7 @@ h2{font:600 22px/1.2 var(--fd);letter-spacing:-.01em;margin:26px 0 10px}
 
 /* ---- Visual 2026: superfícies macias, cantos grandes, foco amarelo ---- */
 body[data-pal=c]{--bgp:light-dark(#f3f2ee,#0f1013);--card:light-dark(#ffffff,#18191d);--line:light-dark(#e4e2dc,#2a2c32);--zone:light-dark(#f4f3ef,#1f2025);--sun:light-dark(#f8f7f3,#16171b);--fld:light-dark(#f6f5f1,#202127);--sh:0 1px 2px rgba(20,20,10,.05),0 10px 30px -12px rgba(20,20,10,.12);
---s0:light-dark(#dfe8ff,#22304f);--s1:light-dark(#d8f2e6,#173a2d);--s2:light-dark(#ece2fb,#33284a)}
+--s0:light-dark(#dfe8ff,#22304f);--s1:light-dark(#d8f2e6,#173a2d);--s2:light-dark(#ece2fb,#33284a);--s3:light-dark(#ffe4d6,#4a2a1c);--s4:light-dark(#d6f3f7,#163c42);--s5:light-dark(#f8dcea,#46213a);--S3:light-dark(#e0662b,#ff9a66);--S4:light-dark(#1597a8,#4fd0e0);--S5:light-dark(#c2407f,#f07ab4)}
 body[data-pal=c]{background:var(--bgp)}
 .strip{position:relative;overflow:hidden;background:#141519;background-image:radial-gradient(900px 420px at 88% -10%,rgba(255,194,26,.28),transparent 60%),radial-gradient(600px 300px at -5% 110%,rgba(255,194,26,.10),transparent 60%),linear-gradient(#141519,#141519);padding-bottom:clamp(30px,4vw,52px)}
 .strip::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 30%,#000 75%);pointer-events:none}
@@ -216,6 +217,32 @@ button.ghost{border:1px solid var(--line);background:var(--card)}
 h2{font:800 clamp(22px,2.4vw,28px)/1.15 var(--fd);letter-spacing:-.025em}
 .sec{font:800 clamp(24px,2.6vw,30px)/1.1 var(--fd)!important;letter-spacing:-.03em}
 #toGrid{box-shadow:0 10px 24px rgba(0,0,0,.3)!important}
+.cal{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.cal h4{margin:0 0 4px;font:700 15px/1.3 var(--ft);display:flex;align-items:center;gap:6px}
+.cal p.hint{margin:0 0 8px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:340px}
+.calg i{display:block}
+.calg span{font-size:11px;color:var(--sub);text-align:center;font-weight:700}
+.calg button{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 14px var(--ft);cursor:pointer;padding:0;position:relative}
+.calg button:hover{border-color:var(--ink)}
+.calg button.nat::after{content:"";position:absolute;left:25%;right:25%;bottom:4px;height:2px;background:var(--red);border-radius:2px}
+.calg button.cx{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.calg button.ca{background:var(--red);color:#fff;border-color:var(--red)}
+.calg button.wc{opacity:.45;cursor:default}
+.callg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:13px;color:var(--sub)}
+.callg span{display:inline-flex;align-items:center}
+.callg i{display:inline-block;flex:none;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.callg i.cx{background:var(--ink);border-color:var(--ink)}
+.callg i.ca{background:var(--red);border-color:var(--red)}
+.callist{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--sub)}
+.callist b{color:var(--ink)}
+.comp{display:grid;gap:4px;margin:10px 0 0;max-width:340px}
+.comp label{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+#grid th.esp,#grid th.fo{cursor:pointer}
+#grid th.fo small{color:var(--red)!important}
+#grid th.esp{color:var(--sub)}
+td.ft{box-shadow:inset 0 -3px 0 var(--red)}
+.alerts li.i{border-left:4px solid var(--line);color:var(--ink)}
 
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -254,6 +281,14 @@ footer.site .sp2{margin-left:auto}
 .fb .msg{font-weight:600;font-size:15px}
 .fb .hp{position:absolute;left:-9999px}
 @media (max-width:720px){.fb{grid-template-columns:1fr}}
+.ck{position:fixed;z-index:50;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;background:#1b1c20;color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.ck[hidden]{display:none!important}
+.ck p{margin:0;flex:1 1 300px;font-size:15px;line-height:1.45}
+.ck a{color:#ffc21a}
+.ck div{display:flex;gap:8px}
+.ck button{min-height:44px;padding:0 20px;border-radius:10px;font:700 15px var(--ft);cursor:pointer;border:0}
+.ck #ck-yes{background:#ffc21a;color:#1b1c20}
+.ck #ck-no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
 nav.top a:not(.brand){padding:7px 12px;border-radius:999px;opacity:.8}
 nav.top a:not(.brand):hover{background:rgba(255,255,255,.08);opacity:1;text-decoration:none}
 nav.top a[href="/#sugestoes"]{background:#ffc21a;color:#1b1c20;opacity:1;font-weight:700}
@@ -263,6 +298,13 @@ footer.site a{color:#d6d8de}
 .faq{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:6px 22px}
 .faq details:last-child{border-bottom:0}
 .fb{border-radius:24px;box-shadow:0 20px 40px -20px rgba(120,80,0,.45)}
+.rel{padding-left:0;list-style:none;display:grid;gap:8px}
+.rel li a{display:block;padding:12px 16px;background:var(--card);border-radius:14px;box-shadow:var(--sh);text-decoration:none;font-weight:600}
+.rel li a:hover{box-shadow:0 0 0 2px #ffc21a}
+.rel.big li a{font:700 19px/1.3 var(--fd);padding:18px 20px}
+.doc .scroll table td.wk-f{background:#ffc21a;color:#1b1c20;font-weight:700}
+.doc .scroll{margin:12px 0}
+.guias-home{margin:30px 0 0}
 .faq details{border-bottom:1px solid var(--line);padding:12px 0}
 .faq summary{font-weight:600;cursor:pointer;font-size:17px}
 .faq p{margin:8px 0 0}
@@ -270,7 +312,7 @@ footer.site a{color:#d6d8de}
 
 </head>
 <body data-pal="c">
-<header class="band strip"><div class="wrap"><nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/sobre">Sobre</a><a href="/#sugestoes">Enviar sugestão</a></nav><h1>Sobre o EscalaCLT</h1><p>Uma ferramenta gratuita para montar a escala de trabalho da sua equipe sem planilha e sem cadastro.</p></div></header>
+<header class="band strip"><div class="wrap"><nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/guias">Guias</a><a href="/sobre">Sobre</a><a href="/#sugestoes">Enviar sugestão</a></nav><h1>Sobre o EscalaCLT</h1><p>Uma ferramenta gratuita para montar a escala de trabalho da sua equipe sem planilha e sem cadastro.</p></div></header>
 <main class="band"><div class="wrap doc">
 <p>O EscalaCLT nasceu da rotina de quem gerencia loja: todo mês, alguém precisa sentar com uma planilha e encaixar folgas, domingos, turnos e férias sem deixar o caixa vazio e sem quebrar nenhuma regra. É um trabalho repetitivo, fácil de errar e que ficou mais difícil com a nova jornada de 42 horas e 2 folgas por semana.</p>
 <p>O gerador faz a primeira versão da escala em segundos e aponta os problemas: alguém com dias seguidos demais, horas acima do limite da semana, descanso curto entre um turno e outro, domingos seguidos sem folga ou turno sem o mínimo de pessoas. Você ajusta o que quiser com um clique e copia o resultado para a planilha.</p>
@@ -280,7 +322,17 @@ footer.site a{color:#d6d8de}
 <p class="hint">O EscalaCLT é um projeto independente. As regras usadas são as gerais da CLT e da Constituição; convenções coletivas podem ter regras próprias.</p>
 <a class="cta" href="/">Abrir o gerador de escala →</a>
 </div></main>
-<footer class="site"><div class="wrap"><span>EscalaCLT · ferramenta gratuita, sem cadastro</span><a href="/nova-lei-jornada-42-horas">Nova lei da jornada</a><a href="/sobre">Sobre e contato</a><a href="/privacidade">Privacidade</a><span class="sp2">hello@escalaclt.com.br</span></div></footer>
+<footer class="site"><div class="wrap"><span>EscalaCLT · ferramenta gratuita, sem cadastro</span><a href="/guias">Guias</a><a href="/nova-lei-jornada-42-horas">Nova lei da jornada</a><a href="/sobre">Sobre e contato</a><a href="/privacidade">Privacidade</a><a href="#" data-ck>Cookies</a><span class="sp2">hello@escalaclt.com.br</span></div></footer>
+<div class="ck" id="ck" role="dialog" aria-label="Cookies" hidden>
+<p><b>Cookies de estatística.</b> Usamos o Google Analytics para saber quais páginas são mais vistas. Ele só é ativado se você aceitar. A sua escala nunca sai do seu navegador. <a href="/privacidade">Saiba mais</a></p>
+<div><button type="button" class="ghost" id="ck-no">Recusar</button><button type="button" id="ck-yes">Aceitar</button></div>
+</div>
+<script>(function(){var b=document.getElementById('ck');function g(){try{return localStorage.getItem('ck')}catch(e){return null}}function set(v){try{localStorage.setItem('ck',v)}catch(e){}}
+if(g()===null)b.hidden=false;
+document.getElementById('ck-yes').onclick=function(){set('1');b.hidden=true;window.__ga&&window.__ga()};
+document.getElementById('ck-no').onclick=function(){set('0');b.hidden=true;window['ga-disable-G-95XQCCYNY0']=true;
+document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){['','.escalaclt.com.br','escalaclt.com.br'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')})}})};
+document.addEventListener('click',function(e){if(e.target.closest('[data-ck]')){e.preventDefault();b.hidden=false;document.getElementById('ck-yes').focus()}});})();</script>
 
 </body>
 </html>

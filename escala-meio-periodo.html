@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.__ga=function(){if(window.__gaOn)return;window.__gaOn=1;window['ga-disable-G-95XQCCYNY0']=false;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-95XQCCYNY0';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-95XQCCYNY0')};try{if(localStorage.getItem('ck')==='1')window.__ga()}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escala de meio período (tempo parcial): regras da CLT e exemplo de 20 horas | EscalaCLT</title>
+<meta name="description" content="Escala de meio período explicada: limites de 30 e 26 horas (art. 58-A da CLT), intervalo, folgas e como encaixar um contrato de 20 horas no turno de pico.">
+<link rel="canonical" href="https://escalaclt.com.br/escala-meio-periodo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EscalaCLT">
+<meta property="og:title" content="Escala de meio período (tempo parcial): regras da CLT e exemplo de 20 horas | EscalaCLT">
+<meta property="og:description" content="Escala de meio período explicada: limites de 30 e 26 horas (art. 58-A da CLT), intervalo, folgas e como encaixar um contrato de 20 horas no turno de pico.">
+<meta property="og:url" content="https://escalaclt.com.br/escala-meio-periodo">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#1b1c20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1c20'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23ffc21a'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ffffff' opacity='.35'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23ffffff' opacity='.35'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23ffc21a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a manager's tool, dense and exact
+   IDEA the printed monthly roster pinned in a staff room, grouped by shift, one column per day
+   PICTURE the roster grid itself, full width, folgas as solid cobalt cells, coverage per shift underneath
+   COLOUR white ground, ink #0b0d17, cobalt #1240e0 leads (title strip, folgas), amber for férias, red only for problems
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT laptop: cobalt strip, settings panel in three columns (equipe | funcionamento | turnos), figures, full-width roster; phone: stacked, roster scrolls with names pinned */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d17,#e9ecf8);--sub:light-dark(#4a5170,#a3abc9);--line:light-dark(#d9def0,#262c45);--zone:light-dark(#eef2ff,#131a33);--co:light-dark(#1240e0,#5b7cff);--coink:#ffffff;--am:light-dark(#f2b01e,#d99a12);--red:light-dark(#d92d20,#ff6b5e);--sun:light-dark(#f4f6fd,#10162b);--s0:light-dark(#d6e4ff,#1c2d5c);--s1:light-dark(#d3f1e3,#123d2e);--s2:light-dark(#ead9fb,#352452);--card:light-dark(#ffffff,#0f1427);--S0:light-dark(#3b6cf0,#7b9bff);--S1:light-dark(#1f9d6b,#3ccf94);--S2:light-dark(#8b5cf6,#b394ff)}
+:root{--hb:light-dark(#1240e0,#1d3cc0);--acc:var(--co);--accink:#fff;--acc2:#fff;--acc2ink:#1240e0;--fo:var(--co);--foink:#fff;--btn:var(--co);--btnink:#fff;--btnt:var(--co)}
+body[data-pal=b]{--zone:light-dark(#e8f3f2,#10292b);--sun:light-dark(#f2f8f7,#0e2224);--hb:light-dark(#0e4a4d,#0d3b3e);--co:light-dark(#0e6b6f,#4fb8b5);--acc:light-dark(#e8590c,#ff8a3d);--accink:#fff;--acc2:#ff8a3d;--acc2ink:#2b1200;--fo:light-dark(#22262e,#e9ecf8);--foink:light-dark(#fff,#0a0d18);--btn:light-dark(#e8590c,#ff8a3d);--btnink:light-dark(#fff,#2b1200);--btnt:light-dark(#c2480a,#ff8a3d)}
+body[data-pal=c]{--zone:light-dark(#efeff2,#1c1d22);--sun:light-dark(#f6f6f8,#17181c);--hb:light-dark(#1b1c20,#141519);--co:light-dark(#3a3d46,#c9ccd6);--acc:#ffc21a;--accink:#1b1c20;--acc2:#ffc21a;--acc2ink:#1b1c20;--fo:#ffc21a;--foink:#1b1c20;--btn:light-dark(#1b1c20,#ffc21a);--btnink:light-dark(#fff,#1b1c20);--btnt:light-dark(#1b1c20,#ffc21a);--am:light-dark(#f07a3a,#e0773d)}
+.pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;font-size:14px;color:#fff}
+.pal button{min-height:34px;padding:0 12px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px}
+.pal button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+:root{--fd:"Archivo",Arial,sans-serif;--ft:"Source Sans 3",Arial,sans-serif}
+h1{font-weight:800!important}
+.pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;font-size:14px;color:#fff}
+.pal button{min-height:34px;padding:0 12px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px}
+.pal button[aria-pressed=true]{background:#ffc21a;color:#1b1c20;border-color:#ffc21a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:light-dark(#f5f7fc,#0a0d18);color:var(--ink);font:16px/1.55 var(--ft);overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--hb) linear-gradient(90deg,var(--hb) 45%,transparent) ,repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 34px);background-color:var(--hb);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+h1{font:600 clamp(32px,4.4vw,46px)/1.05 var(--fd);letter-spacing:-.02em;margin:0}
+.strip p{margin:8px 0 0;max-width:62ch;color:#dfe6ff}
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.ctrl h3,.sec{display:flex;align-items:center;font:600 18px/1.2 var(--fd);margin:0 0 14px}
+.num{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accink);font:600 14px/1 var(--fd);margin-right:10px}
+.sec{font-size:22px;margin:30px 0 4px}
+label,.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select{font:16px var(--ft);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;transition:border-color .15s}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--co) 45%,var(--line))}
+input[type=checkbox]{width:auto;margin:0}
+.row{display:grid;gap:6px;align-items:center;margin-bottom:6px}
+.staff .row{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 64px 36px}
+.staff .jb{font:inherit;font-size:13px;padding:7px 4px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--sub);cursor:pointer;white-space:nowrap}
+.staff .jb.on{color:var(--ink);border-color:var(--co);font-weight:600}
+.staff .more{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-2px 0 10px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;font-size:14px}
+.staff .more label{display:flex;gap:6px;align-items:center}
+.staff .more input{width:64px;text-align:center}
+.staff .more select{width:auto}
+.staff .more small{flex-basis:100%;color:var(--sub);font-size:13px}
+.nm small.pt{display:inline-block;margin-left:6px;font-size:11px;color:var(--sub);font-weight:600}
+.hours .row{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 66px auto;font-size:14px}
+.hours .hd{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+.hours input[type=number]{padding-inline:6px;text-align:center}
+.hours .row b{font-weight:600}
+.hours .row label{display:flex;gap:4px;align-items:center;margin:0;font-weight:500;font-size:13px}
+.shifts .row{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.6fr) 28px;font-size:13px}
+.shifts .x{width:28px;height:32px;padding:0}
+.shifts input:disabled{opacity:.35}
+.shifts select{padding-inline:6px}
+.shifts .hd{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+.x{min-height:36px;padding:0;border-radius:8px;background:var(--bg);color:var(--sub);border:1px solid var(--line);font-size:18px}
+.add{min-height:40px;font-size:14px;margin-top:4px}
+.gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:8px 0 0;font-size:14px}
+.hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:20px 0 14px}
+.fig1{border-top:3px solid var(--acc);padding-top:8px}
+.fig1 b{display:block;font:600 34px/1 var(--fd);font-variant-numeric:tabular-nums}
+.fig1 span{font-size:13px;color:var(--sub)}
+.fig1.bad{border-color:var(--red)}.fig1.bad b{color:var(--red)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%}
+th,td{border-bottom:1px solid var(--line);text-align:center;padding:0;height:32px;min-width:28px}
+thead th{font-weight:600;line-height:1.1;padding:8px 2px;background:var(--card)}
+thead th small{display:block;font-weight:500;color:var(--sub)}
+th.nm,td.nm{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:0 12px;min-width:130px;white-space:nowrap;font-weight:600;border-right:1px solid var(--line)}
+tr.grp td{background:var(--zone);height:30px;text-align:left;font-weight:600;padding:0 12px}
+tr.grp td.nm{background:var(--zone)}
+tr.grp span{font-weight:500;color:var(--sub)}
+.sun{background:var(--sun)}
+.hol small{color:var(--red)!important;font-weight:700}
+.hol{box-shadow:inset 0 -2px 0 var(--red)}
+td.same{color:var(--sub);font-weight:500}
+td.c{cursor:pointer;user-select:none}
+td.c:hover{outline:2px solid var(--co);outline-offset:-2px}
+td.F{background:var(--fo);color:var(--foink);font-weight:700;font-size:12px}
+td.V{background:var(--am);color:#1b1300;font-weight:700}
+td.X{color:var(--sub);background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 5px)}
+td.T{color:var(--sub);font-size:11px;font-weight:600}
+td.T.s0{background:var(--s0)}td.T.s1{background:var(--s1)}td.T.s2{background:var(--s2)}td.T.s3{background:var(--s3)}td.T.s4{background:var(--s4)}td.T.s5{background:var(--s5)}
+td.wk,th.wk{border-left:2px solid var(--line)}
+tbody td{border-right:1px solid color-mix(in srgb,var(--card) 70%,transparent)}
+td.F{border-radius:0}
+td.edit{box-shadow:inset 0 -3px 0 var(--ink)}
+td.warn{box-shadow:inset 0 0 0 2px var(--red)}
+td.tot{font-weight:600;padding:0 8px;white-space:nowrap}
+tr.cov td{font-weight:700;border-bottom:1px solid var(--line)}
+tr.cov td.nm{font-weight:600;color:var(--sub)}
+tr.cov td.low{color:#fff;background:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:14px 0}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid var(--line);display:inline-block}
+button{font:600 15px var(--ft);min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
+button.ghost{background:var(--card);color:var(--btnt)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.q{display:inline-grid;place-items:center;width:18px;height:18px;min-height:0;padding:0;margin-left:5px;border-radius:50%;border:1px solid var(--sub);background:var(--bg);color:var(--sub);font:700 11px/1 var(--ft);vertical-align:1px;cursor:help}
+.q:hover,.q:focus-visible{background:var(--co);border-color:var(--co);color:#fff;filter:none}
+#tipbox{position:fixed;z-index:50;max-width:280px;padding:10px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font:500 14px/1.45 var(--ft);box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;color:#fff;font-size:15px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc2);color:var(--acc2ink);font-size:13px;margin-right:6px}
+#toGrid{display:none}
+@media(max-width:700px){#toGrid{display:block;position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 18px rgba(18,64,224,.35);border-radius:999px;padding:0 22px}#toGrid[hidden]{display:none}}
+.wkmap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.wkmap .lab{font-size:13px;color:var(--sub);font-weight:600;display:flex;justify-content:space-between;margin:0 0 8px 40px}
+.wr{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px;font-size:13px;font-weight:600}
+.tr{position:relative;height:26px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--h)))}
+.op{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--zone);border:1px solid var(--line)}
+.sg{position:absolute;height:6px;border-radius:3px}
+.cl{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--sub);font-weight:500}
+.law{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:15px}
+.sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.alerts{margin:0;padding-left:20px}
+.alerts li{margin:4px 0}
+.alerts li.r::marker{color:var(--red)}
+.ok{color:var(--sub)}
+h2{font:600 22px/1.2 var(--fd);letter-spacing:-.01em;margin:26px 0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.htab th,.htab td{text-align:left;padding:0 10px;height:30px;white-space:nowrap}
+.htab th{font-size:12px;color:var(--sub)}
+.notes{display:grid;gap:10px;font-size:15px;color:var(--sub)}
+.notes p{margin:0}
+.ctrl .third{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.ctrl .third{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ctrl{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.gen{grid-template-columns:minmax(0,1fr)}.sp{margin-left:0}}
+
+/* ---- Visual 2026: superfícies macias, cantos grandes, foco amarelo ---- */
+body[data-pal=c]{--bgp:light-dark(#f3f2ee,#0f1013);--card:light-dark(#ffffff,#18191d);--line:light-dark(#e4e2dc,#2a2c32);--zone:light-dark(#f4f3ef,#1f2025);--sun:light-dark(#f8f7f3,#16171b);--fld:light-dark(#f6f5f1,#202127);--sh:0 1px 2px rgba(20,20,10,.05),0 10px 30px -12px rgba(20,20,10,.12);
+--s0:light-dark(#dfe8ff,#22304f);--s1:light-dark(#d8f2e6,#173a2d);--s2:light-dark(#ece2fb,#33284a);--s3:light-dark(#ffe4d6,#4a2a1c);--s4:light-dark(#d6f3f7,#163c42);--s5:light-dark(#f8dcea,#46213a);--S3:light-dark(#e0662b,#ff9a66);--S4:light-dark(#1597a8,#4fd0e0);--S5:light-dark(#c2407f,#f07ab4)}
+body[data-pal=c]{background:var(--bgp)}
+.strip{position:relative;overflow:hidden;background:#141519;background-image:radial-gradient(900px 420px at 88% -10%,rgba(255,194,26,.28),transparent 60%),radial-gradient(600px 300px at -5% 110%,rgba(255,194,26,.10),transparent 60%),linear-gradient(#141519,#141519);padding-bottom:clamp(30px,4vw,52px)}
+.strip::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 30%,#000 75%);pointer-events:none}
+.strip .wrap{position:relative;z-index:1}
+h1{font:800 clamp(34px,5.2vw,60px)/1.02 var(--fd)!important;letter-spacing:-.035em;max-width:16ch}
+.strip p{color:#c9cbd2;font-size:clamp(16px,1.4vw,18px);max-width:58ch;margin-top:14px}
+.steps{gap:8px;margin-top:22px}
+.steps li{display:inline-flex;align-items:center;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px}
+.steps b{width:24px;height:24px;border-radius:999px}
+.law{border:0;border-radius:16px;background:var(--card);box-shadow:var(--sh);border-left:0;position:relative;padding:16px 20px 16px 58px}
+.law::before{content:"!";position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:8px;background:#ffc21a;color:#1b1c20;display:grid;place-items:center;font:800 15px/1 var(--fd)}
+main.band>.wrap{margin-top:-6px}
+.card{border:0;border-radius:20px;box-shadow:var(--sh);padding:22px 22px 20px}
+.ctrl{gap:18px}.ctrl .third{gap:18px}
+.ctrl h3{font:700 19px/1.2 var(--fd);letter-spacing:-.01em;margin-bottom:16px}
+.num{border-radius:9px;width:28px;height:28px;font:800 14px/1 var(--fd)}
+input,select{background:var(--fld);border:1px solid transparent;border-radius:11px;padding:9px 11px;min-height:42px}
+input:hover,select:hover{border-color:var(--line)}
+input:focus,select:focus{outline:none;border-color:#1b1c20;box-shadow:0 0 0 3px rgba(255,194,26,.55);background:var(--card)}
+input:disabled{background:transparent;border-color:var(--line)}
+.x{border:0;background:var(--fld);border-radius:11px;min-height:42px}
+.x:hover{background:#ffe9a8;color:#1b1c20}
+.staff .jb{border:0;background:var(--fld);border-radius:11px;min-height:42px}
+.staff .jb.on{background:#1b1c20;color:#ffc21a}
+.staff .more{border:0;background:var(--zone);border-radius:14px}
+.shifts .x{min-height:42px}
+button{border-radius:999px;font-weight:700}
+button.ghost{border:1px solid var(--line);background:var(--card)}
+.add{border-style:dashed!important;background:transparent!important}
+.q{border:0;background:var(--fld);width:19px;height:19px}
+.q:hover,.q:focus-visible{background:#ffc21a;color:#1b1c20}
+.wkmap{border-top:0;background:var(--zone);border-radius:14px;padding:14px}
+.tr{background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--h)));border-radius:8px}
+.op{border:0;background:var(--card);border-radius:8px}
+.figs{gap:14px;margin:18px 0 16px}
+.fig1{border:0;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px 18px;position:relative;overflow:hidden}
+.fig1::before{content:"";position:absolute;left:18px;top:0;width:28px;height:4px;border-radius:0 0 4px 4px;background:#ffc21a}
+.fig1 b{font:800 36px/1 var(--fd);letter-spacing:-.03em;margin-top:6px}
+.fig1.bad::before{background:var(--red)}
+.scroll{border:0;border-radius:20px;box-shadow:var(--sh)}
+#grid{border-collapse:separate;border-spacing:0}
+#grid th,#grid td{border-bottom:0;border-right:0}
+#grid tbody td{border-top:3px solid var(--card);border-left:3px solid var(--card)}
+#grid td.wk,#grid th.wk{border-left:3px solid var(--card)}
+#grid td.T,#grid td.F,#grid td.V{border-radius:9px}
+#grid td.F{background:#ffc21a;color:#1b1c20;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+#grid td.X{border-radius:9px}
+#grid th.nm,#grid td.nm{border-right:0;box-shadow:6px 0 10px -8px rgba(0,0,0,.18)}
+#grid tr.grp td{background:transparent;border-left:0;padding-top:14px;height:34px;font-family:var(--fd);font-size:14px}
+#grid tr.grp td.nm{background:var(--card)}
+#grid tr.cov td{border-left:3px solid var(--card)}
+#grid tr.cov td.low{border-radius:9px}
+#grid thead th{border-bottom:1px solid var(--line);padding:10px 2px}
+#grid td.c:hover{outline:2px solid #1b1c20;outline-offset:-2px}
+.htab{border-collapse:separate;border-spacing:0}
+.alerts li{background:var(--card);border-radius:12px;padding:10px 14px;margin:0 0 8px;list-style:none;box-shadow:var(--sh)}
+.alerts{padding:0}
+.alerts li.r{border-left:4px solid var(--red)}
+.alerts li.ok{border-left:4px solid #1f9d6b;color:var(--ink)}
+h2{font:800 clamp(22px,2.4vw,28px)/1.15 var(--fd);letter-spacing:-.025em}
+.sec{font:800 clamp(24px,2.6vw,30px)/1.1 var(--fd)!important;letter-spacing:-.03em}
+#toGrid{box-shadow:0 10px 24px rgba(0,0,0,.3)!important}
+.cal{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.cal h4{margin:0 0 4px;font:700 15px/1.3 var(--ft);display:flex;align-items:center;gap:6px}
+.cal p.hint{margin:0 0 8px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:340px}
+.calg i{display:block}
+.calg span{font-size:11px;color:var(--sub);text-align:center;font-weight:700}
+.calg button{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 14px var(--ft);cursor:pointer;padding:0;position:relative}
+.calg button:hover{border-color:var(--ink)}
+.calg button.nat::after{content:"";position:absolute;left:25%;right:25%;bottom:4px;height:2px;background:var(--red);border-radius:2px}
+.calg button.cx{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.calg button.ca{background:var(--red);color:#fff;border-color:var(--red)}
+.calg button.wc{opacity:.45;cursor:default}
+.callg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:13px;color:var(--sub)}
+.callg span{display:inline-flex;align-items:center}
+.callg i{display:inline-block;flex:none;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.callg i.cx{background:var(--ink);border-color:var(--ink)}
+.callg i.ca{background:var(--red);border-color:var(--red)}
+.callist{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--sub)}
+.callist b{color:var(--ink)}
+.comp{display:grid;gap:4px;margin:10px 0 0;max-width:340px}
+.comp label{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+#grid th.esp,#grid th.fo{cursor:pointer}
+#grid th.fo small{color:var(--red)!important}
+#grid th.esp{color:var(--sub)}
+td.ft{box-shadow:inset 0 -3px 0 var(--red)}
+.alerts li.i{border-left:4px solid var(--line);color:var(--ink)}
+
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+a{color:inherit}
+nav.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0 0 22px;font-size:15px}
+nav.top a{color:#fff;text-decoration:none;opacity:.85}
+nav.top a:hover{opacity:1;text-decoration:underline}
+nav.top .brand{font:700 20px/1 var(--fd);opacity:1;margin-right:auto;display:inline-flex;align-items:center;gap:8px}
+nav.top .brand i{width:14px;height:14px;border-radius:3px;background:#ffc21a;display:inline-block}
+footer.site{border-top:1px solid var(--line);margin-top:30px;padding-block:28px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);font-size:14px;color:var(--sub)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer.site a{color:var(--sub)}
+footer.site .sp2{margin-left:auto}
+.doc{max-width:760px}
+.doc h2{margin:34px 0 10px}
+.doc p,.doc li{font-size:17px;line-height:1.65}
+.doc table{font-size:15px;margin:10px 0}
+.doc th,.doc td{text-align:left;padding:8px 12px;height:auto;white-space:normal}
+.tl{display:grid;gap:0;margin:18px 0 8px;border-left:3px solid var(--line);padding-left:20px}
+.tl div{position:relative;padding:0 0 18px}
+.tl div::before{content:"";position:absolute;left:-29px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.tl div.on::before{background:#ffc21a;border-color:#1b1c20}
+.tl b{display:block;font:700 19px/1.2 var(--fd)}
+.tl span{color:var(--sub);font-size:16px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:#1b1c20;color:#fff;text-decoration:none;font-weight:700;margin:8px 0}
+.fb{margin:34px 0 8px;background:#ffc21a;color:#1b1c20;border-radius:16px;padding:26px max(4vw,18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px 34px;align-items:start}
+.fb h2{margin:0 0 8px;font:800 clamp(24px,3.2vw,32px)/1.1 var(--fd);letter-spacing:-.02em;color:#1b1c20}
+.fb p{margin:0;font-size:16px;line-height:1.5}
+.fb form{display:grid;gap:10px}
+.fb textarea,.fb input[type=email]{width:100%;font:inherit;font-size:16px;border:2px solid #1b1c20;border-radius:10px;padding:10px 12px;background:#fff;color:#1b1c20}
+.fb textarea{min-height:110px;resize:vertical}
+.fb label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.fb label.ck input{width:auto;margin-top:3px}
+.fb button{justify-self:start;min-height:46px;padding:0 24px;border:0;border-radius:10px;background:#1b1c20;color:#fff;font:700 16px var(--ft);cursor:pointer}
+.fb button:disabled{opacity:.6;cursor:wait}
+.fb .msg{font-weight:600;font-size:15px}
+.fb .hp{position:absolute;left:-9999px}
+@media (max-width:720px){.fb{grid-template-columns:1fr}}
+.ck{position:fixed;z-index:50;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;background:#1b1c20;color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.ck[hidden]{display:none!important}
+.ck p{margin:0;flex:1 1 300px;font-size:15px;line-height:1.45}
+.ck a{color:#ffc21a}
+.ck div{display:flex;gap:8px}
+.ck button{min-height:44px;padding:0 20px;border-radius:10px;font:700 15px var(--ft);cursor:pointer;border:0}
+.ck #ck-yes{background:#ffc21a;color:#1b1c20}
+.ck #ck-no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+nav.top a:not(.brand){padding:7px 12px;border-radius:999px;opacity:.8}
+nav.top a:not(.brand):hover{background:rgba(255,255,255,.08);opacity:1;text-decoration:none}
+nav.top a[href="/#sugestoes"]{background:#ffc21a;color:#1b1c20;opacity:1;font-weight:700}
+@media (max-width:640px){nav.top{gap:6px}nav.top .brand{flex-basis:100%;margin-bottom:6px}nav.top a:not(.brand){font-size:14px;padding:6px 10px;background:rgba(255,255,255,.07)}nav.top a[href="/#sugestoes"]{background:#ffc21a}}
+footer.site{background:#141519;color:#a9abb3;border-top:0;margin-top:40px}
+footer.site a{color:#d6d8de}
+.faq{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:6px 22px}
+.faq details:last-child{border-bottom:0}
+.fb{border-radius:24px;box-shadow:0 20px 40px -20px rgba(120,80,0,.45)}
+.rel{padding-left:0;list-style:none;display:grid;gap:8px}
+.rel li a{display:block;padding:12px 16px;background:var(--card);border-radius:14px;box-shadow:var(--sh);text-decoration:none;font-weight:600}
+.rel li a:hover{box-shadow:0 0 0 2px #ffc21a}
+.rel.big li a{font:700 19px/1.3 var(--fd);padding:18px 20px}
+.doc .scroll table td.wk-f{background:#ffc21a;color:#1b1c20;font-weight:700}
+.doc .scroll{margin:12px 0}
+.guias-home{margin:30px 0 0}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{font-weight:600;cursor:pointer;font-size:17px}
+.faq p{margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Escala de meio período: regras e exemplo", "description": "Escala de meio período explicada: limites de 30 e 26 horas (art. 58-A da CLT), intervalo, folgas e como encaixar um contrato de 20 horas no turno de pico.", "inLanguage": "pt-BR", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "mainEntityOfPage": "https://escalaclt.com.br/escala-meio-periodo", "author": {"@type": "Organization", "name": "EscalaCLT"}, "publisher": {"@type": "Organization", "name": "EscalaCLT"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantas horas pode trabalhar quem é meio período?", "acceptedAnswer": {"@type": "Answer", "text": "Até 30 horas por semana sem hora extra, ou até 26 horas com até 6 horas extras por semana (CLT, art. 58-A)."}}, {"@type": "Question", "name": "Meio período tem direito a intervalo?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da duração do dia: até 4 horas não há intervalo obrigatório; de 4 a 6 horas são 15 minutos; acima de 6 horas, de 1 a 2 horas."}}, {"@type": "Question", "name": "A nova lei das 42 horas muda o meio período?", "acceptedAnswer": {"@type": "Answer", "text": "Os limites do art. 58-A (30 e 26 horas) não mudaram. Quem faz meio período também tem as folgas semanais."}}, {"@type": "Question", "name": "Contrato de 20 horas pode ser em 4 dias?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. São 5 horas por dia, com 15 minutos de intervalo, e 3 folgas na semana."}}]}]}</script>
+</head>
+<body data-pal="c">
+<header class="band strip"><div class="wrap"><nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/guias">Guias</a><a href="/sobre">Sobre</a><a href="/#sugestoes">Enviar sugestão</a></nav><h1>Escala de meio período: regras e exemplo</h1><p>Até 30 horas por semana: as regras do tempo parcial e como encaixar quem faz meio período no horário de pico.</p></div></header><main class="band"><div class="wrap doc">
+<p><b>Resumo:</b> o regime de tempo parcial é o contrato de até 30 horas por semana, sem hora extra, ou de até 26 horas, com até 6 horas extras por semana (CLT, art. 58-A). É útil para reforçar os horários de pico sem contratar uma jornada inteira.</p>
+
+<h2>As regras do meio período</h2>
+<ul>
+<li><b>Até 30 horas por semana sem hora extra,</b> ou até 26 horas com até 6 horas extras semanais, pagas com pelo menos 50% a mais.</li>
+<li><b>Intervalo conforme a duração do dia:</b> até 4 horas, não há intervalo obrigatório; de 4 a 6 horas, são 15 minutos; acima de 6 horas, de 1 a 2 horas (CLT, art. 71).</li>
+<li><b>Folgas e férias:</b> quem faz meio período também tem descanso semanal e férias de 30 dias.</li>
+<li><b>Salário proporcional</b> às horas, em relação a quem faz a mesma função em tempo integral.</li>
+</ul>
+
+<h2>Como encaixar o meio período na escala</h2>
+<p>O uso mais comum é um turno de pico: por exemplo, das 11h às 15h, no horário de almoço, quando a loja enche. Duas formas de montar 20 horas por semana:</p>
+<div class="scroll"><table>
+<thead><tr><th>Formato</th><th>Horário</th><th>Intervalo</th><th>Folgas na semana</th></tr></thead>
+<tbody>
+<tr><td>5 dias de 4 horas</td><td>11h às 15h</td><td>Nenhum</td><td>2</td></tr>
+<tr><td>4 dias de 5 horas</td><td>11h às 16h15</td><td>15 minutos</td><td>3</td></tr>
+</tbody></table></div>
+<p>Cinco dias de 4 horas cobrem mais dias da semana. Quatro dias de 5 horas dão mais folgas a quem trabalha, mas deixam um dia a mais sem esse reforço.</p>
+
+<h2>Cuidado ao contar a cobertura</h2>
+<p>Quem faz meio período cobre só uma parte do dia. Na escala, ela conta no turno de pico, não na abertura nem no fechamento. Se você colocar alguém de meio período no fechamento, ela só ajuda nas últimas horas.</p>
+<p>No gerador do EscalaCLT, clique em <b>Jornada</b> ao lado do nome e informe as horas por semana e os dias. A ferramenta calcula a carga do dia, aplica o intervalo certo e avisa se alguma semana passar do contrato.</p>
+<p><a class="cta" href="/?modelo=meio-periodo">Abrir o exemplo com meio período →</a></p><p class="hint">Abre o gerador já preenchido com este exemplo. Depois é só trocar pelos nomes e horários da sua equipe.</p><h2>Perguntas frequentes</h2>
+<div class="faq">
+<details><summary>Quantas horas pode trabalhar quem é meio período?</summary><p>Até 30 horas por semana sem hora extra, ou até 26 horas com até 6 horas extras por semana (CLT, art. 58-A).</p></details>
+<details><summary>Meio período tem direito a intervalo?</summary><p>Depende da duração do dia: até 4 horas não há intervalo obrigatório; de 4 a 6 horas são 15 minutos; acima de 6 horas, de 1 a 2 horas.</p></details>
+<details><summary>A nova lei das 42 horas muda o meio período?</summary><p>Os limites do art. 58-A (30 e 26 horas) não mudaram. Quem faz meio período também tem as folgas semanais.</p></details>
+<details><summary>Contrato de 20 horas pode ser em 4 dias?</summary><p>Pode. São 5 horas por dia, com 15 minutos de intervalo, e 3 folgas na semana.</p></details>
+</div>
+<h2>Outros guias</h2><ul class="rel"><li><a href="/como-fazer-escala-de-trabalho">Como fazer escala de trabalho: passo a passo</a></li><li><a href="/escala-5x2">Escala 5x2: como montar, com exemplo de semana</a></li><li><a href="/escala-12x36">Escala 12x36: regras e como montar</a></li><li><a href="/folga-domingo-comercio">Folga no domingo no comércio: a regra e o rodízio</a></li></ul><p class="hint">Este guia usa as regras gerais da CLT e da Constituição em dezembro de 2026. Convenções e acordos coletivos podem ter regras próprias para a sua categoria. Não é orientação jurídica.</p></div></main>
+<footer class="site"><div class="wrap"><span>EscalaCLT · ferramenta gratuita, sem cadastro</span><a href="/guias">Guias</a><a href="/nova-lei-jornada-42-horas">Nova lei da jornada</a><a href="/sobre">Sobre e contato</a><a href="/privacidade">Privacidade</a><a href="#" data-ck>Cookies</a><span class="sp2">hello@escalaclt.com.br</span></div></footer>
+<div class="ck" id="ck" role="dialog" aria-label="Cookies" hidden>
+<p><b>Cookies de estatística.</b> Usamos o Google Analytics para saber quais páginas são mais vistas. Ele só é ativado se você aceitar. A sua escala nunca sai do seu navegador. <a href="/privacidade">Saiba mais</a></p>
+<div><button type="button" class="ghost" id="ck-no">Recusar</button><button type="button" id="ck-yes">Aceitar</button></div>
+</div>
+<script>(function(){var b=document.getElementById('ck');function g(){try{return localStorage.getItem('ck')}catch(e){return null}}function set(v){try{localStorage.setItem('ck',v)}catch(e){}}
+if(g()===null)b.hidden=false;
+document.getElementById('ck-yes').onclick=function(){set('1');b.hidden=true;window.__ga&&window.__ga()};
+document.getElementById('ck-no').onclick=function(){set('0');b.hidden=true;window['ga-disable-G-95XQCCYNY0']=true;
+document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){['','.escalaclt.com.br','escalaclt.com.br'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')})}})};
+document.addEventListener('click',function(e){if(e.target.closest('[data-ck]')){e.preventDefault();b.hidden=false;document.getElementById('ck-yes').focus()}});})();</script>
+
+</body>
+</html>
