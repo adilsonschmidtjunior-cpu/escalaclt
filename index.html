@@ -340,7 +340,7 @@ const offCnt=d=>people.reduce((a,q,j)=>a+(g[j][d]==="F"||g[j][d]==="V"?1:0),0);
 const tneed=d=>{const seen=new Set();let t=0;S.forEach((z,k)=>{if(!days[d].sh[k])return;const key=gk(d,k);if(seen.has(key))return;seen.add(key);t+=gneed(d,k)});return t};
 // "off" = falta de gente (necessário - trabalhando). Menor = mais sobra = melhor dia para folga.
 // Quem tem turno fixo olha o próprio turno; quem está em rodízio olha a loja inteira, porque pode cobrir qualquer turno.
-const off=i=>days.map((x,d)=>{if(people[i].t<0){const w=people.reduce((a,q,j)=>a+(g[j][d]==="T"?1:0),0);return tneed(d)-w}const k=sf[i][d],key=gk(d,k);const w=people.reduce((a,q,j)=>a+(gk(d,sf[j][d])===key&&g[j][d]==="T"?1:0),0);return gneed(d,k)-w});
+const off=i=>days.map((x,d)=>{if(people[i].t<0){const w=people.reduce((a,q,j)=>a+(g[j][d]==="T"?1:0),0);return tneed(d)-w}const k=sf[i][d],key=gk(d,k);const wAll=people.reduce((a,q,j)=>a+(g[j][d]==="T"?1:0),0);const wG=people.reduce((a,q,j)=>a+(g[j][d]==="T"&&(q.t<0||gk(d,sf[j][d])===key)?1:0),0);return 4*(tneed(d)-wAll)+(gneed(d,k)-wG)});
 if(tipo==="12x36"){people.forEach((p,i)=>days.forEach((x,d)=>{if(!x.closed)g[i][d]=(x.ep+pos[i])%2===0?"T":"F"}))}
 else{
 if(domN)people.forEach((p,i)=>days.forEach((x,d)=>{if(x.dow===0&&!x.closed&&(x.wk+pos[i])%domN===0&&offCnt(d)<mxOff(d))g[i][d]="F"}));
