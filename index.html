@@ -151,6 +151,72 @@ h2{font:600 22px/1.2 var(--fd);letter-spacing:-.01em;margin:26px 0 10px}
 @media(max-width:700px){.ctrl{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.gen{grid-template-columns:minmax(0,1fr)}.sp{margin-left:0}}
 
+/* ---- Visual 2026: superfícies macias, cantos grandes, foco amarelo ---- */
+body[data-pal=c]{--bgp:light-dark(#f3f2ee,#0f1013);--card:light-dark(#ffffff,#18191d);--line:light-dark(#e4e2dc,#2a2c32);--zone:light-dark(#f4f3ef,#1f2025);--sun:light-dark(#f8f7f3,#16171b);--fld:light-dark(#f6f5f1,#202127);--sh:0 1px 2px rgba(20,20,10,.05),0 10px 30px -12px rgba(20,20,10,.12);
+--s0:light-dark(#dfe8ff,#22304f);--s1:light-dark(#d8f2e6,#173a2d);--s2:light-dark(#ece2fb,#33284a)}
+body[data-pal=c]{background:var(--bgp)}
+.strip{position:relative;overflow:hidden;background:#141519;background-image:radial-gradient(900px 420px at 88% -10%,rgba(255,194,26,.28),transparent 60%),radial-gradient(600px 300px at -5% 110%,rgba(255,194,26,.10),transparent 60%),linear-gradient(#141519,#141519);padding-bottom:clamp(30px,4vw,52px)}
+.strip::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 30%,#000 75%);pointer-events:none}
+.strip .wrap{position:relative;z-index:1}
+h1{font:800 clamp(34px,5.2vw,60px)/1.02 var(--fd)!important;letter-spacing:-.035em;max-width:16ch}
+.strip p{color:#c9cbd2;font-size:clamp(16px,1.4vw,18px);max-width:58ch;margin-top:14px}
+.steps{gap:8px;margin-top:22px}
+.steps li{display:inline-flex;align-items:center;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px}
+.steps b{width:24px;height:24px;border-radius:999px}
+.law{border:0;border-radius:16px;background:var(--card);box-shadow:var(--sh);border-left:0;position:relative;padding:16px 20px 16px 58px}
+.law::before{content:"!";position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:8px;background:#ffc21a;color:#1b1c20;display:grid;place-items:center;font:800 15px/1 var(--fd)}
+main.band>.wrap{margin-top:-6px}
+.card{border:0;border-radius:20px;box-shadow:var(--sh);padding:22px 22px 20px}
+.ctrl{gap:18px}.ctrl .third{gap:18px}
+.ctrl h3{font:700 19px/1.2 var(--fd);letter-spacing:-.01em;margin-bottom:16px}
+.num{border-radius:9px;width:28px;height:28px;font:800 14px/1 var(--fd)}
+input,select{background:var(--fld);border:1px solid transparent;border-radius:11px;padding:9px 11px;min-height:42px}
+input:hover,select:hover{border-color:var(--line)}
+input:focus,select:focus{outline:none;border-color:#1b1c20;box-shadow:0 0 0 3px rgba(255,194,26,.55);background:var(--card)}
+input:disabled{background:transparent;border-color:var(--line)}
+.x{border:0;background:var(--fld);border-radius:11px;min-height:42px}
+.x:hover{background:#ffe9a8;color:#1b1c20}
+.staff .jb{border:0;background:var(--fld);border-radius:11px;min-height:42px}
+.staff .jb.on{background:#1b1c20;color:#ffc21a}
+.staff .more{border:0;background:var(--zone);border-radius:14px}
+.shifts .x{min-height:42px}
+button{border-radius:999px;font-weight:700}
+button.ghost{border:1px solid var(--line);background:var(--card)}
+.add{border-style:dashed!important;background:transparent!important}
+.q{border:0;background:var(--fld);width:19px;height:19px}
+.q:hover,.q:focus-visible{background:#ffc21a;color:#1b1c20}
+.wkmap{border-top:0;background:var(--zone);border-radius:14px;padding:14px}
+.tr{background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--h)));border-radius:8px}
+.op{border:0;background:var(--card);border-radius:8px}
+.figs{gap:14px;margin:18px 0 16px}
+.fig1{border:0;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px 18px;position:relative;overflow:hidden}
+.fig1::before{content:"";position:absolute;left:18px;top:0;width:28px;height:4px;border-radius:0 0 4px 4px;background:#ffc21a}
+.fig1 b{font:800 36px/1 var(--fd);letter-spacing:-.03em;margin-top:6px}
+.fig1.bad::before{background:var(--red)}
+.scroll{border:0;border-radius:20px;box-shadow:var(--sh)}
+#grid{border-collapse:separate;border-spacing:0}
+#grid th,#grid td{border-bottom:0;border-right:0}
+#grid tbody td{border-top:3px solid var(--card);border-left:3px solid var(--card)}
+#grid td.wk,#grid th.wk{border-left:3px solid var(--card)}
+#grid td.T,#grid td.F,#grid td.V{border-radius:9px}
+#grid td.F{background:#ffc21a;color:#1b1c20;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+#grid td.X{border-radius:9px}
+#grid th.nm,#grid td.nm{border-right:0;box-shadow:6px 0 10px -8px rgba(0,0,0,.18)}
+#grid tr.grp td{background:transparent;border-left:0;padding-top:14px;height:34px;font-family:var(--fd);font-size:14px}
+#grid tr.grp td.nm{background:var(--card)}
+#grid tr.cov td{border-left:3px solid var(--card)}
+#grid tr.cov td.low{border-radius:9px}
+#grid thead th{border-bottom:1px solid var(--line);padding:10px 2px}
+#grid td.c:hover{outline:2px solid #1b1c20;outline-offset:-2px}
+.htab{border-collapse:separate;border-spacing:0}
+.alerts li{background:var(--card);border-radius:12px;padding:10px 14px;margin:0 0 8px;list-style:none;box-shadow:var(--sh)}
+.alerts{padding:0}
+.alerts li.r{border-left:4px solid var(--red)}
+.alerts li.ok{border-left:4px solid #1f9d6b;color:var(--ink)}
+h2{font:800 clamp(22px,2.4vw,28px)/1.15 var(--fd);letter-spacing:-.025em}
+.sec{font:800 clamp(24px,2.6vw,30px)/1.1 var(--fd)!important;letter-spacing:-.03em}
+#toGrid{box-shadow:0 10px 24px rgba(0,0,0,.3)!important}
+
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 a{color:inherit}
@@ -174,7 +240,7 @@ footer.site .sp2{margin-left:auto}
 .tl div.on::before{background:#ffc21a;border-color:#1b1c20}
 .tl b{display:block;font:700 19px/1.2 var(--fd)}
 .tl span{color:var(--sub);font-size:16px}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:#1b1c20;color:#fff;text-decoration:none;font-weight:700;margin:8px 0}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:#1b1c20;color:#fff;text-decoration:none;font-weight:700;margin:8px 0}
 .fb{margin:34px 0 8px;background:#ffc21a;color:#1b1c20;border-radius:16px;padding:26px max(4vw,18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px 34px;align-items:start}
 .fb h2{margin:0 0 8px;font:800 clamp(24px,3.2vw,32px)/1.1 var(--fd);letter-spacing:-.02em;color:#1b1c20}
 .fb p{margin:0;font-size:16px;line-height:1.5}
@@ -188,6 +254,15 @@ footer.site .sp2{margin-left:auto}
 .fb .msg{font-weight:600;font-size:15px}
 .fb .hp{position:absolute;left:-9999px}
 @media (max-width:720px){.fb{grid-template-columns:1fr}}
+nav.top a:not(.brand){padding:7px 12px;border-radius:999px;opacity:.8}
+nav.top a:not(.brand):hover{background:rgba(255,255,255,.08);opacity:1;text-decoration:none}
+nav.top a[href="/#sugestoes"]{background:#ffc21a;color:#1b1c20;opacity:1;font-weight:700}
+@media (max-width:640px){nav.top{gap:6px}nav.top .brand{flex-basis:100%;margin-bottom:6px}nav.top a:not(.brand){font-size:14px;padding:6px 10px;background:rgba(255,255,255,.07)}nav.top a[href="/#sugestoes"]{background:#ffc21a}}
+footer.site{background:#141519;color:#a9abb3;border-top:0;margin-top:40px}
+footer.site a{color:#d6d8de}
+.faq{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:6px 22px}
+.faq details:last-child{border-bottom:0}
+.fb{border-radius:24px;box-shadow:0 20px 40px -20px rgba(120,80,0,.45)}
 .faq details{border-bottom:1px solid var(--line);padding:12px 0}
 .faq summary{font-weight:600;cursor:pointer;font-size:17px}
 .faq p{margin:8px 0 0}
@@ -389,8 +464,10 @@ const off=i=>{const r=off0(i);if(!J||tipo==="12x36")return r;return r.map((v,d)=
 const off0=i=>days.map((x,d)=>{if(people[i].t<0){const w=people.reduce((a,q,j)=>a+(g[j][d]==="T"?1:0),0);return tneed(d)-w}const k=sf[i][d],key=gk(d,k);const wAll=people.reduce((a,q,j)=>a+(g[j][d]==="T"?1:0),0);const wG=people.reduce((a,q,j)=>a+(g[j][d]==="T"&&(q.t<0||gk(d,sf[j][d])===key)?1:0),0);return 4*(tneed(d)-wAll)+(gneed(d,k)-wG)});
 if(tipo==="12x36"){people.forEach((p,i)=>days.forEach((x,d)=>{if(!x.closed)g[i][d]=(x.ep+pos[i])%2===0?"T":"F"}))}
 else{
+// Ordem do rodízio de domingos: intercala os turnos (1ª pessoa de cada turno, depois a 2ª...), para não folgarem juntas.
+const sunPos=(()=>{const ord=people.map((p,i)=>i).sort((a,b)=>pos[a]-pos[b]||people[a].t-people[b].t);const r=[];ord.forEach((i,k)=>{r[i]=k});return r})();
 // Domingo de folga em rodízio. Se no domingo da vez já faltaria gente para os mínimos, passa para o domingo seguinte.
-if(domN)people.forEach((p,i)=>{let due=false;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if((x.wk+pos[i])%domN===0)due=true;if(!due)return;if(offCnt(d)<mxOff(d)&&people.length-offCnt(d)-1>=tneed(d)){g[i][d]="F";due=false}})});
+if(domN)people.forEach((p,i)=>{let due=false;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if((x.wk+sunPos[i])%domN===0)due=true;if(!due)return;if(offCnt(d)<mxOff(d)&&people.length-offCnt(d)-1>=tneed(d)){g[i][d]="F";due=false}})});
 const okDay=(i,d)=>g[i][d]==="T"&&offCnt(d)<mxOff(d);
 people.forEach((p,i)=>{
 const an=[-1];for(let d=0;d<N;d++)if(g[i][d]!=="T")an.push(d);an.push(N);
@@ -419,7 +496,7 @@ const sunK=pick.find(d=>domN&&days[d].dow===0);
 const o=off(i),end=ws[ws.length-1];let best=null;
 for(let k=0;k<ws.length-1;k++){const pr=[ws[k],ws[k+1]];if(sunK!==undefined&&!pr.includes(sunK))continue;
 if(pr.some(d=>days[d].closed||hasOv(i,d)||(g[i][d]!=="T"&&!pick.includes(d))))continue;
-const add=pr.filter(d=>!pick.includes(d));
+const add=pr.filter(d=>!pick.includes(d));if(pr.filter(d=>days[d].ep>=EC).length<pick.filter(d=>days[d].ep>=EC).length)continue;
 pick.forEach(d=>{g[i][d]="T"});let ok=add.every(d=>fits(i,d));
 if(ok){pr.forEach(d=>{g[i][d]="F"});ok=runTo(i,end)<=6;pr.forEach(d=>{g[i][d]="T"})}
 pick.forEach(d=>{g[i][d]="F"});
@@ -438,7 +515,7 @@ const moves=[[null,null]];prev.forEach(y=>{if(g[i][y]!=="F"||hasOv(i,y))return;p
 for(const [y,z] of moves){if(y!==null){if(!fits(i,z))continue;g[i][y]="T";g[i][z]="F";if(prevP&&!pairedW(i,prev)){g[i][y]="F";g[i][z]="T";continue}}
 for(let k=0;k<ws.length-1;k++){const pr=[ws[k],ws[k+1]];if(sunK!==undefined&&!pr.includes(sunK))continue;
 if(pr.some(d=>days[d].closed||hasOv(i,d)||(g[i][d]!=="T"&&!pick.includes(d))))continue;
-const add=pr.filter(d=>!pick.includes(d));pick.forEach(d=>{g[i][d]="T"});let ok=add.every(d=>fits(i,d));
+const add=pr.filter(d=>!pick.includes(d));if(pr.filter(d=>days[d].ep>=EC).length<pick.filter(d=>days[d].ep>=EC).length)continue;pick.forEach(d=>{g[i][d]="T"});let ok=add.every(d=>fits(i,d));
 if(ok){pr.forEach(d=>{g[i][d]="F"});ok=runTo(i,N-1)<=6;pr.forEach(d=>{g[i][d]="T"})}pick.forEach(d=>{g[i][d]="F"});
 if(ok){const c=(y===null?0:50)+add.length*100+add.reduce((t,d)=>t+o[d],0)+(y===null?0:o[z]);if(!best||c<best.c)best={c,pr,y,z}}}
 if(y!==null){g[i][y]="F";g[i][z]="T"}}
@@ -446,6 +523,51 @@ if(best){if(best.y!==null){g[i][best.y]="T";g[i][best.z]="F"}pick.forEach(d=>{g[
 // Primeiro junta só onde não falta gente; em "Sempre", depois junta o que sobrou mesmo que algum turno fique abaixo do mínimo.
 fwd();back();if(J===2){FORCE=true;fwd();back()}
 }
+// Ajuste fino: troca a folga de alguém por um dia de trabalho da mesma semana sempre que isso
+// diminui a falta de gente nos turnos, evita domingos demais seguidos e equilibra os dias.
+// A semana continua com o mesmo número de folgas, então as horas semanais não mudam.
+{const ovk=(i,d)=>!!ov[people[i].n+"|"+st.mes+"|"+days[d].n];
+const grpOf=d=>{const G=[];S.forEach((z,k)=>{if(!days[d].sh[k])return;const key=gk(d,k);let q=G.find(x=>x.key===key);if(!q){q={key,ks:[],need:0};G.push(q)}q.ks.push(k);q.need=Math.max(q.need,S[k].min)});return G};
+const GR=days.map((x,d)=>x.closed?[]:grpOf(d));
+const short=d=>{if(days[d].closed)return 0;let rot=0;const fx={};people.forEach((q,j)=>{if(g[j][d]!=="T")return;if(q.t<0)rot++;else{const key=gk(d,q.t);fx[key]=(fx[key]||0)+1}});let lack=0;GR[d].forEach(G=>{lack+=Math.max(0,G.need-(fx[G.key]||0))});return Math.max(0,lack-rot)};
+const wcount=d=>people.reduce((a,q,j)=>a+(g[j][d]==="T"?1:0),0);
+const sunPen=i=>{if(!domN)return 0;let run=0,pen=0;days.forEach((x,d)=>{if(x.dow!==0||x.closed)return;if(g[i][d]==="T"){run++;if(run>=domN)pen++}else run=0});return pen};
+const maxRun=i=>{let s=0,m=0;for(let d=0;d<N;d++){if(g[i][d]==="T"){s++;m=Math.max(m,s)}else s=0}return m};
+const loose=i=>{if(!J)return 0;let c=0;const W={};days.forEach((x,d)=>{(W[x.wk]=W[x.wk]||[]).push(d)});Object.values(W).forEach(ws=>{const o=ws.filter(d=>g[i][d]!=="T");if(o.length>=2&&!o.some(d=>o.includes(d+1)))c++});return c};
+const avgW=d=>{const open=days.filter(x=>!x.closed).length;return open?people.reduce((a,q,j)=>a+g[j].filter((v,dd)=>v==="T").length,0)/open:0};
+const AV=avgW();const wJ=J===2?5000:(J?60:0);
+const offIn=(i,lo)=>g[i].reduce((t,v,d)=>t+(v!=="T"&&days[d].ep>=lo?1:0),0);
+const base=people.map((q,i)=>offIn(i,-1e9)),baseE=people.map((q,i)=>offIn(i,EC));
+const cost=()=>{let c=0;people.forEach((q,i)=>{const n=offIn(i,-1e9),e=offIn(i,EC);if(n<base[i])c+=1e5*(base[i]-n);if(e<baseE[i])c+=1e5*(baseE[i]-e)});for(let d=0;d<N;d++){if(days[d].closed)continue;c+=1000*short(d);const w=wcount(d);c+=(w-AV)*(w-AV)}people.forEach((q,i)=>{c+=2e4*sunPen(i)+wJ*loose(i)});return c};
+// Mover uma folga para outra semana só se as duas semanas continuarem dentro do limite de horas.
+const dayMin=(i,d)=>people[i].c||(S[sf[i][d]]?S[sf[i][d]].c:480);
+const wkMin=(i,wk)=>days.reduce((t,x,d)=>t+(x.wk===wk&&g[i][d]==="T"?dayMin(i,d):0),0);
+const wkOK=(i,f,w)=>{const a=days[f].wk,b=days[w].wk;const lenA=days.filter(x=>x.wk===a).length;if(lenA<7)return false;
+const L=x=>limH(days.filter(y=>y.wk===x).slice(-1)[0].ep)*60;g[i][f]="T";g[i][w]="F";const ok=wkMin(i,a)<=L(a)&&(people[i].h?wkMin(i,a)<=people[i].h*60+5:true);g[i][f]="F";g[i][w]="T";return ok};
+let cur=cost();
+for(let it=0;it<40;it++){let improved=false;
+people.forEach((q,i)=>{const lim=6;for(let f=0;f<N;f++){if(g[i][f]!=="F"||ovk(i,f))continue;for(let w=0;w<N;w++){if(g[i][w]!=="T"||days[w].closed||ovk(i,w)||(days[w].wk!==days[f].wk&&!wkOK(i,f,w)))continue;if(offCnt(w)>=mxOff(w))continue;
+g[i][f]="T";g[i][w]="F";const ok=maxRun(i)<=lim;const c=ok?cost():Infinity;if(c<cur-1e-9){cur=c;improved=true;break}g[i][f]="F";g[i][w]="T"}}});
+// Troca entre duas pessoas: uma folga no dia d e a outra trabalha; cada uma compensa na mesma semana.
+const bad=()=>cur>=999;
+if(!improved&&bad())for(let d=0;d<N&&!improved;d++){if(days[d].closed)continue;const ws=days.filter(x=>x.wk===days[d].wk).map(x=>days.indexOf(x));
+for(let i=0;i<people.length&&!improved;i++){if(g[i][d]!=="T"||ovk(i,d)||offCnt(d)>=mxOff(d)+1)continue;
+for(let j=0;j<people.length&&!improved;j++){if(j===i||g[j][d]!=="F"||ovk(j,d))continue;
+for(const wi of ws){if(wi===d||g[i][wi]!=="F"||ovk(i,wi))continue;
+for(const wj of ws){if(wj===d||g[j][wj]!=="T"||ovk(j,wj)||days[wj].closed)continue;
+g[i][d]="F";g[i][wi]="T";g[j][d]="T";g[j][wj]="F";
+const ok=maxRun(i)<=6&&maxRun(j)<=6&&offCnt(wj)<=mxOff(wj)&&offCnt(d)<=mxOff(d);
+const c=ok?cost():Infinity;if(c<cur-1e-9){cur=c;improved=true;break}
+g[i][d]="T";g[i][wi]="F";g[j][d]="F";g[j][wj]="T"}if(improved)break}}}}
+// Troca de semanas inteiras entre duas pessoas com a mesma jornada (ex.: quem folga domingo nesta e na próxima semana).
+if(!improved&&bad()){const WK=[...new Set(days.map(x=>x.wk))];
+for(let i=0;i<people.length&&!improved;i++)for(let j=i+1;j<people.length&&!improved;j++){if(people[i].dd!==people[j].dd)continue;
+for(let a=0;a<WK.length&&!improved;a++)for(let z=a;z<WK.length&&!improved;z++){const ds=days.map((x,d)=>d).filter(d=>days[d].wk>=WK[a]&&days[d].wk<=WK[z]&&!days[d].closed);
+if(ds.some(d=>ovk(i,d)||ovk(j,d)))continue;if(ds.every(d=>g[i][d]===g[j][d]))continue;
+const sw=()=>ds.forEach(d=>{const t=g[i][d];g[i][d]=g[j][d];g[j][d]=t});sw();
+const ok=maxRun(i)<=6&&maxRun(j)<=6;
+const c=ok?cost():Infinity;if(c<cur-1e-9){cur=c;improved=true}else sw()}}}
+if(!improved)break}}
 }
 people.forEach((p,i)=>days.forEach((x,d)=>{const v=ov[p.n+"|"+st.mes+"|"+x.n];if(v&&!x.closed)g[i][d]=v}));
 // Turno do dia de quem está em rodízio: primeiro completa o mínimo de cada turno,
@@ -536,7 +658,7 @@ else if(d.t!==undefined){st.shifts[+d.t][+d.f]=t.value;if(d.f==="1")drawForms();
 else if(["mes","tipo","dom","jnt","int"].includes(t.id))st[t.id]=t.value;
 else if(t.id==="fer")st.fer=t.checked;
 else return;
-render();
+clearTimeout(window._rt);window._rt=setTimeout(render,t.type==="text"||t.tagName==="TEXTAREA"||t.type==="number"?250:0);
 });
 document.addEventListener("click",e=>{
 const ds=e.target.closest("[data-dels]");if(ds){const k=+ds.dataset.dels;if(st.shifts.length<2)return;st.shifts.splice(k,1);st.staff.forEach(p=>{if(p[1]===k)p[1]=-1;else if(p[1]>k)p[1]--});drawForms();render();return}
