@@ -103,7 +103,7 @@ td.F{background:var(--fo);color:var(--foink);font-weight:700;font-size:12px}
 td.V{background:var(--am);color:#1b1300;font-weight:700}
 td.X{color:var(--sub);background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 5px)}
 td.T{color:var(--sub);font-size:11px;font-weight:600}
-td.T.s0{background:var(--s0)}td.T.s1{background:var(--s1)}td.T.s2{background:var(--s2)}
+td.T.s0{background:var(--s0)}td.T.s1{background:var(--s1)}td.T.s2{background:var(--s2)}td.T.s3{background:var(--s3)}td.T.s4{background:var(--s4)}td.T.s5{background:var(--s5)}
 td.wk,th.wk{border-left:2px solid var(--line)}
 tbody td{border-right:1px solid color-mix(in srgb,var(--card) 70%,transparent)}
 td.F{border-radius:0}
@@ -153,7 +153,7 @@ h2{font:600 22px/1.2 var(--fd);letter-spacing:-.01em;margin:26px 0 10px}
 
 /* ---- Visual 2026: superfícies macias, cantos grandes, foco amarelo ---- */
 body[data-pal=c]{--bgp:light-dark(#f3f2ee,#0f1013);--card:light-dark(#ffffff,#18191d);--line:light-dark(#e4e2dc,#2a2c32);--zone:light-dark(#f4f3ef,#1f2025);--sun:light-dark(#f8f7f3,#16171b);--fld:light-dark(#f6f5f1,#202127);--sh:0 1px 2px rgba(20,20,10,.05),0 10px 30px -12px rgba(20,20,10,.12);
---s0:light-dark(#dfe8ff,#22304f);--s1:light-dark(#d8f2e6,#173a2d);--s2:light-dark(#ece2fb,#33284a)}
+--s0:light-dark(#dfe8ff,#22304f);--s1:light-dark(#d8f2e6,#173a2d);--s2:light-dark(#ece2fb,#33284a);--s3:light-dark(#ffe4d6,#4a2a1c);--s4:light-dark(#d6f3f7,#163c42);--s5:light-dark(#f8dcea,#46213a);--S3:light-dark(#e0662b,#ff9a66);--S4:light-dark(#1597a8,#4fd0e0);--S5:light-dark(#c2407f,#f07ab4)}
 body[data-pal=c]{background:var(--bgp)}
 .strip{position:relative;overflow:hidden;background:#141519;background-image:radial-gradient(900px 420px at 88% -10%,rgba(255,194,26,.28),transparent 60%),radial-gradient(600px 300px at -5% 110%,rgba(255,194,26,.10),transparent 60%),linear-gradient(#141519,#141519);padding-bottom:clamp(30px,4vw,52px)}
 .strip::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 30%,#000 75%);pointer-events:none}
@@ -296,7 +296,7 @@ footer.site a{color:#d6d8de}
 </div>
 <div class="third">
 <div class="card">
-<h3><span class="num">3</span>Turnos<button type="button" class="q" data-tip="Cada turno é um horário de trabalho. Crie até 3, por exemplo abertura, intermediário e fechamento, e diga quantas pessoas cada um precisa por dia. Use o × para excluir um turno que a loja não usa; quem estava nele passa para o Rodízio." aria-label="Ajuda">?</button></h3>
+<h3><span class="num">3</span>Turnos<button type="button" class="q" data-tip="Cada turno é um horário de trabalho. Crie até 6, por exemplo abertura, intermediário, fechamento ou um turno de pico, e diga quantas pessoas cada um precisa por dia. Use o × para excluir um turno que a loja não usa; quem estava nele passa para o Rodízio." aria-label="Ajuda">?</button></h3>
 <div class="shifts">
 <div class="row hd"><span>Nome</span><span>Horário<button type="button" class="q" data-tip="Abre a loja: começa quando a loja abre. Fecha a loja: termina quando ela fecha. Horário fixo: começa sempre na hora de entrada, como um turno intermediário." aria-label="Ajuda">?</button></span><span>Entrada<button type="button" class="q" data-tip="Hora de começar. Só vale para turnos de horário fixo; os outros calculam a entrada sozinhos pelo horário da loja." aria-label="Ajuda">?</button></span><span>Carga/dia<button type="button" class="q" data-tip="Horas de trabalho por dia, sem contar o intervalo: pela CLT (art. 71), o almoço não conta como hora trabalhada. 8:00 com 1 hora de intervalo dá 9 horas na loja, por exemplo das 10h às 19h. O limite é 8 horas de trabalho por dia." aria-label="Ajuda">?</button></span><span>Mínimo<button type="button" class="q" data-tip="Menor número de pessoas que este turno precisa todos os dias. Se faltar gente, o número fica vermelho na linha de cobertura." aria-label="Ajuda">?</button></span><span></span></div>
 <div id="shifts"></div>
@@ -406,7 +406,7 @@ st.staff.forEach((p,i)=>{$("staff").querySelector(`select[data-s="${i}"][data-f=
 $("hours").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=st.hours[d];return `<div class="row"><b>${DOWN[d]}</b><input type="time" data-h="${d}" data-f="0" value="${h[0]}" aria-label="Abre ${DOWN[d]}" ${h[2]?"disabled":""}><input type="time" data-h="${d}" data-f="1" value="${h[1]}" aria-label="Fecha ${DOWN[d]}" ${h[2]?"disabled":""}><input type="number" min="0" inputmode="numeric" data-h="${d}" data-f="3" value="${esc(h[3]??"")}" placeholder="livre" aria-label="Máximo de folgas ${DOWN[d]}" ${h[2]?"disabled":""}><label><input type="checkbox" data-h="${d}" data-f="2" ${h[2]?"checked":""}>fecha</label></div>`}).join("");
 $("shifts").innerHTML=st.shifts.map((s,k)=>`<div class="row"><input data-t="${k}" data-f="0" value="${esc(s[0])}" aria-label="Nome do turno"><select data-t="${k}" data-f="1" aria-label="Horário"><option value="a">Abre a loja</option><option value="f">Fecha a loja</option><option value="x">Horário fixo</option></select><input type="time" data-t="${k}" data-f="4" value="${esc(s[4]||"12:00")}" aria-label="Entrada" ${s[1]==="x"?"":"disabled"}><input data-t="${k}" data-f="2" value="${esc(s[2])}" inputmode="numeric" aria-label="Carga diária"><input data-t="${k}" data-f="3" value="${esc(s[3])}" type="number" min="0" inputmode="numeric" aria-label="Mínimo de pessoas">${st.shifts.length>1?`<button class="x" data-dels="${k}" type="button" aria-label="Excluir turno" title="Excluir turno">×</button>`:"<span></span>"}</div>`).join("");
 st.shifts.forEach((s,k)=>{$("shifts").querySelector(`select[data-t="${k}"]`).value=s[1]});
-$("adds").hidden=st.shifts.length>=3;
+$("adds").hidden=st.shifts.length>=6;
 }
 $("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("jnt").value=st.jnt||"0";$("int").value=st.int;$("fer").checked=st.fer;
 drawForms();
@@ -419,7 +419,7 @@ function build(){
 const IV=toM(st.int)||60;
 const brk=w=>w>360?IV:(w>240?15:0);
 const fullD=st.tipo==="6x1"?6:5;
-const people=st.staff.map(p=>{const h=+p[2]>0?Math.min(+p[2],60):0,dd=h?Math.min(6,Math.max(1,+p[3]||fullD)):fullD;return{n:p[0].trim(),t:p[1]<0?-1:Math.min(p[1],st.shifts.length-1),h,dd,c:h&&st.tipo!=="12x36"?Math.round(h*60/dd/5)*5:0}}).filter(p=>p.n);
+const people=st.staff.map(p=>{const h=+p[2]>0?Math.min(+p[2],60):0,dd=h?Math.min(6,Math.max(1,+p[3]||fullD)):fullD;return{n:p[0].trim(),t:p[1]<0?-1:Math.min(p[1],st.shifts.length-1),h,dd,c:h&&st.tipo!=="12x36"?Math.floor(h*60/dd/5)*5:0}}).filter(p=>p.n);
 const S=st.shifts.map(s=>({n:s[0]||"Turno",a:s[1],c:toM(s[2])||480,min:+s[3]||0,in:toM(s[4]||"12:00")}));
 
 const [Y,M]=(st.mes||defMes).split("-").map(Number),N=new Date(Date.UTC(Y,M,0)).getUTCDate(),hol=holidays(Y);
@@ -476,7 +476,7 @@ const MAX=MXi(i);while(B-A-1>MAX){const r=Math.ceil((B-A-1-MAX)/(MAX+1)),o=off(i
 const pick=lo=>{let b=-1;for(let d=lo;d<=hi;d++){if(!okDay(i,d))continue;if(b<0||o[d]<o[b]||(o[d]===o[b]&&Math.abs(d-ideal)<Math.abs(b-ideal)))b=d}return b};
 let b=pick(Math.max(A+1,B-r*(MAX+1)));if(b<0||o[b]>=0){const b2=pick(A+1);if(b2>=0&&(b<0||o[b2]<o[b]))b=b2}if(b<0)break;g[i][b]="F";A=b}}});
 const weeks={};days.forEach((x,d)=>{(weeks[x.wk]=weeks[x.wk]||[]).push(d)});
-Object.values(weeks).forEach(ds=>{people.forEach((p,i)=>{const need=ds.length<7?0:Ri(i);
+Object.values(weeks).forEach(ds=>{people.forEach((p,i)=>{const need=ds.length<7?Math.max(0,ds.length-(7-Ri(i))):Ri(i);
 let have=ds.filter(d=>g[i][d]!=="T").length;
 while(have<need){const o=off(i),pool=ds.filter(d=>okDay(i,d));if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}})});
 people.forEach((p,i)=>{if(p.dd>=fullD)return;const req=Math.ceil((7-p.dd)*N/7-1e-9);let have=g[i].filter(v=>v!=="T").length;while(have<req){const o=off(i),pool=days.map((x,d)=>d).filter(d=>okDay(i,d));if(!pool.length)break;pool.sort((a,b)=>o[a]-o[b]);g[i][pool[0]]="F";have++}});
@@ -538,9 +538,13 @@ const avgW=d=>{const open=days.filter(x=>!x.closed).length;return open?people.re
 const AV=avgW();const wJ=J===2?5000:(J?60:0);
 const offIn=(i,lo)=>g[i].reduce((t,v,d)=>t+(v!=="T"&&days[d].ep>=lo?1:0),0);
 const base=people.map((q,i)=>offIn(i,-1e9)),baseE=people.map((q,i)=>offIn(i,EC));
-const cost=()=>{let c=0;people.forEach((q,i)=>{const n=offIn(i,-1e9),e=offIn(i,EC);if(n<base[i])c+=1e5*(base[i]-n);if(e<baseE[i])c+=1e5*(baseE[i]-e)});for(let d=0;d<N;d++){if(days[d].closed)continue;c+=1000*short(d);const w=wcount(d);c+=(w-AV)*(w-AV)}people.forEach((q,i)=>{c+=2e4*sunPen(i)+wJ*loose(i)});return c};
+// Quem está em rodízio pode cair em qualquer turno no ajuste diário, então conta o turno mais longo do dia.
+const realMin=(i,d)=>{const q=people[i],ks=q.t<0?S.map((z,k)=>k):[sf[i][d]];let m=0;ks.forEach(k=>{const z=days[d].sh[k];if(!z)return;const w=q.c?(days[d].mk(S[k],q.c)||{w:0}).w:z.w;if(w>m)m=w});return m};
+const WKS=[...new Set(days.map(x=>x.wk))].map(w=>({w,ds:days.map((x,d)=>d).filter(d=>days[d].wk===w)}));WKS.forEach(o=>{o.L=limH(days[o.ds[o.ds.length-1]].ep)*60});
+const hrsPen=()=>{let c=0;people.forEach((q,i)=>WKS.forEach(o=>{let m=0;o.ds.forEach(d=>{if(g[i][d]==="T")m+=realMin(i,d)});if(m>o.L)c++;if(q.h&&m>q.h*60+5)c++}));return c};
+const cost=()=>{let c=1e5*hrsPen();people.forEach((q,i)=>{const n=offIn(i,-1e9),e=offIn(i,EC);if(n<base[i])c+=1e5*(base[i]-n);if(e<baseE[i])c+=1e5*(baseE[i]-e)});for(let d=0;d<N;d++){if(days[d].closed)continue;c+=1000*short(d);const w=wcount(d);c+=(w-AV)*(w-AV)}people.forEach((q,i)=>{c+=2e4*sunPen(i)+wJ*loose(i)});return c};
 // Mover uma folga para outra semana só se as duas semanas continuarem dentro do limite de horas.
-const dayMin=(i,d)=>people[i].c||(S[sf[i][d]]?S[sf[i][d]].c:480);
+const dayMin=(i,d)=>people[i].c||(people[i].t<0?Math.max(...S.map(z=>z.c)):(S[sf[i][d]]?S[sf[i][d]].c:480));
 const wkMin=(i,wk)=>days.reduce((t,x,d)=>t+(x.wk===wk&&g[i][d]==="T"?dayMin(i,d):0),0);
 const wkOK=(i,f,w)=>{const a=days[f].wk,b=days[w].wk;const lenA=days.filter(x=>x.wk===a).length;if(lenA<7)return false;
 const L=x=>limH(days.filter(y=>y.wk===x).slice(-1)[0].ep)*60;g[i][f]="T";g[i][w]="F";const ok=wkMin(i,a)<=L(a)&&(people[i].h?wkMin(i,a)<=people[i].h*60+5:true);g[i][f]="F";g[i][w]="T";return ok};
@@ -578,11 +582,24 @@ if(!groups.length)return;
 groups.forEach(G=>{G.cnt=people.reduce((a,q,j)=>a+(q.t>=0&&G.ks.includes(q.t)&&g[j][d]==="T"?1:0),0)});
 const order=k=>rotSet.indexOf(k);groups.sort((a,b)=>order(a.ks[0])-order(b.ks[0]));
 let left=rot.filter(i=>g[i][d]==="T");const pref=i=>wkMap[x.wk][i];
+const psh=(i,dd,k)=>{const z=days[dd].sh[k];if(!z)return null;return people[i].c?days[dd].mk(S[k],people[i].c):z};
+// Descanso de 11h: quem fechou ontem não abre hoje se o intervalo entre os dois turnos ficar curto.
+const restOK=(i,G)=>{if(d===0||g[i][d-1]!=="T")return true;const a=psh(i,d-1,sf[i][d-1]),b=psh(i,d,G.ks.includes(pref(i))?pref(i):G.ks[0]);if(!a||!b)return true;return b.s+1440-a.e>=660};
 const put=(i,G)=>{sf[i][d]=G.ks.includes(pref(i))?pref(i):G.ks[0];G.cnt++;left=left.filter(j=>j!==i)};
-for(;;){const lack=groups.filter(G=>G.cnt<G.need).sort((a,b)=>(b.need-b.cnt)-(a.need-a.cnt))[0];if(!lack||!left.length)break;const i=left.find(j=>lack.ks.includes(pref(j)))??left[0];put(i,lack)}
+for(;;){const lack=groups.filter(G=>G.cnt<G.need).sort((a,b)=>(b.need-b.cnt)-(a.need-a.cnt))[0];if(!lack||!left.length)break;const i=left.find(j=>lack.ks.includes(pref(j))&&restOK(j,lack))??left.find(j=>restOK(j,lack))??left[0];put(i,lack)}
 const elig=groups.some(G=>G.need>0)?groups.filter(G=>G.need>0):groups;
-[...left].forEach(i=>{const m=Math.min(...elig.map(G=>G.cnt));const c=elig.filter(G=>G.cnt===m);put(i,c.find(G=>G.ks.includes(pref(i)))||c[0])});
+[...left].forEach(i=>{const okG=elig.filter(G=>restOK(i,G)),pool=okG.length?okG:elig;const m=Math.min(...pool.map(G=>G.cnt));const c=pool.filter(G=>G.cnt===m);put(i,c.find(G=>G.ks.includes(pref(i)))||c[0])});
 });
+// Descanso de 11h entre um dia e outro: se alguém em rodízio fecha e abre no dia seguinte,
+// troca o turno com outra pessoa em rodízio que trabalha no mesmo dia, se isso não criar outro problema.
+if(tipo!=="12x36"&&rot.length>1){const P=(i,d,k)=>{const z=days[d].sh[k];if(!z)return null;return people[i].c?days[d].mk(S[k],people[i].c):z};
+const gap=(i,d)=>{if(d<=0||d>=N||g[i][d-1]!=="T"||g[i][d]!=="T")return 1e9;const a=P(i,d-1,sf[i][d-1]),b=P(i,d,sf[i][d]);return a&&b?b.s+1440-a.e:1e9};
+const okAround=(i,d)=>gap(i,d)>=660&&gap(i,d+1)>=660;
+for(let pass=0;pass<3;pass++)for(let d=1;d<N;d++)rot.forEach(i=>{if(gap(i,d)>=660)return;
+for(const dd of [d,d-1]){let done=false;for(const j of rot){if(j===i||g[j][dd]!=="T"||sf[j][dd]===sf[i][dd])continue;const a=sf[i][dd],b=sf[j][dd];sf[i][dd]=b;sf[j][dd]=a;if(okAround(i,dd)&&okAround(j,dd)&&gap(i,d)>=660){done=true;break}sf[i][dd]=a;sf[j][dd]=b}if(done)break;
+// sem troca possível: muda só o turno desta pessoa, se o turno que ela deixa continua com o mínimo
+const cnt=k=>people.reduce((t,q,j)=>t+(g[j][dd]==="T"&&days[dd].sh[k]&&days[dd].sh[sf[j][dd]]&&days[dd].sh[sf[j][dd]].s===days[dd].sh[k].s&&days[dd].sh[sf[j][dd]].e===days[dd].sh[k].e?1:0),0);
+const old=sf[i][dd];if(cnt(old)-1>=S[old].min){for(let k=0;k<S.length;k++){if(k===old||!days[dd].sh[k])continue;sf[i][dd]=k;if(okAround(i,dd)&&gap(i,d)>=660){done=true;break}sf[i][dd]=old}}if(done)break}})}
 const ps=(i,d)=>{const x=days[d],k=sf[i][d],p=people[i];if(!p.c||tipo==="12x36"||!x.sh[k])return x.sh[k];return x.mk(S[k],p.c)};
 return{people,S,days,g,N,tipo,domN,sf,rotSet,ps}
 }
@@ -591,6 +608,8 @@ function render(){
 const {people,S,days,g,N,tipo,domN,sf,rotSet,ps}=build();
 const SH=ps;
 const rotSetNames=rotSet.map(k=>S[k].n);
+// Sigla de cada turno na escala; se duas começam igual (ex.: "Turno 5" e "Turno 6"), usa a inicial e o número.
+const AB=S.map((z,k)=>{const n=(z.n||"?").trim(),a=n.slice(0,2);if(S.filter(y=>(y.n||"?").trim().slice(0,2)===a).length<2)return a;const num=n.match(/\d+$/);return n[0].toUpperCase()+(num?num[0]:String(k+1))});
 const is12=tipo==="12x36";
 const alerts=[],warn=new Set();
 const mins=people.map((p,i)=>days.reduce((a,x,d)=>a+(g[i][d]==="T"&&SH(i,d)?SH(i,d).w:0),0));
@@ -626,22 +645,22 @@ $("figs").innerHTML=[[people.length,`pessoas em ${S.length} turno${S.length>1?"s
 
 const cls=x=>(x.dow===0?"sun wk ":"")+(x.hol?"hol":"");
 let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.hol)}">${x.n}<small>${DOW[x.dow]}</small></th>`).join("")+`<th>Folgas</th><th>Horas</th></tr></thead><tbody>`;
-const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}${p.h&&!is12?`<small class="pt" title="Jornada de ${p.h}h por semana em ${p.dd} dias">${p.h}h</small>`:""}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?"F":v==="V"?"Fé":v==="X"?"":(is12?"12h":(p.t<0?esc((S[k].n||"?").slice(0,2)):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%3} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""}" data-i="${i}" data-d="${d}" title="${esc(p.n)}, dia ${x.n}, ${esc(tt)}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
+const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}${p.h&&!is12?`<small class="pt" title="Jornada de ${p.h}h por semana em ${p.dd} dias">${p.h}h</small>`:""}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?"F":v==="V"?"Fé":v==="X"?"":(is12?"12h":(p.t<0?esc(AB[k]||"?"):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%6} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""}" data-i="${i}" data-d="${d}" title="${esc(p.n)}, dia ${x.n}, ${esc(tt)}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
 const hdr=(t,sub)=>`<tr class="grp"><td class="nm">${esc(t)}</td><td colspan="${N+2}"><span>${sub}</span></td></tr>`;
 S.forEach((s,k)=>{const mem=people.map((p,i)=>[p,i]).filter(([p])=>p.t===k);if(!mem.length)return;
 const wd=days.find(x=>x.dow===1&&x.sh[k])||days.find(x=>x.sh[k]);const t=wd?`${fm(wd.sh[k].s%1440)}–${fm(wd.sh[k].e%1440)}`:"";
 h+=hdr(s.n,`${t} nos dias úteis · ${fh(s.c)} de trabalho + intervalo`)+mem.map(([p,i])=>row(p,i)).join("")});
 const rot=people.map((p,i)=>[p,i]).filter(([p])=>p.t<0);
-if(rot.length)h+=hdr("Rodízio",`cobrem o turno que precisa de gente em cada dia · as letras mostram o turno (${rotSetNames.map(n=>esc(n.slice(0,2))+" = "+esc(n)).join(", ")})`)+rot.map(([p,i])=>row(p,i)).join("");
+if(rot.length)h+=hdr("Rodízio",`cobrem o turno que precisa de gente em cada dia · as letras mostram o turno (${rotSet.map(k=>esc(AB[k])+" = "+esc(S[k].n)).join(", ")})`)+rot.map(([p,i])=>row(p,i)).join("");
 h+=`<tr class="grp"><td class="nm">Cobertura${tip("Quantas pessoas trabalham em cada turno, dia a dia. Conta quem tem turno fixo e quem está em rodízio. Em dias curtos, quando os turnos têm o mesmo horário, todos contam juntos. Vermelho quer dizer que falta gente para o mínimo.")}</td><td colspan="${N+2}"><span>pessoas trabalhando em cada turno; vermelho = abaixo do mínimo</span></td></tr>`;
-S.forEach((s,k)=>{h+=`<tr class="cov"><td class="nm"><span class="sw" style="background:var(--s${k%3});width:11px;height:11px;margin-right:7px;vertical-align:-1px"></span>${esc(s.n)} (mín. ${s.min})</td>`+cov[k].map((w,d)=>`<td class="${w!==null&&w<need[k][d]?"low":""} ${days[d].dow===0?"wk":""} ${w!==null&&same(d,k)[0]!==k?"same":""}" ${w!==null&&same(d,k)[0]!==k?'title="Mesmo horário do turno acima neste dia: as pessoas são contadas juntas"':""}>${w===null?"–":(same(d,k)[0]!==k?"=":w)}</td>`).join("")+`<td></td><td></td></tr>`});
+S.forEach((s,k)=>{h+=`<tr class="cov"><td class="nm"><span class="sw" style="background:var(--s${k%6});width:11px;height:11px;margin-right:7px;vertical-align:-1px"></span>${esc(s.n)} (mín. ${s.min})</td>`+cov[k].map((w,d)=>`<td class="${w!==null&&w<need[k][d]?"low":""} ${days[d].dow===0?"wk":""} ${w!==null&&same(d,k)[0]!==k?"same":""}" ${w!==null&&same(d,k)[0]!==k?'title="Mesmo horário do turno acima neste dia: as pessoas são contadas juntas"':""}>${w===null?"–":(same(d,k)[0]!==k?"=":w)}</td>`).join("")+`<td></td><td></td></tr>`});
 $("grid").innerHTML=h+"</tbody>";
 {const op=[0,1,2,3,4,5,6].filter(d=>!st.hours[d][2]).map(d=>{const o=toM(st.hours[d][0]);let c=toM(st.hours[d][1]);if(c<=o)c+=1440;return[o,c]});
 const lo=op.length?Math.floor(Math.min(...op.map(a=>a[0]))/60)*60:480,hi=op.length?Math.ceil(Math.max(...op.map(a=>a[1]))/60)*60:1320,span=Math.max(60,hi-lo),pc=m=>((m-lo)/span*100).toFixed(2)+"%";
 const ref={};days.forEach(x=>{if(!ref[x.dow])ref[x.dow]=x});
 $("wkmap").innerHTML=`<div class="lab"><span>${fm(lo%1440)}</span><span>Turnos ao longo do dia</span><span>${fm(hi%1440)}</span></div>`+[1,2,3,4,5,6,0].map(d=>{const h=st.hours[d],x=ref[d];if(h[2])return `<div class="wr"><span>${DOWN[d]}</span><div class="tr" style="--h:${span/60}"><span class="cl">fechada</span></div></div>`;const o=toM(h[0]);let c=toM(h[1]);if(c<=o)c+=1440;
-return `<div class="wr"><span>${DOWN[d]}</span><div class="tr" style="--h:${span/60}" title="${DOWN[d]}: loja ${esc(h[0])}–${esc(h[1])}"><span class="op" style="left:${pc(o)};width:calc(${pc(c)} - ${pc(o)})"></span>${S.map((sv,k)=>{const sh=x&&x.sh[k];if(!sh)return"";const top=4+k*7;return `<span class="sg" style="left:${pc(sh.s)};width:calc(${pc(sh.e)} - ${pc(sh.s)});top:${top}px;background:var(--S${k%3})"></span>`}).join("")}</div></div>`}).join("");}
-$("shlg").innerHTML=S.map((s,k)=>`<span class="lg"><span class="sw" style="background:var(--s${k%3})"></span>${esc(s.n)}</span>`).join("");
+return `<div class="wr"><span>${DOWN[d]}</span><div class="tr" style="--h:${span/60};height:${Math.max(26,8+S.length*7)}px" title="${DOWN[d]}: loja ${esc(h[0])}–${esc(h[1])}"><span class="op" style="left:${pc(o)};width:calc(${pc(c)} - ${pc(o)})"></span>${S.map((sv,k)=>{const sh=x&&x.sh[k];if(!sh)return"";const top=4+k*7;return `<span class="sg" style="left:${pc(sh.s)};width:calc(${pc(sh.e)} - ${pc(sh.s)});top:${top}px;background:var(--S${k%6})"></span>`}).join("")}</div></div>`}).join("");}
+$("shlg").innerHTML=S.map((s,k)=>`<span class="lg"><span class="sw" style="background:var(--s${k%6})"></span>${esc(s.n)}</span>`).join("");
 $("alerts").innerHTML=alerts.length?alerts.map(a=>`<li class="r">${esc(a)}</li>`).join(""):`<li class="ok">Nenhum problema: ninguém passa de 6 dias seguidos nem do limite de horas da semana, as folgas e os domingos estão em dia e todos os turnos têm o mínimo de pessoas.</li>`;
 
 const ref={};days.forEach(x=>{if(!ref[x.dow])ref[x.dow]=x});
@@ -669,7 +688,7 @@ const {people,days,g}=window._last,i=+td.dataset.i,d=+td.dataset.d,cur=g[i][d];
 ov[people[i].n+"|"+st.mes+"|"+days[d].n]=cur==="T"?"F":cur==="F"?"V":"T";render();
 });
 $("addp").addEventListener("click",()=>{st.staff.push(["",0]);drawForms();const ins=$("staff").querySelectorAll('input[data-f="0"]');ins[ins.length-1].focus();render()});
-$("adds").addEventListener("click",()=>{if(st.shifts.length<3){st.shifts.push(["Intermediário","x","6:00","1","12:00"]);drawForms();render()}});
+$("adds").addEventListener("click",()=>{if(st.shifts.length<6){const n=st.shifts.length;st.shifts.push([n===2&&!st.shifts.some(z=>z[1]==="x")?"Intermediário":"Turno "+(n+1),"x","6:00","1","12:00"]);drawForms();render();const el=$("shifts").querySelectorAll('input[data-f="0"]');el[el.length-1].focus();el[el.length-1].select()}});
 $("reset").addEventListener("click",()=>{Object.keys(ov).forEach(k=>{if(k.split("|")[1]===st.mes)delete ov[k]});render()});
 $("copy").addEventListener("click",async()=>{
 const {people,days,g,sf}=window._last;
