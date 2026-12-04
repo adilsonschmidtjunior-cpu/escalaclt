@@ -55,11 +55,22 @@ input,select{font:16px var(--ft);color:var(--ink);background:var(--card);border:
 input:hover,select:hover{border-color:color-mix(in srgb,var(--co) 45%,var(--line))}
 input[type=checkbox]{width:auto;margin:0}
 .row{display:grid;gap:6px;align-items:center;margin-bottom:6px}
-.staff .row{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 36px}
-.hours .row{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) auto;font-size:14px}
+.staff .row{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 64px 36px}
+.staff .jb{font:inherit;font-size:13px;padding:7px 4px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--sub);cursor:pointer;white-space:nowrap}
+.staff .jb.on{color:var(--ink);border-color:var(--co);font-weight:600}
+.staff .more{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-2px 0 10px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;font-size:14px}
+.staff .more label{display:flex;gap:6px;align-items:center}
+.staff .more input{width:64px;text-align:center}
+.staff .more select{width:auto}
+.staff .more small{flex-basis:100%;color:var(--sub);font-size:13px}
+.nm small.pt{display:inline-block;margin-left:6px;font-size:11px;color:var(--sub);font-weight:600}
+.hours .row{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 66px auto;font-size:14px}
+.hours .hd{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+.hours input[type=number]{padding-inline:6px;text-align:center}
 .hours .row b{font-weight:600}
 .hours .row label{display:flex;gap:4px;align-items:center;margin:0;font-weight:500;font-size:13px}
-.shifts .row{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.6fr);font-size:13px}
+.shifts .row{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.6fr) 28px;font-size:13px}
+.shifts .x{width:28px;height:32px;padding:0}
 .shifts input:disabled{opacity:.35}
 .shifts select{padding-inline:6px}
 .shifts .hd{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
@@ -83,7 +94,9 @@ tr.grp td{background:var(--zone);height:30px;text-align:left;font-weight:600;pad
 tr.grp td.nm{background:var(--zone)}
 tr.grp span{font-weight:500;color:var(--sub)}
 .sun{background:var(--sun)}
-.hol small{color:var(--red)!important}
+.hol small{color:var(--red)!important;font-weight:700}
+.hol{box-shadow:inset 0 -2px 0 var(--red)}
+td.same{color:var(--sub);font-weight:500}
 td.c{cursor:pointer;user-select:none}
 td.c:hover{outline:2px solid var(--co);outline-offset:-2px}
 td.F{background:var(--fo);color:var(--foink);font-weight:700;font-size:12px}
@@ -162,6 +175,19 @@ footer.site .sp2{margin-left:auto}
 .tl b{display:block;font:700 19px/1.2 var(--fd)}
 .tl span{color:var(--sub);font-size:16px}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:#1b1c20;color:#fff;text-decoration:none;font-weight:700;margin:8px 0}
+.fb{margin:34px 0 8px;background:#ffc21a;color:#1b1c20;border-radius:16px;padding:26px max(4vw,18px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px 34px;align-items:start}
+.fb h2{margin:0 0 8px;font:800 clamp(24px,3.2vw,32px)/1.1 var(--fd);letter-spacing:-.02em;color:#1b1c20}
+.fb p{margin:0;font-size:16px;line-height:1.5}
+.fb form{display:grid;gap:10px}
+.fb textarea,.fb input[type=email]{width:100%;font:inherit;font-size:16px;border:2px solid #1b1c20;border-radius:10px;padding:10px 12px;background:#fff;color:#1b1c20}
+.fb textarea{min-height:110px;resize:vertical}
+.fb label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.fb label.ck input{width:auto;margin-top:3px}
+.fb button{justify-self:start;min-height:46px;padding:0 24px;border:0;border-radius:10px;background:#1b1c20;color:#fff;font:700 16px var(--ft);cursor:pointer}
+.fb button:disabled{opacity:.6;cursor:wait}
+.fb .msg{font-weight:600;font-size:15px}
+.fb .hp{position:absolute;left:-9999px}
+@media (max-width:720px){.fb{grid-template-columns:1fr}}
 .faq details{border-bottom:1px solid var(--line);padding:12px 0}
 .faq summary{font-weight:600;cursor:pointer;font-size:17px}
 .faq p{margin:8px 0 0}
@@ -169,7 +195,7 @@ footer.site .sp2{margin-left:auto}
 
 </head>
 <body data-pal="c">
-<header class="band strip"><div class="wrap"><nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/sobre">Sobre</a></nav><h1>Política de privacidade</h1><p>Como o EscalaCLT trata os seus dados.</p></div></header>
+<header class="band strip"><div class="wrap"><nav class="top" aria-label="Menu"><a class="brand" href="/"><i></i>EscalaCLT</a><a href="/">Gerador de escala</a><a href="/nova-lei-jornada-42-horas">Nova lei 2026</a><a href="/sobre">Sobre</a><a href="/#sugestoes">Enviar sugestão</a></nav><h1>Política de privacidade</h1><p>Como o EscalaCLT trata os seus dados.</p></div></header>
 <main class="band"><div class="wrap doc">
 <h2>Os dados da sua escala</h2>
 <p>O gerador funciona inteiramente no seu navegador. Os nomes, turnos e horários que você digita ficam guardados apenas no próprio aparelho (no armazenamento local do navegador), para que a escala continue lá quando você voltar. Eles não são enviados para nenhum servidor nosso e você pode apagá-los limpando os dados do site no navegador.</p>
@@ -177,7 +203,9 @@ footer.site .sp2{margin-left:auto}
 <p>Podemos usar ferramentas de estatística, como o Google Analytics, para entender de forma agregada quais páginas são mais visitadas. Essas ferramentas usam cookies e recebem informações como páginas vistas, tipo de aparelho e localização aproximada, mas nunca o conteúdo da sua escala.</p>
 <p>O site pode exibir anúncios do Google AdSense. Fornecedores terceiros, incluindo o Google, usam cookies para exibir anúncios com base em visitas anteriores a este site ou a outros sites. O uso de cookies de publicidade permite ao Google e aos seus parceiros exibir anúncios com base nessas visitas. Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com">Configurações de anúncios do Google</a> ou em <a href="https://www.aboutads.info/choices">aboutads.info/choices</a>. Mais detalhes em <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.</p>
 <h2>Outros serviços</h2>
-<p>O site é hospedado pela Vercel e carrega fontes do Google Fonts. Como qualquer hospedagem, esses serviços processam dados técnicos, como o endereço IP, para entregar as páginas.</p>
+<p>O site é hospedado pela Cloudflare e carrega fontes do Google Fonts. Como qualquer hospedagem, esses serviços processam dados técnicos, como o endereço IP, para entregar as páginas.</p>
+<h2>Sugestões enviadas pelo formulário</h2>
+<p>Quando você usa o quadro de sugestões, a mensagem, o e-mail (se você informar) e, se a opção estiver marcada, a configuração da escala sem os nomes são enviados por e-mail através do serviço FormSubmit. Usamos esses dados só para responder e melhorar a ferramenta.</p>
 <h2>Seus direitos (LGPD)</h2>
 <p>Você pode pedir informações, correção ou exclusão de dados pessoais a qualquer momento. Como não guardamos dados da sua escala, a maioria dos pedidos se aplica aos serviços acima. Para qualquer dúvida, escreva para <a href="mailto:hello@escalaclt.com.br">hello@escalaclt.com.br</a>.</p>
 <p class="hint">Última atualização: dezembro de 2026.</p>
