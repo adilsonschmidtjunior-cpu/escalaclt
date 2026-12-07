@@ -742,14 +742,16 @@ days.forEach((x,d)=>{if(x.closed)return;const v=st.hours[x.dow][3];if(v===undefi
 const cov=S.map((s,k)=>days.map((x,d)=>(x.closed||!x.sh[k])?null:people.reduce((a,p,i)=>a+(same(d,k).includes(sf[i][d])&&g[i][d]==="T"?1:0),0)));
 const need=S.map((s,k)=>days.map((x,d)=>(x.closed||!x.sh[k])?0:Math.max(...same(d,k).map(j=>S[j].min))));
 const jl=a=>`dia${a.length>1?"s":""} ${a.map(x=>x.n).join(", ")}`;
-S.forEach((s,k)=>{const low=days.filter((x,d)=>cov[k][d]!==null&&same(d,k).length===1&&cov[k][d]<need[k][d]);if(low.length)alerts.push(`${s.n} abaixo do mínimo de ${s.min}: ${jl(low)}.`)});
+const lowAll=new Set();S.forEach((s,k)=>{const low=days.filter((x,d)=>cov[k][d]!==null&&same(d,k).length===1&&cov[k][d]<need[k][d]);low.forEach(x=>lowAll.add(x));if(low.length)alerts.push(`${s.n} abaixo do mínimo de ${s.min}: ${jl(low)}.`)});
+// Se só faltam pessoas aos domingos e a folga de domingo é quinzenal, explica a causa e a saída.
+const hintSun=(lowAll.size&&[...lowAll].every(x=>x.dow===0)&&st.dom==="2"&&!is12)?("Só faltam pessoas aos domingos: com folga de domingo quinzenal, a equipe não cobre todos eles. A lei do comércio pede 1 domingo de folga a cada 3 semanas (Lei 10.101/2000, art. 6º); em Regras do mês, troque Folga no domingo para \"1 a cada 3 semanas\" ou aumente a equipe."):"";
 {const lowM=days.filter((x,d)=>{if(x.closed)return false;const k=S.findIndex((s,k)=>x.sh[k]&&same(d,k).length>1);return k>=0&&cov[k][d]<need[k][d]});if(lowM.length)alerts.push(`Dias em que os turnos têm o mesmo horário e ficam com menos gente que o mínimo: ${jl(lowM)}.`)}
 {const open=days.filter(x=>!x.closed);let dem=0;days.forEach((x,d)=>{if(x.closed)return;const seen=new Set();S.forEach((s,k)=>{if(!x.sh[k])return;const grp=same(d,k).join();if(seen.has(grp))return;seen.add(grp);dem+=need[k][d]})});
 const fullDays=tipo==="6x1"?6:5;const rf=is12?0:(tipo==="6x1"?Math.ceil(open.length/7):Math.ceil(2*open.length/7-1e-9));const cap=people.reduce((a,p,i)=>a+Math.max(0,open.filter((x)=>g[i][days.indexOf(x)]!=="V").length-(p.dd<fullDays?Math.max(rf,Math.ceil((7-p.dd)*open.length/7)):rf)),0);
 if(dem>cap+0.5){const per=(cap/open.length).toFixed(1).replace(".",","),want=(dem/open.length).toFixed(1).replace(".",",");alerts.unshift(`A conta não fecha: com ${people.length} pessoas e as folgas obrigatórias, dá para ter em média ${per} pessoas trabalhando por dia, mas os mínimos dos turnos pedem ${want}. Diminua algum mínimo ou acrescente gente.`)}}
 
 // Feriados com a loja aberta: quem trabalha, e se ganhou a folga compensatória na semana.
-const infos=[];{const fos=days.filter(x=>x.fo);if(fos.length&&!is12){const wkOf={};days.forEach((x,d)=>{(wkOf[x.wk]=wkOf[x.wk]||[]).push(d)});
+const infos=hintSun?[hintSun]:[];{const fos=days.filter(x=>x.fo);if(fos.length&&!is12){const wkOf={};days.forEach((x,d)=>{(wkOf[x.wk]=wkOf[x.wk]||[]).push(d)});
 fos.forEach(x=>{const d=days.indexOf(x),ws=people.filter((q,i)=>g[i][d]==="T").map(q=>q.n);
 infos.push(`Dia ${x.n} (${x.hol}), loja aberta: ${ws.length?ws.length+" pessoa"+(ws.length>1?"s":"")+" trabalha"+(ws.length>1?"m":"")+(st.comp!=="0"?", cada uma com uma folga a mais (na mesma semana, quando dá)":", com pagamento em dobro"):"ninguém trabalha"}.`)})}}
 const folgas=people.map((p,i)=>g[i].filter((v,d)=>(v==="F"&&!days[d].fo)||(v==="X"&&!days[d].esp)).length);
