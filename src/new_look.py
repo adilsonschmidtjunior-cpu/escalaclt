@@ -161,7 +161,7 @@ const TN={"5x2":"5x2","6x1":"6x1","12x36":"12x36"},DN={"3":"folga em 1 domingo a
 const rs=`${TN[st.tipo]||st.tipo} · ${DN[st.dom]||""} · intervalo ${st.int||"1:00"}`+(st.acc==="1"?" · folgas na média do mês (acordo coletivo)":"");
 S.rules=(iv>120||st.tipo==="6x1")?["warn",(iv>120?"Intervalo acima de 2h só com acordo escrito · ":"")+(st.tipo==="6x1"?"A 6x1 não vale mais desde 16/12/2026 · ":"")+rs]:[isDef?"def":"ok",(isDef?"Padrão: ":"")+rs];
 for(const k in S){if(S[k][0]==="warn"&&ACCS[k]!=="warn")ACC.open[k]=1;ACCS[k]=S[k][0]}
-ACC.S=S;accPaint()}
+ACC.S=S;accPaint();if(typeof swapPaint==="function")swapPaint()}
 function accPaint(){const S=ACC.S;if(!S)return;const TAG={ok:"ok",warn:"confira",def:"padrão"},IC={ok:"✓",warn:"!",def:"•"};
 document.querySelectorAll(".ctrl.acc .card").forEach(card=>{const k=card.dataset.acc,s=S[k];if(!s)return;card.classList.remove("st-ok","st-warn","st-def");card.classList.add("st-"+s[0]);card.classList.toggle("open",!!ACC.open[k]);const b=card.querySelector(".acch");b.setAttribute("aria-expanded",ACC.open[k]?"true":"false");b.querySelector(".ai").textContent=IC[s[0]];b.querySelector(".at span").textContent=s[1];b.querySelector(".tag").textContent=TAG[s[0]]});
 const w=Object.keys(S).filter(k=>S[k][0]==="warn"),bar=$("accbar");
@@ -173,3 +173,47 @@ function f(){if(!ed){ed=1;ev('gerador_editou')}}if(c){c.addEventListener('input'
 var cp=document.getElementById('copy');if(cp)cp.addEventListener('click',function(){ev('escala_copiada')});
 window.addEventListener('beforeprint',function(){ev('escala_impressa')});
 document.querySelectorAll('.acc-top a').forEach(function(a){a.addEventListener('click',function(){ev('modelo_escolhido',{modelo:a.textContent})})});})();</script>"""
+
+SWAP_CSS = r'''
+#grid td.c{cursor:pointer}
+#grid td.sel{outline:3px solid #FF6B4A!important;outline-offset:-3px;position:relative;z-index:1}
+#grid td.cand{box-shadow:inset 0 0 0 2px rgba(30,63,216,.55)}
+#swapbar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;margin:10px 0;background:#121212;color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;line-height:1.4;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+#swapbar[hidden]{display:none!important}
+#swapbar span{flex:1 1 260px}
+#swapbar button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#FFD23F;color:#121212;font:700 14px var(--ft);cursor:pointer}
+#swapbar button[data-sw="x"],#swapbar button[data-sw="auto"]{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+@media print{#swapbar{display:none!important}}
+'''
+
+SWAP_JS = r'''
+let SEL=null,DRAG=null,LASTSW=null;
+const swKey=(i,d)=>{const L=window._last;return L.people[i].n+"|"+st.mes+"|"+L.days[d].n};
+const swEnc=(i,d)=>{const L=window._last,v=L.g[i][d];return v==="T"?"T:"+L.sf[i][d]:v};
+function swapMsg(t){const b=$("swapbar");if(!b)return;b.hidden=!t;b.innerHTML=t||""}
+function swapPaint(){document.querySelectorAll("#grid td.sel,#grid td.cand").forEach(x=>x.classList.remove("sel","cand"));if(!SEL)return;
+document.querySelectorAll(`#grid td.c[data-i="${SEL.i}"],#grid td.c[data-d="${SEL.d}"]`).forEach(x=>x.classList.add("cand"));
+const c=document.querySelector(`#grid td[data-i="${SEL.i}"][data-d="${SEL.d}"]`);if(c){c.classList.remove("cand");c.classList.add("sel")}}
+function swapMenu(){const L=window._last;if(!L||!SEL)return;const p=L.people[SEL.i],x=L.days[SEL.d];
+const sh=L.S.map((s,k)=>x.sh[k]?`<button type="button" data-sw="T:${k}">${esc(s.n)}</button>`:"").join("");
+swapMsg(`<span><b>${esc(p.n)}, dia ${x.n}.</b> Toque em outro dia desta pessoa ou em outra pessoa no dia ${x.n} para trocar, ou escolha:</span>${sh}<button type="button" data-sw="F">Folga</button><button type="button" data-sw="V">Férias</button><button type="button" data-sw="auto">Automático</button><button type="button" data-sw="x">Cancelar</button>`)}
+function swapDo(a,b){const L=window._last;if(!L)return;
+if(a.i===b.i&&a.d===b.d){SEL=null;swapPaint();swapMsg("");return}
+if(a.i!==b.i&&a.d!==b.d){SEL=b;swapPaint();swapMenu();return}
+const ea=swEnc(a.i,a.d),eb=swEnc(b.i,b.d);
+if(ea===eb){SEL=null;swapPaint();swapMsg(`<span>Os dois já estão iguais nesse dia.</span><button type="button" data-sw="x">OK</button>`);return}
+const ka=swKey(a.i,a.d),kb=swKey(b.i,b.d);LASTSW={ka,kb,pa:ov[ka],pb:ov[kb]};
+ov[ka]=eb;ov[kb]=ea;
+const P=L.people,D=L.days,txt=a.d===b.d?`${esc(P[a.i].n)} e ${esc(P[b.i].n)} trocaram o dia ${D[a.d].n}.`:`${esc(P[a.i].n)}: dias ${D[a.d].n} e ${D[b.d].n} trocados.`;
+SEL=null;render();
+swapMsg(`<span>${txt} As regras foram conferidas de novo: veja os alertas.</span><button type="button" data-sw="undo">Desfazer</button><button type="button" data-sw="x">OK</button>`)}
+function swapClick(i,d){if(!window._last)return;if(!SEL){SEL={i,d};swapPaint();swapMenu();return}swapDo(SEL,{i,d})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#swapbar [data-sw]");if(!b)return;const v=b.dataset.sw;
+if(v==="x"){SEL=null;swapPaint();swapMsg("");return}
+if(v==="undo"){if(LASTSW){const r=(k,p)=>{if(p===undefined)delete ov[k];else ov[k]=p};r(LASTSW.ka,LASTSW.pa);r(LASTSW.kb,LASTSW.pb);LASTSW=null;render()}swapMsg("");return}
+if(!SEL)return;const k=swKey(SEL.i,SEL.d);if(v==="auto")delete ov[k];else ov[k]=v;SEL=null;render();swapMsg("")});
+document.addEventListener("dragstart",e=>{const td=e.target.closest&&e.target.closest("#grid td.c");if(!td)return;DRAG={i:+td.dataset.i,d:+td.dataset.d};SEL=DRAG;swapPaint();try{e.dataTransfer.setData("text/plain","");e.dataTransfer.effectAllowed="move"}catch(x){}});
+document.addEventListener("dragover",e=>{if(!DRAG)return;const td=e.target.closest&&e.target.closest("#grid td.c");if(!td)return;if(+td.dataset.i===DRAG.i||+td.dataset.d===DRAG.d)e.preventDefault()});
+document.addEventListener("drop",e=>{if(!DRAG)return;const td=e.target.closest&&e.target.closest("#grid td.c");if(!td)return;e.preventDefault();const a=DRAG;DRAG=null;swapDo(a,{i:+td.dataset.i,d:+td.dataset.d})});
+document.addEventListener("dragend",()=>{if(DRAG){DRAG=null;SEL=null;swapPaint()}});
+'''

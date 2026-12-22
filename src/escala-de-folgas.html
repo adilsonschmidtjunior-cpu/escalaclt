@@ -300,10 +300,11 @@ td.ft{box-shadow:inset 0 -3px 0 var(--red)}
 </section>
 
 <h2 class="sec"><span class="num">5</span>Escala pronta</h2>
-<p class="hint" style="margin:0 0 4px">Passe o mouse num dia para ver o horário. Clique para trocar entre trabalho, folga e férias. <span id="prevnote"></span></p>
+<p class="hint" style="margin:0 0 4px">Para trocar, arraste um dia para outra pessoa (no mesmo dia) ou para outro dia da mesma pessoa. No celular, toque num dia e depois no outro. Tocando num dia você também escolhe turno, folga ou férias. <span id="prevnote"></span></p>
 <div class="figs" id="figs"></div>
 
 <div class="scroll" id="gridwrap"><table id="grid"></table></div>
+<div id="swapbar" hidden></div>
 <button id="toGrid" type="button">Ver escala ↓</button>
 
 <div class="bar">
@@ -312,7 +313,7 @@ td.ft{box-shadow:inset 0 -3px 0 var(--red)}
 <span class="lg"><span class="sw" style="background:var(--am)"></span>Férias / afastamento</span>
 <span class="lg"><span class="sw" style="background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 5px)"></span>Fechado</span>
 <span class="lg"><span class="sw" style="box-shadow:inset 0 -3px 0 var(--red)"></span>Trabalha no feriado · Fr = descansa no feriado</span>
-<span class="lg"><span class="sw" style="box-shadow:inset 0 -3px 0 var(--ink)"></span>Ajustado à mão<button type="button" class="q" data-tip="Clique em qualquer dia de uma pessoa para trocar: trabalho, depois folga, depois férias, e volta para trabalho. Os dias que você mudou ficam sublinhados." aria-label="Ajuda">?</button></span>
+<span class="lg"><span class="sw" style="box-shadow:inset 0 -3px 0 var(--ink)"></span>Ajustado à mão<button type="button" class="q" data-tip="Arraste ou toque para trocar dias entre pessoas, ou escolha o turno, a folga ou as férias de um dia. Os dias que você mudou ficam sublinhados, e as regras são conferidas de novo na hora." aria-label="Ajuda">?</button></span>
 <div class="sp">
 <button class="ghost" id="reset" type="button" title="Volta para a escala sugerida, apagando as mudanças feitas à mão neste mês">Desfazer ajustes</button>
 <button id="copy" type="button" title="Copia a escala para colar no Excel ou no Google Sheets">Copiar para planilha</button>
@@ -561,7 +562,7 @@ const ok=maxRun(i)<=6&&maxRun(j)<=6;
 const c=ok?cost():Infinity;if(c<cur-1e-9){cur=c;improved=true}else sw()}}}
 if(!improved)break}}
 }
-people.forEach((p,i)=>days.forEach((x,d)=>{const v=ov[p.n+"|"+MS+"|"+x.n];if(v&&!x.closed)g[i][d]=v}));
+people.forEach((p,i)=>days.forEach((x,d)=>{const v=ov[p.n+"|"+MS+"|"+x.n];if(v&&!x.closed)g[i][d]=v[0]}));
 // Turno do dia de quem está em rodízio: primeiro completa o mínimo de cada turno,
 // depois divide o resto por igual entre os turnos que têm mínimo (ex.: 2 abrem e 2 fecham).
 if(tipo!=="12x36"&&rot.length)days.forEach((x,d)=>{if(x.closed)return;
@@ -588,6 +589,7 @@ for(const dd of [d,d-1]){let done=false;for(const j of rot){if(j===i||g[j][dd]!=
 // sem troca possível: muda só o turno desta pessoa, se o turno que ela deixa continua com o mínimo
 const cnt=k=>people.reduce((t,q,j)=>t+(g[j][dd]==="T"&&days[dd].sh[k]&&days[dd].sh[sf[j][dd]]&&days[dd].sh[sf[j][dd]].s===days[dd].sh[k].s&&days[dd].sh[sf[j][dd]].e===days[dd].sh[k].e?1:0),0);
 const old=sf[i][dd];if(cnt(old)-1>=S[old].min){for(let k=0;k<S.length;k++){if(k===old||!days[dd].sh[k])continue;sf[i][dd]=k;if(okAround(i,dd)&&gap(i,d)>=660){done=true;break}sf[i][dd]=old}}if(done)break}})}
+people.forEach((p,i)=>days.forEach((x,d)=>{const v=ov[p.n+"|"+MS+"|"+x.n];if(v&&v.length>2&&v[0]==="T"&&g[i][d]==="T"&&!x.closed){const k=+v.slice(2);if(x.sh[k])sf[i][d]=k}}));
 const ps=(i,d)=>{const x=days[d],k=sf[i][d],p=people[i];if(!p.c||tipo==="12x36"||!x.sh[k])return x.sh[k];return x.mk(S[k],p.c)};
 return{people,S,days,g,N,tipo,domN,sf,rotSet,ps,pre,preSun,needW}
 }
@@ -665,7 +667,7 @@ $("figs").innerHTML=[[people.length,`pessoas em ${S.length} turno${S.length>1?"s
 
 const cls=x=>(x.dow===0?"sun wk ":"")+(x.hol?"hol ":"")+(x.esp?"esp":"")+(x.fo?"fo":"");
 let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.esp?x.hol+": loja fechada (clique para mudar)":x.fo?x.hol+": loja aberta (clique para mudar)":x.hol)}"${x.esp||x.fo?` data-dt="${x.full}"`:""}>${x.n}<small>${DOW[x.dow]}</small></th>`).join("")+`<th>Folgas</th><th>Horas</th></tr></thead><tbody>`;
-const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}${p.h&&!is12?`<small class="pt" title="Jornada de ${p.h}h por semana em ${p.dd} dias">${p.h}h</small>`:""}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?(x.fo?"Fr":"F"):v==="V"?"Fé":v==="X"?"":(is12?"12h":(p.t<0?esc(AB[k]||"?"):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%6} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""} ${x.fo&&v==="T"?"ft":""}" data-i="${i}" data-d="${d}" title="${esc(p.n)}, dia ${x.n}, ${esc(x.esp?x.hol+", loja fechada":tt)}${x.fo&&v==="T"?" · trabalha no feriado":(x.fo&&v==="F"?" · descansa no feriado":"")}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
+const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}${p.h&&!is12?`<small class="pt" title="Jornada de ${p.h}h por semana em ${p.dd} dias">${p.h}h</small>`:""}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?(x.fo?"Fr":"F"):v==="V"?"Fé":v==="X"?"":(is12?"12h":((p.t<0||k!==p.t)?esc(AB[k]||"?"):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%6} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""} ${x.fo&&v==="T"?"ft":""}" data-i="${i}" data-d="${d}"${v!=="X"?' draggable="true"':""} title="${esc(p.n)}, dia ${x.n}, ${esc(x.esp?x.hol+", loja fechada":tt)}${x.fo&&v==="T"?" · trabalha no feriado":(x.fo&&v==="F"?" · descansa no feriado":"")}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
 const hdr=(t,sub)=>`<tr class="grp"><td class="nm">${esc(t)}</td><td colspan="${N+2}"><span>${sub}</span></td></tr>`;
 S.forEach((s,k)=>{const mem=people.map((p,i)=>[p,i]).filter(([p])=>p.t===k);if(!mem.length)return;
 const wd=days.find(x=>x.dow===1&&x.sh[k])||days.find(x=>x.sh[k]);const t=wd?`${fm(wd.sh[k].s%1440)}–${fm(wd.sh[k].e%1440)}`:"";
@@ -687,7 +689,7 @@ const ref={};days.forEach(x=>{if(!ref[x.dow])ref[x.dow]=x});
 $("htab").innerHTML=`<thead><tr><th>Dia</th><th>Loja</th>${S.map(s=>`<th>${esc(s.n)}</th>`).join("")}</tr></thead><tbody>`+[1,2,3,4,5,6,0].map(d=>{const hr=st.hours[d],x=ref[d];return `<tr><td>${DOWN[d]}</td><td>${hr[2]?"Fechada":`${esc(hr[0])}–${esc(hr[1])}`}</td>${S.map((s,k)=>{const sh=x&&x.sh[k];return `<td>${sh?`${fm(sh.s%1440)}–${fm(sh.e%1440)} <span class="ok">(${fh(sh.w)} + ${fh((sh.e-sh.s)-sh.w)} int.)</span>`:"–"}</td>`}).join("")}</tr>`}).join("")+`</tbody>`;
 {const MN=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];const el=$("prevnote");if(el)el.textContent=CTX?`A virada do mês já conta como cada pessoa terminou ${MN[(pm+10)%12]} (a escala de ${MN[(pm+10)%12]} gerada aqui, com os seus ajustes): ninguém passa de 6 dias seguidos nem de domingos seguidos na virada.`:""}
 if(tipo!=="12x36"){try{TL[MS0]={sig,ctx:tailOf({people,days,g,N,pre})};const ks=Object.keys(TL).sort();while(ks.length>6)delete TL[ks.shift()];localStorage.setItem(KEY+"-fim",JSON.stringify(TL))}catch(e){}}
-window._last={people,days,g,sf,pre,preSun};
+window._last={people,days,g,sf,pre,preSun,S};
 drawCal(days);
 save();
 }
@@ -709,8 +711,7 @@ const jb=e.target.closest("[data-jor]");if(jb){const i=+jb.dataset.jor;openJ.has
 const del=e.target.closest("[data-del]");if(del){openJ.clear();st.staff.splice(+del.dataset.del,1);drawForms();render();return}
 const dt=e.target.closest("[data-dt]");if(dt){const full=dt.dataset.dt,[y,m,dd]=full.split("-").map(Number);const nat=holidays(y)[String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0")];const cur=dayState(full,nat),nx={n:"x",x:"a",a:"n"}[cur],def=nat?(st.fer?"x":"a"):"n";st.esp=st.esp||{};if(nx===def)delete st.esp[full];else st.esp[full]=nx;render();return}
 const td=e.target.closest("#grid td.c");if(!td)return;
-const {people,days,g}=window._last,i=+td.dataset.i,d=+td.dataset.d,cur=g[i][d];
-ov[people[i].n+"|"+st.mes+"|"+days[d].n]=cur==="T"?"F":cur==="F"?"V":"T";render();
+swapClick(+td.dataset.i,+td.dataset.d);
 });
 $("addp").addEventListener("click",()=>{st.staff.push(["",0]);drawForms();const ins=$("staff").querySelectorAll('input[data-f="0"]');ins[ins.length-1].focus();render()});
 $("adds").addEventListener("click",()=>{if(st.shifts.length<6){const n=st.shifts.length;st.shifts.push([n===2&&!st.shifts.some(z=>z[1]==="x")?"Intermediário":"Turno "+(n+1),"x","6:00","1","12:00"]);drawForms();render();const el=$("shifts").querySelectorAll('input[data-f="0"]');el[el.length-1].focus();el[el.length-1].select()}});

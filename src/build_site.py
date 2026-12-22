@@ -82,8 +82,8 @@ footer.site a{color:#d6d8de}
 
 favicon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121212'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1.5' fill='%23FFD23F'/%3E%3Crect x='17' y='6' width='9' height='9' rx='1.5' fill='%23ffffff'/%3E%3Crect x='6' y='17' width='9' height='9' rx='1.5' fill='%23ffffff'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1.5' fill='%23FF6B4A'/%3E%3C/svg%3E"
 
-extra_css += NEW_CSS
-script = script.replace('function render(', ACC_JS + '\nfunction render(', 1).replace('drawCal(days);\nsave();\n}', 'accUpd(alerts);\ndrawCal(days);\nsave();\n}', 1)
+extra_css += NEW_CSS + SWAP_CSS
+script = script.replace('function render(', ACC_JS + SWAP_JS + '\nfunction render(', 1).replace('drawCal(days);\nsave();\n}', 'accUpd(alerts);\ndrawCal(days);\nsave();\n}', 1)
 assert 'accUpd(alerts)' in script and 'function accInit' in script
 
 def nav():
