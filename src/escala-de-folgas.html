@@ -362,6 +362,7 @@ const MODELOS={
 "12x36":{tipo:"12x36",dom:"0",jnt:"0",staff:NM.slice(0,4).map(n=>[n,-1]),hours:H("07:00","19:00"),shifts:[["Plantão","a","11:00","2",""]]},
 "domingo":{tipo:"5x2",dom:"3",jnt:"0",staff:NM.slice(0,8).map((n,i)=>[n,i<2?0:(i<4?1:-1)]),hours:H("10:00","22:00","14:00","20:00"),shifts:[["Abertura","a","8:00","2",""],["Fechamento","f","8:00","2",""]]},
 "meio-periodo":{tipo:"5x2",dom:"3",jnt:"0",staff:[...NM.slice(0,6).map(n=>[n,-1]),["Kátia",2,"20",""],["Léo",2,"20",""]],hours:H("09:00","21:00","10:00","16:00"),shifts:[["Abertura","a","8:00","2",""],["Fechamento","f","8:00","2",""],["Pico (meio período)","x","4:00","1","11:00"]]},
+"rua":{tipo:"5x2",dom:"3",jnt:"0",staff:NM.slice(0,4).map(n=>[n,-1]),hours:[["","",1,""],["08:00","18:00",0,""],["08:00","18:00",0,""],["08:00","18:00",0,""],["08:00","18:00",0,""],["08:00","18:00",0,""],["08:00","13:00",0,""]],shifts:[["Loja","a","8:00","2",""]]},
 "loja-pequena":{tipo:"5x2",dom:"3",jnt:"1",staff:NM.slice(0,4).map(n=>[n,-1]),hours:H("09:00","19:00","10:00","14:00"),shifts:[["Abertura","a","8:00","1",""],["Fechamento","f","8:00","1",""]]}};
 let modeloAtivo=null;
 try{const m=new URLSearchParams(location.search).get("modelo");if(m&&MODELOS[m]){const cur=localStorage.getItem(KEY);if(cur&&!sessionStorage.getItem(KEY+"-modelo"))localStorage.setItem(KEY+"-antes",cur);sessionStorage.setItem(KEY+"-modelo",m);st={...st,...JSON.parse(JSON.stringify(MODELOS[m])),mes:defMes,int:"1:00",fer:false,esp:{},comp:"1"};ov={};modeloAtivo=m;history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}

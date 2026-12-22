@@ -134,7 +134,7 @@ MODS_HTML = ('<section class="mods"><h2>Modelos de escala</h2><p>Como funciona c
 ACC_TOP = ('<div class="acc-top"><b>Começar de um modelo:</b>'
            '<a href="/?modelo=domingo#gerador">Loja de shopping</a>'
            '<a href="/?modelo=loja-pequena#gerador">Loja pequena</a>'
-           '<a href="/?modelo=5x2#gerador">Comércio 9h–21h</a>'
+           '<a href="/?modelo=rua#gerador">Loja de rua (sábado até 13h)</a><a href="/?modelo=5x2#gerador">Comércio 9h–21h</a>'
            '<a href="/?modelo=meio-periodo#gerador">Com meio período</a>'
            '<a href="/?modelo=12x36#gerador">Plantão 12x36</a></div>'
            '<div id="accbar" role="status"></div>\n')
