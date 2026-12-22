@@ -156,9 +156,9 @@ const hs=grp.map(g=>`${DOWN[g.s]}${g.e!==g.s?"–"+DOWN[g.e]:""} ${g.t}`).join("
 S.hours=miss.length?["warn",`Falta a hora de abrir ou fechar: ${miss.join(", ")}`]:["ok",hs+(fe?` · ${fe} dia${fe>1?"s":""} especia${fe>1?"is":"l"} no mês`:"")];
 const low=alerts.some(a=>/abaixo do mínimo|não fecha/i.test(a));
 S.shifts=[low?"warn":"ok",(low?"Falta gente para cobrir os turnos · ":"")+st.shifts.map(s=>`${s[0]||"Turno"} ${s[2]||""}`).join(" · ")];
-const iv=toM(st.int)||60,isDef=st.tipo==="5x2"&&st.dom==="3"&&st.jnt==="0"&&iv===60;
+const iv=toM(st.int)||60,isDef=st.tipo==="5x2"&&st.dom==="3"&&st.jnt==="0"&&iv===60&&(st.acc||"0")==="0";
 const TN={"5x2":"5x2","6x1":"6x1","12x36":"12x36"},DN={"3":"folga em 1 domingo a cada 3 semanas","2":"domingo quinzenal","0":"sem regra de domingo"};
-const rs=`${TN[st.tipo]||st.tipo} · ${DN[st.dom]||""} · intervalo ${st.int||"1:00"}`;
+const rs=`${TN[st.tipo]||st.tipo} · ${DN[st.dom]||""} · intervalo ${st.int||"1:00"}`+(st.acc==="1"?" · folgas na média do mês (acordo coletivo)":"");
 S.rules=(iv>120||st.tipo==="6x1")?["warn",(iv>120?"Intervalo acima de 2h só com acordo escrito · ":"")+(st.tipo==="6x1"?"A 6x1 não vale mais desde 16/12/2026 · ":"")+rs]:[isDef?"def":"ok",(isDef?"Padrão: ":"")+rs];
 for(const k in S){if(S[k][0]==="warn"&&ACCS[k]!=="warn")ACC.open[k]=1;ACCS[k]=S[k][0]}
 ACC.S=S;accPaint()}

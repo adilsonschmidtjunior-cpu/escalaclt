@@ -140,7 +140,7 @@ faq = [
     ('Na escala 5x2 a folga precisa ser no sábado e domingo?', 'Não. As 2 folgas podem cair em qualquer dia da semana. No comércio, a regra é ter pelo menos um domingo de folga a cada 3 semanas.'),
     ('Quantas horas por dia na escala 5x2?', 'Até 8 horas de trabalho por dia, mais o intervalo. Cinco dias de 8 horas dão 40 horas, dentro do limite de 42 horas. Até 15/12/2027, sem acordo coletivo, a decisão do STF permite até 8h24 por dia em 5 dias.'),
     ('As duas folgas precisam ser seguidas?', 'Não. A lei exige 2 folgas por semana, mas não diz que precisam ser juntas. O gerador tem a opção Folgas juntas para quem quiser.'),
-    ('Posso trabalhar 6 dias numa semana na 5x2?', 'Com a nova lei, as 2 folgas valem em média no mês, mas a semana não pode passar do limite de horas (42h) e ninguém pode trabalhar mais de 6 dias seguidos.'),
+    ('Posso trabalhar 6 dias numa semana na 5x2?', 'Só com convenção ou acordo coletivo que preveja regime compensatório: aí as folgas podem variar, com média de 2 por semana no mês e pelo menos 1 em toda semana. Sem acordo coletivo, são 2 folgas em toda semana, e ninguém pode trabalhar mais de 6 dias seguidos.'),
 ]
 guide('escala-5x2', 'Escala 5x2: como montar, com exemplo de semana',
       'Escala 5x2: como funciona e como montar (exemplo com 6 pessoas) | EscalaCLT',

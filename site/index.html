@@ -448,6 +448,7 @@ nav.top .brand .logo i.c{background:#FF6B4A}
 <div><label for="tipo">Tipo de escala<button type="button" class="q" data-tip="5x2: trabalha 5 dias e folga 2 por semana, o padrão exigido pela lei a partir de 16/12/2026. 6x1: trabalha 6 e folga 1, permitido só até 15/12/2026. 12x36: trabalha 12 horas e descansa 36, ou seja, dia sim, dia não." aria-label="Ajuda">?</button></label><select id="tipo"><option value="5x2">5x2</option><option value="6x1">6x1 (regra antiga)</option><option value="12x36">12x36</option></select></div>
 <div><label for="dom">Folga no domingo<button type="button" class="q" data-tip="No comércio, a lei exige que cada pessoa folgue pelo menos um domingo a cada 3 semanas. Algumas convenções pedem a cada 2. Escolha Sem regra se o seu setor não tiver essa exigência." aria-label="Ajuda">?</button></label><select id="dom"><option value="3">1 a cada 3 semanas</option><option value="2">Quinzenal</option><option value="0">Sem regra</option></select></div>
 <div><label for="jnt">Folgas juntas<button type="button" class="q" data-tip="Junta as folgas da semana em dias seguidos (ex.: domingo e segunda). Quando possível: junta só se não deixar nenhum turno abaixo do mínimo. Sempre: junta mesmo que falte gente; a escala avisa onde ficou abaixo do mínimo e mostra quantos desses dias seriam cobertos com Quando possível. As folgas ficam dentro da mesma semana (domingo a sábado), para ninguém passar do limite de horas semanais. Com o domingo de folga em rodízio e o limite de 6 dias seguidos, as duplas tendem a cair entre domingo e quarta: confira a cobertura desses dias." aria-label="Ajuda">?</button></label><select id="jnt"><option value="0">Não precisa</option><option value="1">Quando possível</option><option value="2">Sempre</option></select></div>
+<div><label for="acc">Acordo coletivo de folgas<button type="button" class="q" data-tip="Sem convenção ou acordo coletivo, são 2 folgas em toda semana. Se a convenção ou o acordo coletivo da sua categoria prevê regime compensatório, as folgas podem variar de semana para semana, com média de 2 por semana no mês e pelo menos 1 em toda semana (EC 141/2026). Acordo individual não serve." aria-label="Ajuda">?</button></label><select id="acc"><option value="0">Não: 2 folgas toda semana</option><option value="1">Sim: média de 2 no mês</option></select></div>
 <div><label for="int">Intervalo (h:mm)<button type="button" class="q" data-tip="Pausa para refeição em turnos de mais de 6 horas: mínimo 1:00 e máximo 2:00. Em turnos de 4 a 6 horas, a pausa de 15 minutos já é calculada sozinha." aria-label="Ajuda">?</button></label><input id="int" inputmode="numeric"></div>
 </div>
 </div>
@@ -475,7 +476,7 @@ nav.top .brand .logo i.c{background:#FF6B4A}
 </div>
 
 <div class="two">
-<div><h2>Alertas<button type="button" class="q" data-tip="Problemas que a escala tem agora: mais de 6 dias seguidos, menos de 2 folgas por semana em média, horas acima do limite da semana (44h, 42h ou 40h conforme a data), menos de 11 horas de descanso entre um dia e outro, domingos seguidos sem folga ou turno sem o mínimo de pessoas." aria-label="Ajuda">?</button></h2><ul class="alerts" id="alerts"></ul></div>
+<div><h2>Alertas<button type="button" class="q" data-tip="Problemas que a escala tem agora: mais de 6 dias seguidos, menos de 2 folgas numa semana (com acordo coletivo, menos de 2 em média no mês), horas acima do limite da semana (44h, 42h ou 40h conforme a data), menos de 11 horas de descanso entre um dia e outro, domingos seguidos sem folga ou turno sem o mínimo de pessoas." aria-label="Ajuda">?</button></h2><ul class="alerts" id="alerts"></ul></div>
 <div><h2>Horário de cada turno por dia<button type="button" class="q" data-tip="Mostra a entrada, a saída e as horas trabalhadas de cada turno, dia a dia. A saída já inclui o intervalo." aria-label="Ajuda">?</button></h2><div class="scroll"><table class="htab" id="htab"></table></div>
 <p class="hint">Turnos de abertura começam quando a loja abre; os de fechamento terminam quando fecha. Em dias mais curtos, o turno vira o dia inteiro e a carga diminui.</p></div>
 </div>
@@ -505,7 +506,7 @@ nav.top .brand .logo i.c{background:#FF6B4A}
 <details><summary>O intervalo de almoço conta como hora trabalhada?</summary><p>Não. Pela CLT (art. 71, §2º), o intervalo não entra na jornada. Quem trabalha 8 horas com 1 hora de almoço fica 9 horas na loja: entra às 10h e sai às 19h. Na escala 6x1 de 44 horas, eram 7h20 de trabalho mais 1 hora de intervalo, ou 8h20 dentro da loja. Para jornadas de 4 a 6 horas, o intervalo é de 15 minutos; até 4 horas, não há intervalo obrigatório.</p></details>
 <details><summary>Como fazer a escala de quem trabalha meio período?</summary><p>Clique em Jornada ao lado do nome e informe as horas por semana e, se quiser, quantos dias a pessoa trabalha. O gerador calcula a carga de cada dia, aplica o intervalo certo, dá as folgas a mais e avisa se alguma semana passar do contrato. O regime de tempo parcial vai até 30 horas por semana (CLT art. 58-A).</p></details>
 <details><summary>Dá para deixar as duas folgas da semana juntas?</summary><p>Sim. Em Regras do mês, escolha Folgas juntas: Quando possível junta as folgas sem deixar nenhum turno abaixo do mínimo; Sempre junta todas e avisa onde faltou gente. As duas folgas ficam na mesma semana, para ninguém passar do limite de horas semanais, e por causa do domingo de folga em rodízio elas tendem a cair entre domingo e quarta.</p></details>
-<details><summary>A escala 6x1 ainda é permitida?</summary><p>Até 15/12/2026, sim. A partir de 16/12/2026, a Emenda Constitucional 141 exige 2 folgas remuneradas por semana, em média no mês, então a 6x1 deixa de ser permitida para quem trabalha com carteira assinada. O gerador avisa quando a escala escolhida não cumpre a regra da data.</p></details>
+<details><summary>A escala 6x1 ainda é permitida?</summary><p>Até 15/12/2026, sim. A partir de 16/12/2026, a Emenda Constitucional 141 exige 2 folgas remuneradas em toda semana, então a 6x1 deixa de ser permitida para quem trabalha com carteira assinada. O gerador avisa quando a escala escolhida não cumpre a regra da data.</p></details>
 <details><summary>Qual é o limite de horas por semana?</summary><p>44 horas até 15/12/2026, 42 horas a partir de 16/12/2026 e 40 horas a partir de dezembro de 2027. O limite de 8 horas por dia continua, mas até 15/12/2027 uma decisão do STF permite dividir as 42 horas em 5 dias de até 8h24 quando não houver acordo coletivo. A ferramenta confere cada semana pela regra que vale naquela data.</p></details>
 <details><summary>Como funciona o rodízio de domingos?</summary><p>No comércio, cada pessoa precisa folgar pelo menos um domingo a cada 3 semanas (Lei 10.101/2000). O gerador distribui os domingos em rodízio para que nunca fiquem muitas pessoas de folga no mesmo domingo, e o rodízio continua de um mês para o outro.</p></details>
 <details><summary>Preciso criar conta ou pagar?</summary><p>Não. O gerador é grátis e funciona direto no navegador. Os nomes e horários que você digita ficam só no seu aparelho e não são enviados para nenhum servidor.</p></details>
@@ -568,7 +569,7 @@ $("shifts").innerHTML=st.shifts.map((s,k)=>`<div class="row"><input data-t="${k}
 st.shifts.forEach((s,k)=>{$("shifts").querySelector(`select[data-t="${k}"]`).value=s[1]});
 $("adds").hidden=st.shifts.length>=6;
 }
-$("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("jnt").value=st.jnt||"0";$("int").value=st.int;$("fer").checked=st.fer;$("comp").value=st.comp||"1";
+$("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("jnt").value=st.jnt||"0";$("acc").value=st.acc||"0";$("int").value=st.int;$("fer").checked=st.fer;$("comp").value=st.comp||"1";
 drawForms();
 
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return Date.UTC(y,mo-1,da)}
@@ -809,9 +810,9 @@ const hs=grp.map(g=>`${DOWN[g.s]}${g.e!==g.s?"–"+DOWN[g.e]:""} ${g.t}`).join("
 S.hours=miss.length?["warn",`Falta a hora de abrir ou fechar: ${miss.join(", ")}`]:["ok",hs+(fe?` · ${fe} dia${fe>1?"s":""} especia${fe>1?"is":"l"} no mês`:"")];
 const low=alerts.some(a=>/abaixo do mínimo|não fecha/i.test(a));
 S.shifts=[low?"warn":"ok",(low?"Falta gente para cobrir os turnos · ":"")+st.shifts.map(s=>`${s[0]||"Turno"} ${s[2]||""}`).join(" · ")];
-const iv=toM(st.int)||60,isDef=st.tipo==="5x2"&&st.dom==="3"&&st.jnt==="0"&&iv===60;
+const iv=toM(st.int)||60,isDef=st.tipo==="5x2"&&st.dom==="3"&&st.jnt==="0"&&iv===60&&(st.acc||"0")==="0";
 const TN={"5x2":"5x2","6x1":"6x1","12x36":"12x36"},DN={"3":"folga em 1 domingo a cada 3 semanas","2":"domingo quinzenal","0":"sem regra de domingo"};
-const rs=`${TN[st.tipo]||st.tipo} · ${DN[st.dom]||""} · intervalo ${st.int||"1:00"}`;
+const rs=`${TN[st.tipo]||st.tipo} · ${DN[st.dom]||""} · intervalo ${st.int||"1:00"}`+(st.acc==="1"?" · folgas na média do mês (acordo coletivo)":"");
 S.rules=(iv>120||st.tipo==="6x1")?["warn",(iv>120?"Intervalo acima de 2h só com acordo escrito · ":"")+(st.tipo==="6x1"?"A 6x1 não vale mais desde 16/12/2026 · ":"")+rs]:[isDef?"def":"ok",(isDef?"Padrão: ":"")+rs];
 for(const k in S){if(S[k][0]==="warn"&&ACCS[k]!=="warn")ACC.open[k]=1;ACCS[k]=S[k][0]}
 ACC.S=S;accPaint()}
@@ -848,6 +849,7 @@ if(!is12){const wk={};days.forEach((x,d)=>{if(g[i][d]==="T"&&SH(i,d))wk[x.wk]=(w
 if(over.length){const w=over.reduce((x,y)=>y.m>x.m?y:x);alerts.push((over.length===1?`${p.n}: ${fh(w.m)} na semana de ${w.a} a ${w.b}. O limite nessa semana é ${w.L}h.`:`${p.n}: passa do limite de horas em ${over.length} semanas (até ${fh(w.m)}, limite de ${w.L}h).`)+(tipo==="6x1"?" Na 6x1, a carga diária precisa ser menor (até 7:20 para 44h).":""))}}
 if(!is12&&p.h){const wk={},len={};days.forEach((x,d)=>{len[x.wk]=(len[x.wk]||0)+1;if(g[i][d]==="T"&&SH(i,d))wk[x.wk]=(wk[x.wk]||0)+SH(i,d).w});const ov2=Object.entries(wk).filter(([w,m])=>m>p.h*60+5);if(ov2.length)alerts.push(`${p.n}: passa das ${p.h}h do contrato em ${ov2.length} semana${ov2.length>1?"s":""} (até ${fh(Math.max(...ov2.map(a=>a[1])))}). Confira as trocas feitas à mão.`);if(p.c>480)alerts.push(`${p.n}: ${p.h}h em ${p.dd} dias dá ${fh(p.c)} por dia, acima do limite de 8h. Aumente os dias.`)}
 if(!is12){const nd=days.filter(x=>x.ep>=EC).length,hcE=days.filter(x=>x.ep>=EC&&x.esp).length,req=Math.ceil(2*(nd-hcE)/7-1e-9)+(st.comp!=="0"?days.filter((x,d)=>x.ep>=EC&&x.fo&&g[i][d]==="T").length:0),have=days.filter((x,d)=>x.ep>=EC&&g[i][d]!=="T"&&!x.esp&&!x.fo).length;if(nd>=7&&have<req)alerts.push(`${p.n}: ${have} folgas no mês, abaixo das ${req} exigidas (média de 2 por semana a partir de 16/12/2026).`)}
+if(!is12){const wf={},wl={};days.forEach((x,d)=>{if(x.ep<EC)return;wl[x.wk]=(wl[x.wk]||0)+1;if(g[i][d]!=="T"&&!x.esp&&!x.fo)wf[x.wk]=(wf[x.wk]||0)+1});const need=st.acc==="1"?1:2;const bad=Object.keys(wl).filter(w=>wl[w]===7&&(wf[w]||0)<need);if(bad.length){const ds=days.filter(x=>x.wk==bad[0]);alerts.push(st.acc==="1"?`${p.n}: semana de ${ds[0].n} a ${ds[6].n} sem nenhuma folga. Mesmo com acordo coletivo, toda semana precisa de pelo menos 1.`:`${p.n}: ${bad.length===1?`só ${wf[bad[0]]||0} folga na semana de ${ds[0].n} a ${ds[6].n}`:`menos de 2 folgas em ${bad.length} semanas`}. Desde 16/12/2026 são 2 folgas em toda semana; variar de semana para semana só com acordo coletivo (marque em Regras do mês).`)}}
 });
 const same=(d,k)=>{const x=days[d];return S.map((z,j)=>j).filter(j=>x.sh[j]&&x.sh[k]&&x.sh[j].s===x.sh[k].s&&x.sh[j].e===x.sh[k].e)};
 if(tipo==="6x1"&&days.some(x=>x.ep>=EC))alerts.unshift("A escala 6x1 não é mais permitida a partir de 16/12/2026: a Emenda Constitucional 141 exige 2 folgas por semana. Troque para 5x2.");
@@ -915,7 +917,7 @@ const t=e.target,d=t.dataset;
 if(d.s!==undefined){st.staff[+d.s][+d.f]=d.f==="1"?+t.value:t.value;if(d.f==="2"){const b=$("staff").querySelector(`[data-jor="${d.s}"]`);if(b){const v=+t.value>0;b.classList.toggle("on",v);b.textContent=v?(+t.value)+"h":"Jornada"}}}
 else if(d.h!==undefined){const h=st.hours[+d.h];if(d.f==="2"){h[2]=t.checked?1:0;drawForms()}else h[+d.f]=t.value}
 else if(d.t!==undefined){st.shifts[+d.t][+d.f]=t.value;if(d.f==="1")drawForms();if(d.f==="0"){const v=t.value;drawForms();const el=$("shifts").querySelector(`input[data-t="${d.t}"][data-f="0"]`);el.focus();el.setSelectionRange(v.length,v.length)}}
-else if(["mes","tipo","dom","jnt","int"].includes(t.id))st[t.id]=t.value;
+else if(["mes","tipo","dom","jnt","int","acc"].includes(t.id))st[t.id]=t.value;
 else if(t.id==="fer")st.fer=t.checked;
 else if(t.id==="comp")st.comp=t.value;
 else return;
@@ -951,7 +953,7 @@ addEventListener("scroll",()=>{if(tipEl&&!box.hidden)showTip(tipEl)},{passive:tr
 const tg=$("toGrid");tg.addEventListener("click",()=>$("figs").scrollIntoView({behavior:"smooth",block:"start"}));
 try{const io=new IntersectionObserver(es=>{const r=$("gridwrap").getBoundingClientRect();tg.hidden=r.top<innerHeight*0.9});io.observe($("gridwrap"));addEventListener("scroll",()=>{tg.hidden=$("gridwrap").getBoundingClientRect().top<innerHeight*0.9},{passive:true})}catch(e){}
 document.body.dataset.pal="c";
-if(modeloAtivo){$("modelo-aviso").hidden=false;let ant=null;try{ant=localStorage.getItem(KEY+"-antes")}catch(e){}if(ant){const b=$("voltar-minha");b.hidden=false;b.addEventListener("click",()=>{try{const s=JSON.parse(ant);st={...st,...s.st};ov=s.ov||{};localStorage.removeItem(KEY+"-antes");sessionStorage.removeItem(KEY+"-modelo")}catch(e){}$("modelo-aviso").hidden=true;$("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("jnt").value=st.jnt||"0";$("int").value=st.int;$("fer").checked=st.fer;$("comp").value=st.comp||"1";drawForms();render()})}}
+if(modeloAtivo){$("modelo-aviso").hidden=false;let ant=null;try{ant=localStorage.getItem(KEY+"-antes")}catch(e){}if(ant){const b=$("voltar-minha");b.hidden=false;b.addEventListener("click",()=>{try{const s=JSON.parse(ant);st={...st,...s.st};ov=s.ov||{};localStorage.removeItem(KEY+"-antes");sessionStorage.removeItem(KEY+"-modelo")}catch(e){}$("modelo-aviso").hidden=true;$("mes").value=st.mes;$("tipo").value=st.tipo;$("dom").value=st.dom;$("jnt").value=st.jnt||"0";$("acc").value=st.acc||"0";$("int").value=st.int;$("fer").checked=st.fer;$("comp").value=st.comp||"1";drawForms();render()})}}
 render();
 }
 </script><script>
