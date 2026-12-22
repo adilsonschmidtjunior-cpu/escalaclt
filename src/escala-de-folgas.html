@@ -355,6 +355,7 @@ hours:[["14:00","20:00",0],["10:00","22:00",0],["10:00","22:00",0],["10:00","22:
 shifts:[["Abertura","a","8:00","2",""],["Fechamento","f","8:00","2",""],["Intermediário","x","8:00","0","12:00"]]};
 let ov={};const openJ=new Set();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){st={...st,...s.st};ov=s.ov||{}}}catch(e){}
+try{const seen=new Set();st.shifts.forEach(z=>{let nm=(z[0]||"").trim();if(nm&&seen.has(nm)){const all=new Set(st.shifts.map(y=>(y[0]||"").trim()));if(/^Turno \d+$/.test(nm)){let j=st.shifts.indexOf(z)+1;while(all.has("Turno "+j)||seen.has("Turno "+j))j++;nm="Turno "+j}else{let j=2;while(all.has(nm+" "+j)||seen.has(nm+" "+j))j++;nm=nm+" "+j}z[0]=nm}if(nm)seen.add(nm)})}catch(e){}
 // Modelos prontos usados pelos guias (?modelo=...). A escala que a pessoa já tinha fica guardada para voltar.
 const NM=["Ana","Bruno","Carla","Diego","Elisa","Fábio","Gabi","Hugo","Íris","João","Kátia","Léo"];
 const H=(a,b,da,db)=>[[da||a,db||b,0,""],[a,b,0,""],[a,b,0,""],[a,b,0,""],[a,b,0,""],[a,b,0,""],[a,b,0,""]];
@@ -413,7 +414,7 @@ const MXi=i=>Math.min(MAX,people[i].dd),Ri=i=>Math.max(R,7-people[i].dd);
 // Dias sem trabalho que a semana precisa: as folgas normais, mais os fechamentos de data (que não gastam folga),
 // mais o feriado de loja aberta: quem não trabalha nele descansa o feriado (não é a folga da semana);
 // quem trabalha ganha outro dia, se a folga compensatória estiver ligada.
-const needW=(i,ds)=>{const hc=ds.filter(d=>days[d].esp).length,fo=ds.filter(d=>days[d].fo),b=ds.length<7?Math.max(0,ds.length-hc-fo.length-(7-Ri(i))):Ri(i);return Math.min(ds.length,b+hc+(CMP?fo.length:fo.filter(d=>g[i][d]!=="T").length))};
+const needW=(i,ds)=>{const hc=ds.filter(d=>days[d].esp).length,fo=ds.filter(d=>days[d].fo),b=ds.length<7?Math.max(0,ds.length-hc-fo.length-(7-Ri(i))):Ri(i);const foW=fo.filter(d=>g[i][d]!=="T"||ds.filter(e=>e>d&&!days[e].closed).length>=2);return Math.min(ds.length,b+hc+(CMP?foW.length:fo.filter(d=>g[i][d]!=="T").length))};
 const ref1=days.find(x=>x.dow>=1&&x.dow<=5&&x.sh.some(Boolean))||days.find(x=>x.sh.some(Boolean));
 const rotSet=S.map((s,k)=>k).sort((a,b)=>((ref1&&ref1.sh[a]?ref1.sh[a].s:0)-(ref1&&ref1.sh[b]?ref1.sh[b].s:0)));
 const grp=people.map(p=>people.map((q,j)=>q.t===p.t?j:-1).filter(j=>j>=0));
@@ -640,6 +641,7 @@ if(tipo==="6x1"&&days.some(x=>x.ep>=EC))alerts.unshift("A escala 6x1 não é mai
 {const trans=days.length&&days.every(x=>x.ep>=EC&&x.ep<EC40)&&tipo==="5x2";const lim=trans?504:480;S.forEach(s=>{if(!is12&&s.c>lim)alerts.push(trans?`${s.n}: carga de ${fh(s.c)} por dia. Na transição para as 42 horas, o máximo sem acordo coletivo é 8h24 por dia (5 dias).`:`${s.n}: carga de ${fh(s.c)} por dia, acima do limite de 8h. Só vale com acordo ou convenção coletiva.`)})}
 days.forEach((x,d)=>{if(x.closed)return;const v=st.hours[x.dow][3];if(v===undefined||String(v).trim()==="")return;const n=people.reduce((a,q,j)=>a+(g[j][d]==="F"||g[j][d]==="V"?1:0),0);if(n>+v)alerts.push(`Dia ${x.n}: ${n} pessoas de folga ou férias, acima do máximo de ${+v} para ${DOWN[x.dow].toLowerCase()}.`)});
 const cov=S.map((s,k)=>days.map((x,d)=>(x.closed||!x.sh[k])?null:people.reduce((a,p,i)=>a+(same(d,k).includes(sf[i][d])&&g[i][d]==="T"?1:0),0)));
+const unusedSh=S.map((s,k)=>k).filter(k=>!people.some(p=>p.t===k)&&cov[k].every((w,d)=>w===null||w===0||same(d,k)[0]!==k));window._unusedSh=unusedSh.map(k=>S[k].n);
 const need=S.map((s,k)=>days.map((x,d)=>(x.closed||!x.sh[k])?0:Math.max(...same(d,k).map(j=>S[j].min))));
 const jl=a=>`dia${a.length>1?"s":""} ${a.map(x=>x.n).join(", ")}`;
 const lowAll=new Set();S.forEach((s,k)=>{const low=days.filter((x,d)=>cov[k][d]!==null&&same(d,k).length===1&&cov[k][d]<need[k][d]);low.forEach(x=>lowAll.add(x));if(low.length)alerts.push(`${s.n} abaixo do mínimo de ${s.min}: ${jl(low)}.`)});
@@ -655,7 +657,7 @@ const fullDays=tipo==="6x1"?6:5;const rf=is12?0:(tipo==="6x1"?Math.ceil(open.len
 if(dem>cap+0.5){const per=(cap/open.length).toFixed(1).replace(".",","),want=(dem/open.length).toFixed(1).replace(".",",");alerts.unshift(`A conta não fecha: com ${people.length} pessoas e as folgas obrigatórias, dá para ter em média ${per} pessoas trabalhando por dia, mas os mínimos dos turnos pedem ${want}. Diminua algum mínimo ou acrescente gente.`)}}
 
 // Feriados com a loja aberta: quem trabalha, e se ganhou a folga compensatória na semana.
-const infos=[hintJnt,hintSun].filter(Boolean);if(!is12&&(toM(st.int)||60)>120)infos.push(`Intervalo de ${fh(toM(st.int))}: acima de 2h só vale com acordo escrito ou convenção coletiva (CLT, art. 71). Sem isso, o máximo é 2h.`);{const fos=days.filter(x=>x.fo);if(fos.length&&!is12){const wkOf={};days.forEach((x,d)=>{(wkOf[x.wk]=wkOf[x.wk]||[]).push(d)});
+const infos=[hintJnt,hintSun].filter(Boolean);unusedSh.forEach(k=>infos.push(`Ninguém trabalha no turno "${esc(S[k].n)}" neste mês: ninguém é fixo nele e o mínimo está em 0. Se não usa esse turno, apague-o em Turnos; se usa, ponha um mínimo.`));if(!is12&&(toM(st.int)||60)>120)infos.push(`Intervalo de ${fh(toM(st.int))}: acima de 2h só vale com acordo escrito ou convenção coletiva (CLT, art. 71). Sem isso, o máximo é 2h.`);{const fos=days.filter(x=>x.fo);if(fos.length&&!is12){const wkOf={};days.forEach((x,d)=>{(wkOf[x.wk]=wkOf[x.wk]||[]).push(d)});
 fos.forEach(x=>{const d=days.indexOf(x),ws=people.filter((q,i)=>g[i][d]==="T").map(q=>q.n);
 infos.push(`Dia ${x.n} (${x.hol}), loja aberta: ${ws.length?ws.length+" pessoa"+(ws.length>1?"s":"")+" trabalha"+(ws.length>1?"m":"")+(st.comp!=="0"?", e cada uma ganha uma folga compensatória em outro dia (na mesma semana, quando dá), além das 2 folgas normais":", com pagamento em dobro"):"ninguém trabalha"}.`)})}}
 const folgas=people.map((p,i)=>g[i].filter((v,d)=>(v==="F"&&!days[d].fo)||(v==="X"&&!days[d].esp)).length);
@@ -666,15 +668,15 @@ $("figs").innerHTML=[[people.length,`pessoas em ${S.length} turno${S.length>1?"s
 .map(([v,l,b])=>`<div class="fig1${b?" bad":""}"><b>${v}</b><span>${l}</span></div>`).join("");
 
 const cls=x=>(x.dow===0?"sun wk ":"")+(x.hol?"hol ":"")+(x.esp?"esp":"")+(x.fo?"fo":"");
-let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.esp?x.hol+": loja fechada (clique para mudar)":x.fo?x.hol+": loja aberta (clique para mudar)":x.hol)}"${x.esp||x.fo?` data-dt="${x.full}"`:""}>${x.n}<small>${DOW[x.dow]}</small></th>`).join("")+`<th>Folgas</th><th>Horas</th></tr></thead><tbody>`;
+let h=`<thead><tr><th class="nm">${esc((st.mes||defMes).split("-").reverse().join("/"))}</th>`+days.map(x=>`<th class="${cls(x)}" title="${esc(x.esp?x.hol+": loja fechada (clique para mudar)":x.fo?x.hol+": loja aberta (clique para mudar)":x.hol)}"${x.esp||x.fo?` data-dt="${x.full}"`:""}>${x.n}<small>${DOW[x.dow]}</small></th>`).join("")+`<th title="Folgas do mês. O descanso no feriado (Fr) não entra nessa conta.">Folgas</th><th title="Horas trabalhadas no mês, já sem o intervalo.">Horas</th></tr></thead><tbody>`;
 const row=(p,i)=>`<tr><td class="nm">${esc(p.n)}${p.h&&!is12?`<small class="pt" title="Jornada de ${p.h}h por semana em ${p.dd} dias">${p.h}h</small>`:""}</td>`+days.map((x,d)=>{const v=g[i][d],key=p.n+"|"+st.mes+"|"+x.n,sh=SH(i,d),k=sf[i][d];const lab=v==="F"?(x.fo?"Fr":"F"):v==="V"?"Fé":v==="X"?"":(is12?"12h":((p.t<0||k!==p.t)?esc(AB[k]||"?"):""));const tt=sh?`${S[k].n} ${fm(sh.s%1440)}–${fm(sh.e%1440)}`:"fechado";return `<td class="${v} s${k%6} ${x.dow===0?"wk":""} ${v!=="X"?"c":""} ${ov[key]?"edit":""} ${warn.has(i+"-"+d)?"warn":""} ${x.fo&&v==="T"?"ft":""}" data-i="${i}" data-d="${d}"${v!=="X"?' draggable="true"':""} title="${esc(p.n)}, dia ${x.n}, ${esc(x.esp?x.hol+", loja fechada":tt)}${x.fo&&v==="T"?" · trabalha no feriado":(x.fo&&v==="F"?" · descansa no feriado":"")}">${lab}</td>`}).join("")+`<td class="tot">${folgas[i]}</td><td class="tot">${fh(mins[i])}</td></tr>`;
 const hdr=(t,sub)=>`<tr class="grp"><td class="nm">${esc(t)}</td><td colspan="${N+2}"><span>${sub}</span></td></tr>`;
 S.forEach((s,k)=>{const mem=people.map((p,i)=>[p,i]).filter(([p])=>p.t===k);if(!mem.length)return;
 const wd=days.find(x=>x.dow===1&&x.sh[k])||days.find(x=>x.sh[k]);const t=wd?`${fm(wd.sh[k].s%1440)}–${fm(wd.sh[k].e%1440)}`:"";
 h+=hdr(s.n,`${t} nos dias úteis · ${fh(s.c)} de trabalho + intervalo`)+mem.map(([p,i])=>row(p,i)).join("")});
 const rot=people.map((p,i)=>[p,i]).filter(([p])=>p.t<0);
-if(rot.length)h+=hdr("Rodízio",`Estas pessoas trocam de turno ao longo do mês, cobrindo o turno que mais precisa de gente em cada dia. A letra no quadradinho mostra o turno: ${[...new Set(rotSet.map(k=>esc(AB[k])+" = "+esc(S[k].n)))].join(", ")}.`)+rot.map(([p,i])=>row(p,i)).join("");
-h+=`<tr class="grp"><td class="nm">Cobertura${tip("Quantas pessoas trabalham em cada turno, dia a dia. Conta quem tem turno fixo e quem está em rodízio. Em dias curtos, quando os turnos têm o mesmo horário, todos contam juntos. Vermelho quer dizer que falta gente para o mínimo.")}</td><td colspan="${N+2}"><span>pessoas trabalhando em cada turno; vermelho = abaixo do mínimo</span></td></tr>`;
+if(rot.length)h+=hdr("Rodízio",`Estas pessoas trocam de turno ao longo do mês, cobrindo o turno que mais precisa de gente em cada dia. A letra no quadradinho mostra o turno: ${[...new Set(rotSet.filter(k=>rot.some(([p,i])=>days.some((x,d)=>g[i][d]==="T"&&sf[i][d]===k))).map(k=>esc(AB[k])+" = "+esc(S[k].n)))].join(", ")}.`)+rot.map(([p,i])=>row(p,i)).join("");
+h+=`<tr class="grp"><td class="nm">Cobertura${tip("Quantas pessoas trabalham em cada turno, dia a dia. Conta quem tem turno fixo e quem está em rodízio. Em dias curtos, quando os turnos têm o mesmo horário, todos contam juntos. Vermelho quer dizer que falta gente para o mínimo.")}</td><td colspan="${N+2}"><span>Quantas pessoas trabalham em cada turno, dia a dia. Vermelho = falta gente para o mínimo. "=" = nesse dia o turno tem o mesmo horário do de cima, e as pessoas contam juntas.</span></td></tr>`;
 S.forEach((s,k)=>{h+=`<tr class="cov"><td class="nm"><span class="sw" style="background:var(--s${k%6});width:11px;height:11px;margin-right:7px;vertical-align:-1px"></span>${esc(s.n)} (mín. ${s.min})</td>`+cov[k].map((w,d)=>`<td class="${w!==null&&w<need[k][d]?"low":""} ${days[d].dow===0?"wk":""} ${w!==null&&same(d,k)[0]!==k?"same":""}" ${w!==null&&same(d,k)[0]!==k?'title="Mesmo horário do turno acima neste dia: as pessoas são contadas juntas"':""}>${w===null?"–":(same(d,k)[0]!==k?"=":w)}</td>`).join("")+`<td></td><td></td></tr>`});
 $("grid").innerHTML=h+"</tbody>";
 {const op=[0,1,2,3,4,5,6].filter(d=>!st.hours[d][2]).map(d=>{const o=toM(st.hours[d][0]);let c=toM(st.hours[d][1]);if(c<=o)c+=1440;return[o,c]});
@@ -714,7 +716,7 @@ const td=e.target.closest("#grid td.c");if(!td)return;
 swapClick(+td.dataset.i,+td.dataset.d);
 });
 $("addp").addEventListener("click",()=>{st.staff.push(["",0]);drawForms();const ins=$("staff").querySelectorAll('input[data-f="0"]');ins[ins.length-1].focus();render()});
-$("adds").addEventListener("click",()=>{if(st.shifts.length<6){const n=st.shifts.length;st.shifts.push([n===2&&!st.shifts.some(z=>z[1]==="x")?"Intermediário":"Turno "+(n+1),"x","6:00","1","12:00"]);drawForms();render();const el=$("shifts").querySelectorAll('input[data-f="0"]');el[el.length-1].focus();el[el.length-1].select()}});
+$("adds").addEventListener("click",()=>{if(st.shifts.length<6){const n=st.shifts.length;st.shifts.push([n===2&&!st.shifts.some(z=>z[1]==="x")?"Intermediário":(()=>{let j=n+1;while(st.shifts.some(z=>z[0]==="Turno "+j))j++;return "Turno "+j})(),"x","6:00","1","12:00"]);drawForms();render();const el=$("shifts").querySelectorAll('input[data-f="0"]');el[el.length-1].focus();el[el.length-1].select()}});
 $("reset").addEventListener("click",()=>{Object.keys(ov).forEach(k=>{if(k.split("|")[1]===st.mes)delete ov[k]});render()});
 $("copy").addEventListener("click",async()=>{
 const {people,days,g,sf}=window._last;

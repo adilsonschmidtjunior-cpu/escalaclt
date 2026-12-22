@@ -155,7 +155,7 @@ const grp=[];let cur=null;[1,2,3,4,5,6,0].forEach(d=>{const h=st.hours[d],t=h[2]
 const hs=grp.map(g=>`${DOWN[g.s]}${g.e!==g.s?"–"+DOWN[g.e]:""} ${g.t}`).join(" · "),fe=Object.keys(st.esp||{}).length;
 S.hours=miss.length?["warn",`Falta a hora de abrir ou fechar: ${miss.join(", ")}`]:["ok",hs+(fe?` · ${fe} dia${fe>1?"s":""} especia${fe>1?"is":"l"} no mês`:"")];
 const low=alerts.some(a=>/abaixo do mínimo|não fecha/i.test(a));
-S.shifts=[low?"warn":"ok",(low?"Falta gente para cobrir os turnos · ":"")+st.shifts.map(s=>`${s[0]||"Turno"} ${s[2]||""}`).join(" · ")];
+const un=window._unusedSh||[];S.shifts=[(low||un.length)?"warn":"ok",(low?"Falta gente para cobrir os turnos · ":"")+(un.length?`Turno sem ninguém: ${un.join(", ")} · `:"")+st.shifts.map(s=>`${s[0]||"Turno"} ${s[2]||""}`).join(" · ")];
 const iv=toM(st.int)||60,isDef=st.tipo==="5x2"&&st.dom==="3"&&st.jnt==="0"&&iv===60&&(st.acc||"0")==="0";
 const TN={"5x2":"5x2","6x1":"6x1","12x36":"12x36"},DN={"3":"folga em 1 domingo a cada 3 semanas","2":"domingo quinzenal","0":"sem regra de domingo"};
 const rs=`${TN[st.tipo]||st.tipo} · ${DN[st.dom]||""} · intervalo ${st.int||"1:00"}`+(st.acc==="1"?" · folgas na média do mês (acordo coletivo)":"");
