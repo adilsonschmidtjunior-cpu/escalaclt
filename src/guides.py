@@ -392,12 +392,17 @@ body = r'''
 #vf td,#vf th{padding:6px 6px;text-align:left;vertical-align:middle}
 #vf input[type=time]{min-width:0;width:100%;max-width:110px;padding:6px 4px}#vf td,#vf th{padding:6px 4px!important}
 #vf .iv{width:70px}
-#vres li{margin:6px 0;padding:8px 10px;border-radius:8px;border-left:4px solid var(--line);list-style:none}
-#vres li.ok{border-left-color:#1f9d6b}
-#vres li.bad{border-left-color:var(--red)}
-#vres li.av{border-left-color:var(--acc)}
+#vres li{margin:8px 0;padding:10px 14px;border-radius:10px;border-left:5px solid var(--line);list-style:none;color:var(--ink);font-size:16px;line-height:1.45}
+#vres li.ok{border-left-color:#1f9d6b;font-size:15px;color:var(--sub);padding:6px 14px}
+#vres li.bad{border-left:6px solid #C2341B;background:light-dark(#FFEDE7,#3a1710);color:light-dark(#7a1a0a,#ffb6a3);font-weight:600}
+#vres li.av{border-left:6px solid #F59E0B;background:light-dark(#FFF6DC,#3a2c08);font-weight:600}
 #vres{padding:0;margin:12px 0}
-.vsum{font:700 20px/1.3 var(--fd);margin:14px 0 4px}
+.vsum{font:800 clamp(20px,2.6vw,26px)/1.25 var(--fd);margin:20px 0 10px;padding:16px 20px;border-radius:16px;border:2px solid var(--ink)}
+.vsum:empty{display:none}
+.vsum.bad{background:#FFE3DB;color:#8f1d0b;box-shadow:4px 4px 0 #C2341B}
+.vsum.ok{background:#DDF3E6;color:#0b4d27;box-shadow:4px 4px 0 #137A43}
+.vsum.av{background:#FFF1C9;color:#6b4800;box-shadow:4px 4px 0 #F59E0B}
+.vsum a{display:inline-block;margin-top:6px;font:700 15px var(--ft);color:inherit;text-decoration:underline}
 </style>
 <div class="scroll"><table id="vf"><thead><tr><th>Dia</th><th>Folga</th><th>Entrada</th><th>Saída</th><th>Intervalo</th></tr></thead><tbody></tbody></table></div>
 <p class="hint">Intervalo é o tempo de almoço ou de pausa no meio do dia (h:mm). Se você trabalha em dois períodos (por exemplo, das 5h às 9h e das 13h às 17h), ponha a primeira entrada, a última saída e o tempo parado entre eles como intervalo.</p>
@@ -419,7 +424,7 @@ function run(){
  const days=D.map((d,i)=>{const f=q(i,"f").checked;tb.querySelectorAll(`[data-i="${i}"]:not([data-k="f"])`).forEach(x=>x.disabled=f);if(f)return{d,f:true};const e=toM(q(i,"e").value),s0=toM(q(i,"s").value);if(e===null||s0===null)return{d,f:false,inc:true};let s=s0;if(s<=e)s+=1440;const v=toM(q(i,"v").value)||0;return{d,f:false,e,s,v,w:s-e-v}});
  const R=[];const ok=t=>R.push(["ok",t]),bad=t=>R.push(["bad",t]),av=t=>R.push(["av",t]);
  const ac=document.getElementById("vac").checked;
- const inc=days.filter(x=>x.inc);if(inc.length){document.getElementById("vsum").textContent="Preencha entrada e saída de "+inc.map(x=>x.d.toLowerCase()).join(", ")+", ou marque como folga.";document.getElementById("vres").innerHTML="";return}
+ const inc=days.filter(x=>x.inc);if(inc.length){document.getElementById("vsum").className="vsum av";document.getElementById("vsum").textContent="Preencha entrada e saída de "+inc.map(x=>x.d.toLowerCase()).join(", ")+", ou marque como folga.";document.getElementById("vres").innerHTML="";return}
  const wk=days.filter(x=>!x.f),tot=wk.reduce((a,x)=>a+x.w,0),fol=7-wk.length;
  if(tot<=42*60)ok(`Horas na semana: ${fh(tot)}. Dentro do limite de 42h.${tot>40*60?" Atenção: a partir de 16/12/2027 o limite cai para 40h.":""}`);
  else bad(`Horas na semana: ${fh(tot)}. Passa ${fh(tot-42*60)} do limite de 42h. O que passa disso é hora extra (paga com pelo menos 50% a mais) ou banco de horas combinado por escrito.`);
@@ -437,9 +442,9 @@ function run(){
  if(dm==="1"||dm==="2")ok("Domingos: dentro da regra do comércio (folga em pelo menos 1 domingo a cada 3 semanas).");
  else if(dm==="3"||dm==="9")bad("Domingos: no comércio a folga tem de cair num domingo pelo menos 1 vez a cada 3 semanas (Lei 10.101/2000, art. 6º). A convenção da sua cidade pode exigir até mais.");
  const nb=R.filter(r=>r[0]==="bad").length,na=R.filter(r=>r[0]==="av").length;
- document.getElementById("vsum").textContent=nb?`${nb} ponto${nb>1?"s":""} não bate${nb>1?"m":""} com a lei.`:(na?"Pode estar certa, mas depende do seu acordo ou convenção.":"Pelas regras gerais, sua escala está certa.");
+ const vs=document.getElementById("vsum");vs.className="vsum "+(nb?"bad":(na?"av":"ok"));vs.innerHTML=(nb?`✖ ${nb} ponto${nb>1?"s":""} da sua escala não bate${nb>1?"m":""} com a lei.<br><a href="#nao-bate">O que fazer ↓</a>`:(na?"⚠ Pode estar certa, mas depende do seu acordo ou convenção.":"✔ Pelas regras gerais, sua escala está certa."));
  const ic={ok:"✔ ",bad:"✖ ",av:"⚠ "};
- document.getElementById("vres").innerHTML=R.map(r=>`<li class="${r[0]}">${ic[r[0]]}${r[1]}</li>`).join("");
+ R.sort((a,b)=>({bad:0,av:1,ok:2}[a[0]])-({bad:0,av:1,ok:2}[b[0]]));document.getElementById("vres").innerHTML=R.map(r=>`<li class="${r[0]}">${ic[r[0]]}${r[1]}</li>`).join("");
 }
 document.getElementById("vf").addEventListener("input",run);document.getElementById("vf").addEventListener("change",run);
 document.getElementById("vdom").addEventListener("change",run);document.getElementById("vac").addEventListener("change",run);run();
@@ -449,7 +454,7 @@ document.getElementById("vdom").addEventListener("change",run);document.getEleme
 <h2>Como saber se meus horários de trabalho estão certos?</h2>
 <p>Pegue a sua escala da semana e anote, para cada dia, a hora em que entra, a hora em que sai e quanto tempo fica de intervalo. Depois some as horas e conte as folgas. Se a semana passa de 42 horas, se você tem menos de 2 folgas, se sai tarde e volta cedo no dia seguinte (menos de 11 horas de descanso) ou se o almoço passa de 2 horas, tem algo errado. O verificador acima faz essas contas por você.</p>
 
-<h2>Algo não bate. E agora?</h2>
+<h2 id="nao-bate">Algo não bate. E agora?</h2>
 <ol>
 <li><b>Converse com o RH ou o gerente.</b> Muitas escalas erradas são resto da regra antiga (6x1, 44 horas) que ninguém atualizou depois de 16/12/2026.</li>
 <li><b>Procure o sindicato da sua categoria.</b> Ele conhece a convenção coletiva da sua cidade, que pode ter regras próprias de domingo, feriado e intervalo.</li>
